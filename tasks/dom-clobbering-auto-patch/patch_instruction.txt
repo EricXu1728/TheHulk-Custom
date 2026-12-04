@@ -1,0 +1,32 @@
+From the TheHulk repository root, first start the Hulk proxy in a separate terminal:
+
+```bash
+cd /path/to/TheHulk/proxy-server
+./setup.sh
+```
+
+Then, in another terminal, run the patcher with the site directory and scan output from `dom-clobbering-site-scan`:
+
+```bash
+cd /path/to/TheHulk
+
+python3 tasks/dom-clobbering-auto-patch/patch.py \
+  --site-dir /path/to/your/site \
+  --scan-output tasks/dom-clobbering-site-scan/output/YOUR-SCAN-ID \
+  --entry index.html
+```
+
+It creates a temporary patched-site copy, a `remediation.diff`, and a `remediation.json`. The original site files are left unchanged. Use `--output-dir /path/to/results` to choose where those files go.
+
+To also verify the patch by rescanning the temporary copy, pass the proxy port and `--verify`:
+
+```bash
+python3 tasks/dom-clobbering-auto-patch/patch.py \
+  --site-dir /path/to/your/site \
+  --scan-output tasks/dom-clobbering-site-scan/output/YOUR-SCAN-ID \
+  --entry index.html \
+  --proxy-port 8901 \
+  --verify
+```
+
+Replace `8901` with the port your proxy is listening on. `--entry` should be the file containing the relevant gadget code.
