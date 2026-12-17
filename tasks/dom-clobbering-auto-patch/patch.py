@@ -39,6 +39,11 @@ def read_json(path: Path) -> Any:
 
 
 def get_target_names(scan_output: Path) -> tuple[list[str], Path | None]:
+    """Get candidate names from a scan summary, not exact source locations.
+
+    The patch rules use these names to search an entry file. The trace path is
+    returned for context, but current rules do not map taint offsets to AST nodes.
+    """
     summary_path = scan_output / "discovery-summary.json"
     if not summary_path.exists():
         raise FileNotFoundError(f"Missing scan summary: {summary_path}")
@@ -59,7 +64,11 @@ def get_target_names(scan_output: Path) -> tuple[list[str], Path | None]:
 
 
 def statement_end(source: str, start: int) -> int | None:
-    """Find a top-level semicolon while tolerating nested JS literals/comments."""
+    """Find a top-level semicolon while tolerating nested literals/comments.
+
+    This lightweight scanner avoids stopping at semicolons inside arrays,
+    objects, calls, strings, or comments. It is not a complete JavaScript parser.
+    """
     stack: list[str] = []
     quote: str | None = None
     escaped = False
@@ -103,7 +112,10 @@ def statement_end(source: str, start: int) -> int | None:
 
 
 def mask_comments(source: str) -> str:
-    """Replace JS/HTML comments with spaces while retaining source offsets."""
+    """Mask comments while preserving offsets for regex-based source edits.
+
+    Quoted strings are skipped, but this is still not a full JavaScript lexer.
+    """
     chars = list(source)
     i = 0
     quote: str | None = None
@@ -145,7 +157,11 @@ def mask_comments(source: str) -> str:
 
 
 def typed_default_patches(source: str, target: str) -> list[tuple[float, str, str]]:
-    """Guard a traced Window value using the type of its existing fallback."""
+    """Suggest a type guard for window.NAME || fallback patterns.
+
+    The fallback is a heuristic clue for the expected type. Scores are manually
+    assigned rule priorities, not probabilities that the rewrite is correct.
+    """
     escaped = re.escape(target)
     patterns = [
         re.compile(rf"(?P<lhs>window\s*\.\s*{escaped})\s*=\s*window\s*\.\s*{escaped}\s*\|\|\s*"),
@@ -168,9 +184,11 @@ def typed_default_patches(source: str, target: str) -> list[tuple[float, str, st
         value = f"window.{target}"
         alias = match.groupdict().get("alias")
         if fallback.startswith("["):
+            # Preserve arrays; an HTML element normally fails Array.isArray.
             valid = f"Array.isArray({value})"
             score, kind = 0.96, "array"
         elif fallback.startswith("{"):
+            # Restrict the value to ordinary object literals, not DOM/host objects.
             valid = f"{value} && Object.getPrototypeOf({value}) === Object.prototype"
             score, kind = 0.94, "plain-object"
         elif fallback[0] in "'\"`":
@@ -200,6 +218,7 @@ def if_conditions(source: str):
 
 
 def root_string_patches(source: str, target: str) -> list[tuple[float, str, str]]:
+    """Require a target-derived .root value in a simple if-condition to be a string."""
     patches = []
     target_pattern = re.compile(rf"\b(?:window\s*\.\s*)?{re.escape(target)}(?:\s*\.\s*[A-Za-z_$][\w$]*)*\s*\.\s*root\b")
     for start, end, condition in if_conditions(source):
@@ -217,7 +236,11 @@ def root_string_patches(source: str, target: str) -> list[tuple[float, str, str]
 
 
 def strict_boolean_gate_patches(source: str) -> list[tuple[float, str, str]]:
-    """Require actual booleans for properties whose defaults are false."""
+    """Change truthiness checks for false-default properties to require true.
+
+    This pattern is inferred from object literals in the entry file and is not
+    tied to a precise source location in the Hulk trace.
+    """
     searchable = mask_comments(source)
     false_properties = set(re.findall(r"\b([A-Za-z_$][\w$]*)\s*:\s*false\b", searchable))
     patches = []
@@ -252,6 +275,11 @@ def current_script_guard_patches(source: str) -> list[tuple[float, str, str]]:
 
 
 def apply_candidate(site_dir: Path, site_copy: Path, entry: str, target_names: list[str]) -> tuple[Path, str, str, str] | None:
+    """Generate supported textual candidates for one entry file and pick one.
+
+    Rules are regular-expression based. The highest fixed score wins; only one
+    rewrite is applied in this invocation, and equal scores preserve list order.
+    """
     candidates: list[tuple[float, Path, str, str, str]] = []
     relative = site_dir / entry
     if not relative.is_file() or relative.suffix.lower() not in TEXT_SUFFIXES:
@@ -270,6 +298,7 @@ def apply_candidate(site_dir: Path, site_copy: Path, entry: str, target_names: l
         # fallback initialization (e.g. code strings gated by a false-by-default
         # feature flag). Only consider files that contain one of the traced names.
         if any(re.search(rf"\b{re.escape(target)}\b", original) for target in target_names):
+            # These file-level rules are not matched to an exact trace offset.
             for score, patched, strategy in strict_boolean_gate_patches(original):
                 candidates.append((score, relative, original, patched, strategy))
             if "currentScript" in target_names:
@@ -296,6 +325,11 @@ def apply_candidate(site_dir: Path, site_copy: Path, entry: str, target_names: l
 
 
 def verify_with_scanner(site_copy: Path, entry: str, proxy_port: int, output: Path) -> tuple[bool, str]:
+    """Serve the temporary copy and run the generic site scanner against it.
+
+    A pass means an injected-target scan ran and the summary has zero taint
+    flows. It does not check application functionality or prove global safety.
+    """
     class QuietHandler(http.server.SimpleHTTPRequestHandler):
         def __init__(self, *args: Any, **kwargs: Any) -> None:
             super().__init__(*args, directory=str(site_copy), **kwargs)
@@ -343,6 +377,8 @@ def verify_with_scanner(site_copy: Path, entry: str, proxy_port: int, output: Pa
         for record in summary
         for flow in record.get("flowsFromInjectedTargets", [])
     ]
+    # This counts all observed taint flows, not only injected-target flows, so
+    # unrelated flows also make the current verification criterion fail.
     remaining_count = sum(int(record.get("taintFlowCount", 0)) for record in summary)
     passed = not remaining and remaining_count == 0
     return passed, f"verification summary: {summary_path}; remaining flows: {remaining_count}"

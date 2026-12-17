@@ -6,6 +6,8 @@ module.exports = { importFragmentAnchorsCb };
  * the site itself does not parse HTML from its fragment.
  */
 async function importFragmentAnchorsCb(visitor, page) {
+  // addInitScript runs in the page before its application scripts. The URL
+  // fragment is test input; it is not normally parsed as HTML by the browser.
   await page.addInitScript(() => {
     if (!window.location.hash || !document.documentElement) return;
     if (document.documentElement.hasAttribute("data-hulk-fragment-imported")) return;
@@ -24,6 +26,8 @@ async function importFragmentAnchorsCb(visitor, page) {
 
     document.documentElement.setAttribute("data-hulk-fragment-imported", "");
     for (const input of anchors) {
+      // Copy only the allowed candidate attributes. Scripts, event handlers,
+      // and other source markup are not inserted by this import callback.
       const anchor = document.createElement("a");
       for (const attribute of ["id", "name", "href", "rel"]) {
         if (input.hasAttribute(attribute)) {
@@ -31,6 +35,8 @@ async function importFragmentAnchorsCb(visitor, page) {
         }
       }
       anchor.hidden = true;
+      // Appending the anchor lets the browser expose its id/name through named
+      // access where browser rules permit. Hidden affects rendering, not naming.
       document.documentElement.appendChild(anchor);
     }
 

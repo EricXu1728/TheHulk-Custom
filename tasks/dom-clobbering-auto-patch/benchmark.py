@@ -37,6 +37,7 @@ def serve(directory: Path):
 
 
 def run_baseline(site_dir: Path, entry: str, proxy_port: int, log_path: Path) -> tuple[int, Path | None, str]:
+    """Serve one original fixture and scan it before patch generation."""
     server, thread = serve(site_dir)
     url = f"http://127.0.0.1:{server.server_address[1]}/{entry}"
     try:
@@ -106,6 +107,8 @@ def main() -> int:
             continue
 
         baseline_flows = [flow for row in summary for flow in row.get("flowsFromInjectedTargets", [])]
+        # A clean patched scan is meaningful only if the baseline first showed
+        # an injected-target flow on this fixture.
         if not baseline_flows:
             result.update(status="failed", reason="Baseline had no injected-target flow; patch verification would not be meaningful.")
             results.append(result)
@@ -137,6 +140,8 @@ def main() -> int:
             report = json.loads(report_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             report = {}
+        # The benchmark pass condition is scanner-based; it does not run
+        # functional regression tests on the page's expected behavior.
         passed = proc.returncode == 0 and report.get("verification") == "passed"
         result.update(
             status="passed" if passed else "failed",
