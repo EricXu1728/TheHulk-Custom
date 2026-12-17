@@ -1,3 +1,73 @@
+
+## Important DOM-Clobbering Tasks
+
+The maintained end-to-end workflow for gadget-chain detection and remediation is:
+
+1. Start the instrumentation proxy on port `8899`:
+
+```
+cd proxy-server
+./setup.sh
+```
+
+2. From the repository root, scan a local website for injected DOM-clobbering
+chains:
+
+```
+./tasks/dom-clobbering-site-scan/scan.sh http://127.0.0.1:8007/page.html 8899
+```
+
+The scan writes a timestamped `discovery-summary.json` and Hulk trace under
+`tasks/dom-clobbering-site-scan/output/`.
+
+3. Generate a conservative temporary patch from a completed scan:
+
+```
+python3 tasks/dom-clobbering-auto-patch/patch.py \
+  --site-dir /path/to/site \
+  --scan-output /path/to/discovery-output \
+  --entry index.html \
+  --proxy-port 8899 \
+  --verify
+```
+
+The patcher writes the copied site, diff, and JSON report to an output directory.
+It never modifies the original site.
+
+4. Run the Python benchmark against the 10 fixture websites:
+
+```
+python3 tasks/dom-clobbering-auto-patch/benchmark.py \
+  --site-dir ../data/multi-gadget-chains \
+  --proxy-port 8899
+```
+
+The notebook benchmark is also available at
+`tasks/dom-clobbering-chain-benchmark/benchmark.ipynb`.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # TheHulk
 
 [![Node](https://img.shields.io/badge/node%40latest-%3E%3D%2018.18.2-brightgreen.svg)](https://img.shields.io/badge/node%40latest-%3E%3D%2018.18.2-brightgreen.svg) [![Apache](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) [![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://GitHub.com/Naereen/StrapDown.js/graphs/commit-activity) [![Tweet](https://img.shields.io/twitter/url/http/shields.io.svg?style=social)](https://twitter.com/intent/tweet?text=Find%20DOM%20Clobbering%20Gadgets%20with%20TheHulk&url=https://github.com/jackfromeast/TheHulk)
@@ -18,6 +88,8 @@ Using the recorded taint traces from the first phase, TheHulk collects and solve
 TheHulk injects the generated HTML payload into the target webpage and hooks the dangerous sinks to verify exploitability.
 
 <img src="https://github.com/jackfromeast/TheHulk/wiki/assets/thehulk-arch.jpg">
+
+
 
 ## Installation
 
@@ -70,16 +142,9 @@ TheHulk can be run in two modes: as a standalone module or as a pipeline task.
 + `config.scheduler.yml` file: Configuration file for the crawler.
 + `run.sh` file: Entrypoint script to start the task.
 
-For example, to detect and exploit the gadgets in the DOM Clobbering collection, you could simply:
-
-1. Update the two configuration files located at `tasks/ae-run-gadget-detection-e1`.
-  + 1-1. Update the `WORKSPACE` path to specify where the output folders will be placed.
-  + 1-2. Config the inputs, browser configs and callbacks if necessary (can be skiped).
-
-2. Start the task:
-```
-./tasks/ae-run-gadget-detection-e1/run.sh
-```
+For website-level DOM-clobbering chain detection and patching, use the
+maintained workflow in [Important DOM-Clobbering Tasks](#important-dom-clobbering-tasks)
+rather than the older pipeline tasks.
 
 **Running Dynamic Taint Engine Only**
 
