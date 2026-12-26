@@ -1,0 +1,282 @@
+{
+  "layout/boundary": {
+    "abstentions": 255,
+    "cases": 312,
+    "review_rule_matches": 312,
+    "scenario_matches": 45,
+    "wrong_conclusive": 12
+  },
+  "layout/first": {
+    "abstentions": 255,
+    "cases": 312,
+    "review_rule_matches": 312,
+    "scenario_matches": 45,
+    "wrong_conclusive": 12
+  },
+  "layout/last": {
+    "abstentions": 255,
+    "cases": 312,
+    "review_rule_matches": 312,
+    "scenario_matches": 45,
+    "wrong_conclusive": 12
+  },
+  "layout/middle": {
+    "abstentions": 255,
+    "cases": 312,
+    "review_rule_matches": 312,
+    "scenario_matches": 45,
+    "wrong_conclusive": 12
+  },
+  "layout/single": {
+    "abstentions": 243,
+    "cases": 300,
+    "review_rule_matches": 300,
+    "scenario_matches": 45,
+    "wrong_conclusive": 12
+  },
+  "overall": {
+    "abstentions": 1263,
+    "cases": 1548,
+    "review_rule_matches": 1548,
+    "scenario_matches": 225,
+    "wrong_conclusive": 60
+  },
+  "scenario/coexisting": {
+    "abstentions": 421,
+    "cases": 516,
+    "review_rule_matches": 516,
+    "scenario_matches": 75,
+    "wrong_conclusive": 20
+  },
+  "scenario/interrupted": {
+    "abstentions": 421,
+    "cases": 516,
+    "review_rule_matches": 516,
+    "scenario_matches": 75,
+    "wrong_conclusive": 20
+  },
+  "scenario/joint": {
+    "abstentions": 421,
+    "cases": 516,
+    "review_rule_matches": 516,
+    "scenario_matches": 75,
+    "wrong_conclusive": 20
+  },
+  "scope/dom_clobbering+prototype_pollution": {
+    "abstentions": 312,
+    "cases": 387,
+    "review_rule_matches": 387,
+    "scenario_matches": 60,
+    "wrong_conclusive": 15
+  },
+  "scope/script_gadget+dom_clobbering": {
+    "abstentions": 312,
+    "cases": 387,
+    "review_rule_matches": 387,
+    "scenario_matches": 60,
+    "wrong_conclusive": 15
+  },
+  "scope/script_gadget+dom_clobbering+prototype_pollution": {
+    "abstentions": 327,
+    "cases": 387,
+    "review_rule_matches": 387,
+    "scenario_matches": 45,
+    "wrong_conclusive": 15
+  },
+  "scope/script_gadget+prototype_pollution": {
+    "abstentions": 312,
+    "cases": 387,
+    "review_rule_matches": 387,
+    "scenario_matches": 60,
+    "wrong_conclusive": 15
+  },
+  "variant/absent_a": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/absent_b": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/blank_reviewer": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/clean": {
+    "abstentions": 0,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 60,
+    "wrong_conclusive": 0
+  },
+  "variant/different_relationship": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/empty_trace": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/failed_run": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/index_decimal": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/index_empty": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/index_huge": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/index_negative": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/index_too_large": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/index_unicode": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/irrelevant_field": {
+    "abstentions": 0,
+    "cases": 45,
+    "review_rule_matches": 45,
+    "scenario_matches": 45,
+    "wrong_conclusive": 0
+  },
+  "variant/missing_basis": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/missing_control": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/missing_dom_clobbering": {
+    "abstentions": 45,
+    "cases": 45,
+    "review_rule_matches": 45,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/missing_prototype_pollution": {
+    "abstentions": 45,
+    "cases": 45,
+    "review_rule_matches": 45,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/missing_script_gadget": {
+    "abstentions": 45,
+    "cases": 45,
+    "review_rule_matches": 45,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/padded": {
+    "abstentions": 0,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 60,
+    "wrong_conclusive": 0
+  },
+  "variant/quiet": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/reused_reference": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/same_reviewer": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/shared_mislabel": {
+    "abstentions": 0,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 60
+  },
+  "variant/swap": {
+    "abstentions": 0,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 60,
+    "wrong_conclusive": 0
+  },
+  "variant/unknown_relationship": {
+    "abstentions": 60,
+    "cases": 60,
+    "review_rule_matches": 60,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  },
+  "variant/wrong_record": {
+    "abstentions": 48,
+    "cases": 48,
+    "review_rule_matches": 48,
+    "scenario_matches": 0,
+    "wrong_conclusive": 0
+  }
+}

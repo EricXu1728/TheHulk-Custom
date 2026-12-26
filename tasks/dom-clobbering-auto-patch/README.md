@@ -1,4 +1,4 @@
-# DOM Clobbering Auto Patch (experimental)
+# DOM Clobbering Auto Patch
 
 This task consumes a `dom-clobbering-site-scan` output directory, copies a local
 site into a separate output directory, and tries conservative, trace-guided

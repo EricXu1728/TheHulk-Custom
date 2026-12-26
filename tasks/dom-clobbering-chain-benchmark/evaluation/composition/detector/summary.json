@@ -1,0 +1,12 @@
+{
+  "cases": 444,
+  "profiles": 3,
+  "passed": 444,
+  "unstable": 0,
+  "positives": 100,
+  "negatives": 344,
+  "false_signals": 0,
+  "misses": 0,
+  "inconclusive": 0,
+  "removals_per_profile": 1148
+}

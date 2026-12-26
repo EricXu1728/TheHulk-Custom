@@ -1,0 +1,22 @@
+{
+  "git": "321efae962267cdfd0fa0962faa31d25897a6fdd",
+  "python": "3.14.8 | packaged by Anaconda, Inc. | (main, Oct  1 2026, 20:26:14) [GCC 14.3.0]",
+  "chrome": "Google Chrome 156.0.8078.47",
+  "hashes": {
+    "benchmark-design/pilot.py": "2189bd26ba409bf06cf64c35393c688bab563a792a02b7051e79865ef0b9fb4f",
+    "benchmark-design/pilot.html": "c33fa84417c1c7152dcce2f0b9bea1384c0e1c0a2f23f3a0755221c84df39c4a",
+    "benchmark-design/workflows.html": "8ddf82ff2998f0d778c96126ae2f1292fbb31bc1f0bd6623c254faa9926849db",
+    "benchmark-design/cases.csv": "4cf5083f75739750cfad1e141299e7a8cd71c07fcb8fc76b34b716051cbf1469",
+    "benchmark-design/workflows.csv": "cd72521ad3ed7169aa24281f0ce6030bbac1d9c5a5c7ed086109ac2669016ade",
+    "benchmark-design/runs.csv": "7100fca151fbc4713926cf1a8e27a589fde09f8dc2ae1878ba7987d404b6b473",
+    "TheHulk/tasks/dom-clobbering-chain-benchmark/evaluation/composition/manifest.csv": "e8bd68f926efb55b181018a87a61b766029300196275e40e2a220120ea8fc66e",
+    "TheHulk/tasks/dom-clobbering-chain-benchmark/evaluation/composition/page.html": "9b54924181ed5dbc0c78af800eedb1ffa111d3639a7d047f23393aea0c943970",
+    "TheHulk/tasks/dom-clobbering-chain-benchmark/evaluation/composition/suite.py": "e1b8ceb8f293f605419d582f6b4ff27767a6eab4c419103665c799da8cd5f075",
+    "TheHulk/tasks/dom-clobbering-chain-benchmark/evaluation/composition/detector/run.py": "fa7ae999b7e6f9b22f1dd8edb51c5ed33487472bcc120b33429d49ee4304abd1",
+    "TheHulk/tasks/dom-clobbering-chain-benchmark/evaluation/composition/detector/detect.py": "dc455002fe696650380516d04c58603bcb1e7ec9c04182c6606120c7be8f065e",
+    "TheHulk/tasks/gadget-chain-validation/test_validation.py": "dfe3399be5783e92d2474dfca7cb15fe083b5766e6de9f4b17ccd150ab716c30",
+    "TheHulk/tasks/gadget-chain-validation/repair.py": "7e4328ab518b8ccbbfd4b82fa544a69f5993afa10ef2157d185f13a66cae54e9",
+    "TheHulk/tasks/gadget-chain-validation/validate.py": "8c89023a33c29830f8a24070bbfd3c40bbe69ff01faaef0f2e8ff3e7f2103b1d",
+    "TheHulk/tasks/gadget-chain-validation/report.py": "e46d4ebafbb2c6c750f7b643ce1a68ee06fc812fd778a8bf1b369e734e967e44"
+  }
+}

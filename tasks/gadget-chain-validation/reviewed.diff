@@ -1,0 +1,37 @@
+--- ui/workflows.html
++++ patched/workflows.html
+@@ -13,7 +13,7 @@
+       requests.push(task)
+       task.promise.then(() => {
+         const stale = ticket !== requests.length - 1
+-        if (stale && mode === 'guarded') return
++        if (stale && mode !== 'separate') return
+         const dest = stale && mode === 'separate' ? history : result
+         dest.textContent = query
+       })
+@@ -37,7 +37,7 @@
+     const old = document.createElement('button')
+     let controller
+     for (let i=0;i<mounts;i++) {
+-      if (mode === 'guarded') controller?.abort()
++      if (mode !== 'separate') controller?.abort()
+       controller = new AbortController()
+       const node = mode === 'separate' && i < mounts-1 ? old : add
+       node.addEventListener('click', () => count.textContent = ++total, {signal:controller.signal})
+@@ -59,7 +59,7 @@
+     const view = mode === 'separate' ? panel.cloneNode(true) : panel
+     const original = Array.from(view.children)
+     order.forEach((id,i) => {
+-      if (mode === 'guarded') view.append(original[id])
++      if (mode !== 'separate') view.append(original[id])
+       else original[i].firstChild.data = 'ABC'[id]
+     })
+     return [Array.from(view.children,x=>x.textContent).join(''),panel.querySelector(':checked').parentNode.textContent]
+@@ -71,7 +71,6 @@
+     field.defaultValue = saved
+     field.oninput = () => {
+       preview.textContent = field.value
+-      if (mode === 'shared') field.setAttribute('value',field.value)
+       if (mode === 'separate') preview.dataset.draft = field.value
+     }
+     field.value = draft

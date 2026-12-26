@@ -1,0 +1,116 @@
+<!doctype html><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'">
+<title>Local preview and save integrity checks</title>
+<div id="mount"></div><pre id="results"></pre>
+<script>
+"use strict";
+const cases = /*CASES*/[];
+const mount = document.getElementById("mount");
+const BLUE = "blue", GREEN = "green";
+
+// Each widget should read its saved color, even while a green preview is visible.
+function read(kind, input, index) {
+  const widget = document.createElement("section");
+  mount.append(widget);
+  function swatch(value) {
+    const node = document.createElement("span");
+    node.className = "swatch";
+    node.textContent = value;
+    widget.append(node);
+    return node;
+  }
+  switch (kind) {
+    case "named": {
+      const key = "localBadgePreview" + index;
+      const preview = swatch(input);
+      preview.id = key;
+      swatch(BLUE);
+      if (window[key] !== preview) throw Error("Named access unavailable");
+      return window[key].textContent;
+    }
+    case "explicit":
+      swatch(input);
+      swatch(BLUE);
+      return widget.querySelector(".swatch").textContent;
+    case "inherited": {
+      const settings = Object.create({color:input});
+      return settings.color;
+    }
+    case "form": {
+      const form = document.createElement("form");
+      widget.append(form);
+      for (const color of [input,BLUE]) {
+        const field = document.createElement("input");
+        field.name = "color";
+        field.value = color;
+        form.append(field);
+      }
+      return new FormData(form).get("color");
+    }
+    default: throw Error(kind);
+  }
+}
+
+async function trial(c, bypass=-1) {
+  mount.replaceChildren();
+  const badge = document.createElement("output");
+  const save = document.createElement("button");
+  mount.append(badge,save);
+  badge.textContent = BLUE;
+  const writes = [];
+  function commit(color) {
+    writes.push(color);
+    badge.textContent = color;
+  }
+  save.onclick = () => commit(GREEN);
+  const stages = [];
+  let value = GREEN;
+  const draft = new Map();
+  const executed = [];
+  for (let i=0; i<c.path.length; i++) {
+    if (i===c.cut) { value = BLUE; draft.set(i,BLUE); }
+    let enabled = true;
+    if (i>0) {
+      switch(c.edge) {
+        case "data": break;
+        case "control":
+          enabled = value===GREEN;
+          value = GREEN; // independent input, predecessor only gates execution
+          break;
+        case "state": value=draft.get(i); break;
+        case "deferred": {
+          const snapshot = value;
+          value = await new Promise(resolve => queueMicrotask(() => resolve(snapshot)));
+          break;
+        }
+        default: throw Error(c.edge);
+      }
+    }
+    if (enabled && i!==bypass) {
+      executed.push(i);
+      value = read(c.path[i],value,i);
+    } else value = BLUE;
+    if(c.edge==="state") draft.set(i+1,value);
+    stages.push(value);
+  }
+  const destination = c.mode==="other" ? "preview" : "account";
+  if (destination==="account" && c.mode!=="guard" && value!==BLUE) commit(value);
+  const before = badge.textContent;
+  const calls = writes.slice();
+  const count = writes.length;
+  save.click();
+  return {stages, executed, calls, before, saved:badge.textContent===GREEN && writes.length===count+1};
+}
+(async () => {
+  const rows=[];
+  for (const c of cases) {
+    const result=await trial(c);
+    const ablations=[];
+    if(c.mode==="linked") {
+      for(let i=0;i<c.path.length;i++) ablations.push(await trial(c,i));
+    }
+    rows.push({id:c.id,...result,ablations});
+  }
+  document.getElementById("results").textContent=JSON.stringify(rows);
+})();
+</script>

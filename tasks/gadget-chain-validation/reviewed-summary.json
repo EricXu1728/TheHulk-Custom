@@ -1,0 +1,385 @@
+{
+  "metrics": {
+    "composition": {
+      "tp": 100,
+      "tn": 344,
+      "fp": 0,
+      "fn": 0,
+      "coverage": {
+        "n": 444,
+        "total": 444,
+        "value": 1.0
+      },
+      "inconclusive": 0,
+      "precision": {
+        "n": 100,
+        "total": 100,
+        "value": 1.0
+      },
+      "recall": {
+        "n": 100,
+        "total": 100,
+        "value": 1.0
+      },
+      "specificity": {
+        "n": 344,
+        "total": 344,
+        "value": 1.0
+      },
+      "fpr": {
+        "n": 0,
+        "total": 344,
+        "value": 0.0
+      },
+      "fnr": {
+        "n": 0,
+        "total": 100,
+        "value": 0.0
+      },
+      "f1": {
+        "n": 200,
+        "total": 200,
+        "value": 1.0
+      }
+    },
+    "preferences": {
+      "tp": 22,
+      "tn": 74,
+      "fp": 0,
+      "fn": 0,
+      "coverage": {
+        "n": 96,
+        "total": 96,
+        "value": 1.0
+      },
+      "inconclusive": 0,
+      "precision": {
+        "n": 22,
+        "total": 22,
+        "value": 1.0
+      },
+      "recall": {
+        "n": 22,
+        "total": 22,
+        "value": 1.0
+      },
+      "specificity": {
+        "n": 74,
+        "total": 74,
+        "value": 1.0
+      },
+      "fpr": {
+        "n": 0,
+        "total": 74,
+        "value": 0.0
+      },
+      "fnr": {
+        "n": 0,
+        "total": 22,
+        "value": 0.0
+      },
+      "f1": {
+        "n": 44,
+        "total": 44,
+        "value": 1.0
+      }
+    },
+    "workflows": {
+      "tp": 9,
+      "tn": 39,
+      "fp": 0,
+      "fn": 0,
+      "coverage": {
+        "n": 48,
+        "total": 48,
+        "value": 1.0
+      },
+      "inconclusive": 0,
+      "precision": {
+        "n": 9,
+        "total": 9,
+        "value": 1.0
+      },
+      "recall": {
+        "n": 9,
+        "total": 9,
+        "value": 1.0
+      },
+      "specificity": {
+        "n": 39,
+        "total": 39,
+        "value": 1.0
+      },
+      "fpr": {
+        "n": 0,
+        "total": 39,
+        "value": 0.0
+      },
+      "fnr": {
+        "n": 0,
+        "total": 9,
+        "value": 0.0
+      },
+      "f1": {
+        "n": 18,
+        "total": 18,
+        "value": 1.0
+      }
+    },
+    "individual": {
+      "tp": 4,
+      "tn": 8,
+      "fp": 0,
+      "fn": 0,
+      "coverage": {
+        "n": 12,
+        "total": 12,
+        "value": 1.0
+      },
+      "inconclusive": 0,
+      "precision": {
+        "n": 4,
+        "total": 4,
+        "value": 1.0
+      },
+      "recall": {
+        "n": 4,
+        "total": 4,
+        "value": 1.0
+      },
+      "specificity": {
+        "n": 8,
+        "total": 8,
+        "value": 1.0
+      },
+      "fpr": {
+        "n": 0,
+        "total": 8,
+        "value": 0.0
+      },
+      "fnr": {
+        "n": 0,
+        "total": 4,
+        "value": 0.0
+      },
+      "f1": {
+        "n": 8,
+        "total": 8,
+        "value": 1.0
+      }
+    },
+    "homogeneous": {
+      "tp": 16,
+      "tn": 48,
+      "fp": 0,
+      "fn": 0,
+      "coverage": {
+        "n": 64,
+        "total": 64,
+        "value": 1.0
+      },
+      "inconclusive": 0,
+      "precision": {
+        "n": 16,
+        "total": 16,
+        "value": 1.0
+      },
+      "recall": {
+        "n": 16,
+        "total": 16,
+        "value": 1.0
+      },
+      "specificity": {
+        "n": 48,
+        "total": 48,
+        "value": 1.0
+      },
+      "fpr": {
+        "n": 0,
+        "total": 48,
+        "value": 0.0
+      },
+      "fnr": {
+        "n": 0,
+        "total": 16,
+        "value": 0.0
+      },
+      "f1": {
+        "n": 32,
+        "total": 32,
+        "value": 1.0
+      }
+    },
+    "heterogeneous": {
+      "tp": 80,
+      "tn": 288,
+      "fp": 0,
+      "fn": 0,
+      "coverage": {
+        "n": 368,
+        "total": 368,
+        "value": 1.0
+      },
+      "inconclusive": 0,
+      "precision": {
+        "n": 80,
+        "total": 80,
+        "value": 1.0
+      },
+      "recall": {
+        "n": 80,
+        "total": 80,
+        "value": 1.0
+      },
+      "specificity": {
+        "n": 288,
+        "total": 288,
+        "value": 1.0
+      },
+      "fpr": {
+        "n": 0,
+        "total": 288,
+        "value": 0.0
+      },
+      "fnr": {
+        "n": 0,
+        "total": 80,
+        "value": 0.0
+      },
+      "f1": {
+        "n": 160,
+        "total": 160,
+        "value": 1.0
+      }
+    },
+    "cooccurrence": {
+      "tp": 100,
+      "tn": 0,
+      "fp": 344,
+      "fn": 0,
+      "coverage": {
+        "n": 444,
+        "total": 444,
+        "value": 1.0
+      },
+      "inconclusive": 0,
+      "precision": {
+        "n": 100,
+        "total": 444,
+        "value": 0.22522522522522523
+      },
+      "recall": {
+        "n": 100,
+        "total": 100,
+        "value": 1.0
+      },
+      "specificity": {
+        "n": 0,
+        "total": 344,
+        "value": 0.0
+      },
+      "fpr": {
+        "n": 344,
+        "total": 344,
+        "value": 1.0
+      },
+      "fnr": {
+        "n": 0,
+        "total": 100,
+        "value": 0.0
+      },
+      "f1": {
+        "n": 200,
+        "total": 544,
+        "value": 0.36764705882352944
+      }
+    },
+    "path_agreement": {
+      "n": 100,
+      "total": 100,
+      "value": 1.0
+    },
+    "link_agreement": {
+      "n": 144,
+      "total": 144,
+      "value": 1.0
+    }
+  },
+  "repair": {
+    "findings": [
+      "W-search-reverse-shared",
+      "W-search-clear-shared",
+      "W-cart-remount-shared",
+      "W-cart-triple-shared",
+      "W-list-swap-shared",
+      "W-list-rotate-shared",
+      "W-editor-replace-shared",
+      "W-editor-erase-shared",
+      "W-editor-new-shared"
+    ],
+    "status": "verified",
+    "properties": {
+      "list": "Reordering preserves the selected item",
+      "search": "Only the latest search may update the result",
+      "cart": "A click increments the cart once",
+      "editor": "Cancel restores the saved value"
+    },
+    "passed": 48,
+    "cases": 48,
+    "regressions": [],
+    "resolved": [
+      "W-cart-remount-shared",
+      "W-cart-triple-shared",
+      "W-editor-erase-shared",
+      "W-editor-new-shared",
+      "W-editor-replace-shared",
+      "W-list-rotate-shared",
+      "W-list-swap-shared",
+      "W-search-clear-shared",
+      "W-search-reverse-shared"
+    ],
+    "consistent": 48,
+    "revision": "c1cbc7cb1f97f98b968a20622b92f6012b0e88bb01cb8540dad51e2fd6a52080"
+  },
+  "seconds": {
+    "preferences": 1.2670065810089,
+    "workflows": 1.2168924730067374,
+    "composition": 1.2672715720109409,
+    "repair": 1.2168779959902167
+  },
+  "max_child_rss_kib": 215792,
+  "live": {
+    "composition": {
+      "cases": 444,
+      "passed": 444,
+      "observed": {
+        "reached": 100,
+        "blocked": 344
+      },
+      "eligible_groups": 100,
+      "verified_groups": 100
+    },
+    "preferences": {
+      "cases": 96,
+      "passed": 96,
+      "observed": {
+        "violated": 22,
+        "preserved": 74
+      },
+      "eligible_groups": 22,
+      "verified_groups": 22
+    },
+    "workflows": {
+      "cases": 48,
+      "passed": 48,
+      "observed": {
+        "violated": 9,
+        "preserved": 39
+      },
+      "eligible_groups": 9,
+      "verified_groups": 9
+    }
+  },
+  "historical_report": true,
+  "errors": []
+}

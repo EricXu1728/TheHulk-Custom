@@ -1,0 +1,17 @@
+library,listed_version,identifier,listed_status
+Vite,v5.4.5,CVE-2024-45812,Patched
+Webpack,v5.93.0,CVE-2024-43788,Patched
+Astro,v4.5.9,CVE-2024-47885,Fixed
+layui,v2.9.16,CVE-2024-47075,Patched
+rollup,v4.21.3,CVE-2024-47068,Fixed
+Prism,v1.29.0,CVE-2024-53382,Reported
+tsup,v8.3.4,CVE-2024-53384,Reported
+rspack,v1.0.0-rc.0,CVE-2024-43788,Fixed
+seajs,v3.0.3,CVE-2024-51091,Reported
+pagefind,v1.1.0,CVE-2024-45389,Accepted
+Mavo,v0.3.2,CVE-2024-53388,Reported
+cusdis,v1.3.0,CVE-2024-49213,Reported
+Stage.js,0.8.10,CVE-2024-53386,Reported
+curl,v0.8.13,CVE-2024-49212,Reported
+steal,v2.3.0,CVE-2024-45939,Accepted
+UMeditor,v1.2.2,CVE-2024-53387,Reported

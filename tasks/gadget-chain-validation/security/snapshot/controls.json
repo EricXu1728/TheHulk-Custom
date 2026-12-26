@@ -1,0 +1,120 @@
+{
+  "named-reference": {
+    "browser": "changed",
+    "expected": "changed",
+    "sha256": "22e1c3a44636fdb86b3c9ee9fff207a472f23979248232850b3cc48ece776d8c",
+    "signal": "recorded",
+    "trace": {
+      "status": "recorded",
+      "records": [
+        {
+          "round": 0,
+          "source": "SOURCE-FROM-WINDOW",
+          "category": "HTML interpretation"
+        }
+      ],
+      "hashes": {
+        "trace-0.json": "567b2254e550e57b0eb49ec9a8b037de808ca1564f62cdb27c7525c065d436d0"
+      },
+      "same_category_counts": null
+    }
+  },
+  "named-control": {
+    "browser": "preserved",
+    "expected": "preserved",
+    "sha256": "019ff48e042db848926e4f67938d551f2e6913d01d420b6f0eac98139f290672",
+    "signal": "no_record",
+    "trace": {
+      "status": "no_record",
+      "records": [],
+      "hashes": {
+        "trace-0.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "same_category_counts": null
+    }
+  },
+  "explicit-reference": {
+    "browser": "changed",
+    "expected": "changed",
+    "sha256": "0e8e561a910cf87b0c08b644f60095e14c4a284fefd0f0d750641e96b2576047",
+    "signal": "no_record",
+    "trace": {
+      "status": "no_record",
+      "records": [],
+      "hashes": {
+        "trace-0.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "same_category_counts": null
+    }
+  },
+  "explicit-control": {
+    "browser": "preserved",
+    "expected": "preserved",
+    "sha256": "e031151bd594b9e323508341021024fed718b806a96e6ca10ebad25bd58e81ec",
+    "signal": "no_record",
+    "trace": {
+      "status": "no_record",
+      "records": [],
+      "hashes": {
+        "trace-0.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "same_category_counts": null
+    }
+  },
+  "inherited-reference": {
+    "browser": "changed",
+    "expected": "changed",
+    "sha256": "5bd7bca2a4a74cbe069b216d022eaff26c9c3fb4431cd37423e068d5e5c33aeb",
+    "signal": "no_record",
+    "trace": {
+      "status": "no_record",
+      "records": [],
+      "hashes": {
+        "trace-0.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "same_category_counts": null
+    }
+  },
+  "inherited-control": {
+    "browser": "preserved",
+    "expected": "preserved",
+    "sha256": "2333e525037ab25f793ccbe79b931bf39ae662c8fd00535cf032aed86e772f7e",
+    "signal": "no_record",
+    "trace": {
+      "status": "no_record",
+      "records": [],
+      "hashes": {
+        "trace-0.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "same_category_counts": null
+    }
+  },
+  "mixed-reference": {
+    "browser": "changed",
+    "expected": "changed",
+    "sha256": "7e2c69fa510db95473dff09598d83513c311e4e33738b554f7e22e3fb88ea789",
+    "signal": "no_record",
+    "trace": {
+      "status": "no_record",
+      "records": [],
+      "hashes": {
+        "trace-0.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "same_category_counts": null
+    }
+  },
+  "mixed-control": {
+    "browser": "preserved",
+    "expected": "preserved",
+    "sha256": "770cabd740fa353180e47e6945f0d3c3016e10a647140105fb17a5981f175cd4",
+    "signal": "no_record",
+    "trace": {
+      "status": "no_record",
+      "records": [],
+      "hashes": {
+        "trace-0.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "same_category_counts": null
+    }
+  }
+}

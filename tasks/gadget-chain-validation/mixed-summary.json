@@ -1,0 +1,24 @@
+{
+  "clean": 216,
+  "passed": 216,
+  "clean_verdicts": {
+    "reached": 36,
+    "blocked": 180
+  },
+  "corrupted": 2592,
+  "single": {
+    "reached": 144,
+    "inconclusive": 1296,
+    "error": 432,
+    "blocked": 720
+  },
+  "reviewed": {
+    "inconclusive": 2592
+  },
+  "unsafe_acceptances": 0,
+  "chrome": "Google Chrome 156.0.8078.47",
+  "page_sha256": "038ea008cca1fc4afaf70ff1ec184b24be8234f6195d6258d387532b9d1047d7",
+  "common_conclusive": {
+    "wrong_known_read": 216
+  }
+}

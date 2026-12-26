@@ -1,0 +1,73 @@
+{
+  "seeded": {
+    "revision": "321efae962267cdfd0fa0962faa31d25897a6fdd",
+    "cases": 10,
+    "entries": 28,
+    "matching_round_counts": 10,
+    "status": {
+      "recorded": 10
+    },
+    "categories": {
+      "script resource": 12,
+      "code interpretation": 4,
+      "HTML interpretation": 10,
+      "script text": 2
+    },
+    "sources": {
+      "SOURCE-FROM-WINDOW": 28
+    },
+    "per_round": {
+      "0": 14,
+      "1": 14
+    }
+  },
+  "review": {
+    "cases": 10,
+    "reviewed": 0,
+    "supplied": 10,
+    "scored": 0,
+    "revision": "321efae962267cdfd0fa0962faa31d25897a6fdd",
+    "pending": 10,
+    "missing": 0,
+    "inconclusive": 0,
+    "tp": 0,
+    "tn": 0,
+    "fp": 0,
+    "fn": 0,
+    "coverage": null,
+    "precision": null,
+    "recall": null,
+    "specificity": null,
+    "f1": null
+  },
+  "calibration": {
+    "changed": {
+      "total": 4,
+      "counts": {
+        "recorded": 1,
+        "no_record": 3
+      }
+    },
+    "preserved": {
+      "total": 4,
+      "counts": {
+        "no_record": 4
+      }
+    }
+  },
+  "control_revision": "321efae962267cdfd0fa0962faa31d25897a6fdd",
+  "catalog_rows": 16,
+  "distinct_ids": 15,
+  "inputs": {
+    "TheHulk/tasks/gadget-chain-validation/security/evaluate.py": "6e1cbcde30efa76be0c2c46f207b2598294ea88e473d336ab2a793e42147cfa3",
+    "benchmark-design/evaluation/score.py": "909dddf19b796324fa58ff2f88611a7286796a2014c8cee9d986fc112219939e",
+    "data/dom-clobbering-collection/README.md": "5365a4ecd76718077deef1d6a2bfc7d2471475839091dab30a3cd6a14b3b0d89",
+    "benchmark-design/inventory.csv": "b866ab1ee356799766540242d49c006b38dc9cb49cd55038260bdddfcc0e9de3",
+    "TheHulk/tasks/dom-clobbering-chain-benchmark/evaluation/runs/baseline/labels.csv": "72cf30b7f6312e27a3047f936b8c59a9fe09e8d04d6acee905366c0ca337d0fa",
+    "TheHulk/tasks/dom-clobbering-chain-benchmark/evaluation/runs/baseline/verdicts.csv": "89ebea91edb035781589833238983e7d8e29a555d9234632bb797121edd95871",
+    "TheHulk/tasks/dom-clobbering-chain-benchmark/evaluation/runs/baseline/results.csv": "80358466eb45d99680c0ccfe8b5dacaf382d8b8d8cbc72834faf6d2941fe2a26",
+    "TheHulk/tasks/dom-clobbering-chain-benchmark/evaluation/runs/baseline/run.json": "b2c8a8f6bf0f95bd91e043904ee705c4a7eaac171bb318cbbc4fbacb15241be4",
+    "TheHulk/tasks/dom-clobbering-chain-benchmark/evaluation/runs/paired/controls.csv": "1369ab8a39b3c6e5a53d4fdf1c47a85b1291ed84de34bdbd9f7ecb99e68657b8",
+    "TheHulk/tasks/dom-clobbering-chain-benchmark/evaluation/runs/paired/run.json": "6e9b251f97fd7cebe1a340a6ab20307b332a30e963128d560a226408669bf18e"
+  }
+}

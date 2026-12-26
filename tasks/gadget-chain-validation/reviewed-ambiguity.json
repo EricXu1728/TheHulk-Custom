@@ -1,0 +1,16 @@
+{
+  "total": 444,
+  "consistent": 444,
+  "distinct_records": 164,
+  "reasons": {
+    "consistent": 444
+  },
+  "mismatches": 0,
+  "ambiguous_cases": {
+    "expected": 0,
+    "mode": 200,
+    "edge": 324,
+    "path": 16
+  },
+  "errors": []
+}

@@ -1,0 +1,26 @@
+{
+  "interrupted_prefix": {
+    "n": 144,
+    "total": 144,
+    "value": 1.0
+  },
+  "remediation": {
+    "n": 9,
+    "total": 9,
+    "value": 1.0
+  },
+  "unresolved": [],
+  "regression": {
+    "n": 0,
+    "total": 48,
+    "value": 0.0
+  },
+  "consistent": {
+    "n": 48,
+    "total": 48,
+    "value": 1.0
+  },
+  "driver_batches": 4,
+  "mean_seconds": 1.2420121555041987,
+  "median_seconds": 1.2419495270078187
+}

@@ -1,0 +1,262 @@
+{
+  "D01": {
+    "source_sha256": "d58fe73eefe09e5b8c321f90dac2f0925c64f4920fea006921fb4156e9242dea",
+    "tested_sha256": "e0353d97e34983aaf45a7aed468ef60eb3857647d6e418699bc78fbe39675d10",
+    "status": "recorded",
+    "records": [
+      {
+        "round": 0,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "script resource"
+      },
+      {
+        "round": 0,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "script resource"
+      },
+      {
+        "round": 1,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "script resource"
+      },
+      {
+        "round": 1,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "script resource"
+      }
+    ],
+    "hashes": {
+      "trace-0.json": "406295d7adc5965eda378710065ba7a9d2b3561da422701eea4113145fee021c",
+      "trace-1.json": "406295d7adc5965eda378710065ba7a9d2b3561da422701eea4113145fee021c"
+    },
+    "same_category_counts": true
+  },
+  "D02": {
+    "source_sha256": "1364be3639b4eaff85cf54e26654aa5d248803812773b044df4f5cbf21364495",
+    "tested_sha256": "e1cccdcf1e58796d3c6ff14027fd9cbff81e3b41e1f8343cee3736950498e905",
+    "status": "recorded",
+    "records": [
+      {
+        "round": 0,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "script resource"
+      },
+      {
+        "round": 0,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "script resource"
+      },
+      {
+        "round": 1,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "script resource"
+      },
+      {
+        "round": 1,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "script resource"
+      }
+    ],
+    "hashes": {
+      "trace-0.json": "ba062b8ab398724b61017eeb99f986c56deaa9b2b931512e352c0aecf7f6bc99",
+      "trace-1.json": "ba062b8ab398724b61017eeb99f986c56deaa9b2b931512e352c0aecf7f6bc99"
+    },
+    "same_category_counts": true
+  },
+  "D03": {
+    "source_sha256": "13e24fa4bf676890c4b43314aca90ca3ee3af9661df367e0ddc8e3693fc95289",
+    "tested_sha256": "50174cd7f6334a474e52b8b0da4d1580cd63e5d5b77faab9073c71f0ad797cf5",
+    "status": "recorded",
+    "records": [
+      {
+        "round": 0,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "script resource"
+      },
+      {
+        "round": 1,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "script resource"
+      }
+    ],
+    "hashes": {
+      "trace-0.json": "c2e083ae2280073e332dd84d0c780479aa438298dbfeb6f331d65d3383df4670",
+      "trace-1.json": "c2e083ae2280073e332dd84d0c780479aa438298dbfeb6f331d65d3383df4670"
+    },
+    "same_category_counts": true
+  },
+  "D04": {
+    "source_sha256": "69ed81ac5c00fecf2fb41f4a191aaef3ad3428366511cf328db7006e19ecabce",
+    "tested_sha256": "69ed81ac5c00fecf2fb41f4a191aaef3ad3428366511cf328db7006e19ecabce",
+    "status": "recorded",
+    "records": [
+      {
+        "round": 0,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "code interpretation"
+      },
+      {
+        "round": 1,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "code interpretation"
+      }
+    ],
+    "hashes": {
+      "trace-0.json": "aeaa2bbcffd806edbcb85b5cf526d80507be91ef27d63ecc4146a1d7325e4b46",
+      "trace-1.json": "aeaa2bbcffd806edbcb85b5cf526d80507be91ef27d63ecc4146a1d7325e4b46"
+    },
+    "same_category_counts": true
+  },
+  "D05": {
+    "source_sha256": "b7789f3c70691ca60885f584faf81093c0997be1084483eadb39cbc85cd4199e",
+    "tested_sha256": "1091251a58794009ae322ed1d55d44f06d59c756a5fb4b3850b19be8625a80e3",
+    "status": "recorded",
+    "records": [
+      {
+        "round": 0,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "HTML interpretation"
+      },
+      {
+        "round": 0,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "HTML interpretation"
+      },
+      {
+        "round": 0,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "HTML interpretation"
+      },
+      {
+        "round": 1,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "HTML interpretation"
+      },
+      {
+        "round": 1,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "HTML interpretation"
+      },
+      {
+        "round": 1,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "HTML interpretation"
+      }
+    ],
+    "hashes": {
+      "trace-0.json": "31fc8f5c35f2e375210737aa5ee6958be84d1fc19dd9b5c67f73a7821b4126b0",
+      "trace-1.json": "31fc8f5c35f2e375210737aa5ee6958be84d1fc19dd9b5c67f73a7821b4126b0"
+    },
+    "same_category_counts": true
+  },
+  "D06": {
+    "source_sha256": "e594498ce45699c59bdada70f6f71030242f0b5b611171d23556633b77fd096c",
+    "tested_sha256": "b329e41fae0e51ebc471d73490d23b86ff33e4c463b4d24fe84760b5a1de5af6",
+    "status": "recorded",
+    "records": [
+      {
+        "round": 0,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "script resource"
+      },
+      {
+        "round": 1,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "script resource"
+      }
+    ],
+    "hashes": {
+      "trace-0.json": "e9d047c0461cd3261bd8365b98e5acb318732201eacacb9c1238fb221a17473c",
+      "trace-1.json": "e9d047c0461cd3261bd8365b98e5acb318732201eacacb9c1238fb221a17473c"
+    },
+    "same_category_counts": true
+  },
+  "D07": {
+    "source_sha256": "9cbec99741122690d60fb68c3f264fd4c320b5d1edce068268a21898f5acb7ed",
+    "tested_sha256": "89fa5cbc2c20eab3d9cc4e4a0435cda81c9ad2ed44f25912d1f5bfe0ff8d44a5",
+    "status": "recorded",
+    "records": [
+      {
+        "round": 0,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "HTML interpretation"
+      },
+      {
+        "round": 1,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "HTML interpretation"
+      }
+    ],
+    "hashes": {
+      "trace-0.json": "d8740915769324d2f6a79bff1e37c20fedca0d33d220e8d2ea69a20a943b097f",
+      "trace-1.json": "d8740915769324d2f6a79bff1e37c20fedca0d33d220e8d2ea69a20a943b097f"
+    },
+    "same_category_counts": true
+  },
+  "D08": {
+    "source_sha256": "c5c22039e13922f8aec909a03dbbf3e02ae53d06abd94400b889ae853b5eeeba",
+    "tested_sha256": "f826f9bd5d3b98909c4f34722b7b70c54f72ea9ce0f92b9ea813b6f9069adffd",
+    "status": "recorded",
+    "records": [
+      {
+        "round": 0,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "code interpretation"
+      },
+      {
+        "round": 1,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "code interpretation"
+      }
+    ],
+    "hashes": {
+      "trace-0.json": "324f701f2e880ae496de2087db70005b3bfde74fd96d819b246e29f301d2bd78",
+      "trace-1.json": "324f701f2e880ae496de2087db70005b3bfde74fd96d819b246e29f301d2bd78"
+    },
+    "same_category_counts": true
+  },
+  "D09": {
+    "source_sha256": "70ee74b7db562a0ed3e369ff2769af5ca9d7698e0c9bff02cea2292a6e3e0fec",
+    "tested_sha256": "0ba7ae5c207f2e7d62b0a2d5bee95ff24dd164c3ed193642a3deadf5df3a3cc4",
+    "status": "recorded",
+    "records": [
+      {
+        "round": 0,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "HTML interpretation"
+      },
+      {
+        "round": 1,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "HTML interpretation"
+      }
+    ],
+    "hashes": {
+      "trace-0.json": "d8b89b604db9a616389c5f2d0f3d70051a61630ec1960de94b7a1aac63538e36",
+      "trace-1.json": "d8b89b604db9a616389c5f2d0f3d70051a61630ec1960de94b7a1aac63538e36"
+    },
+    "same_category_counts": true
+  },
+  "D10": {
+    "source_sha256": "afe10914b6bce999c5959ddbb9f973fd5eccffc4b4d51cec3cbb6a42528bd41e",
+    "tested_sha256": "80ae4ac47c98d9d3a4752509091c3a751bc1e970c62f5e88412f36ecf2298b0f",
+    "status": "recorded",
+    "records": [
+      {
+        "round": 0,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "script text"
+      },
+      {
+        "round": 1,
+        "source": "SOURCE-FROM-WINDOW",
+        "category": "script text"
+      }
+    ],
+    "hashes": {
+      "trace-0.json": "a4f5747c0b2e485e77f4d136c1eeff49377af0e601a4321be7e0342d5473f77c",
+      "trace-1.json": "a4f5747c0b2e485e77f4d136c1eeff49377af0e601a4321be7e0342d5473f77c"
+    },
+    "same_category_counts": true
+  }
+}

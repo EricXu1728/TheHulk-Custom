@@ -1,7 +1,7 @@
 
 ## Important DOM-Clobbering Tasks
 
-The maintained end-to-end workflow for gadget-chain detection and remediation is:
+The end-to-end workflow for gadget-chain detection and remediation is:
 
 1. Start the instrumentation proxy on port `8899`:
 

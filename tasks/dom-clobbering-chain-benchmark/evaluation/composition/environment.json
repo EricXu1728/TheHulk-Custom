@@ -1,0 +1,11 @@
+{
+  "browser": "Google Chrome 156.0.8078.47",
+  "repetitions": 3,
+  "cases": 444,
+  "hashes": {
+    "suite.py": "e1b8ceb8f293f605419d582f6b4ff27767a6eab4c419103665c799da8cd5f075",
+    "page.html": "9b54924181ed5dbc0c78af800eedb1ffa111d3639a7d047f23393aea0c943970",
+    "batch.html": "24b231430d59155d1725d08a696ac7c631d40b025b7e86e0b68e8330f5921fa9",
+    "manifest.csv": "e8bd68f926efb55b181018a87a61b766029300196275e40e2a220120ea8fc66e"
+  }
+}
