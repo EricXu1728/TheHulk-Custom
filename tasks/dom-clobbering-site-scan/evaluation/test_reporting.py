@@ -21,8 +21,10 @@ import csv
 import io
 import unittest
 
-CONCLUSIVE_NEGATIVES = {"no-chain", "single-gadget"}
-ALL_NEGATIVES = CONCLUSIVE_NEGATIVES | {"no-flow"}
+if __package__:
+    from .reporting import classify, outcome, score
+else:
+    from reporting import classify, outcome, score
 
 
 def record(mode="seeded", fixture="chain_x.html", verdict="chain",
@@ -43,69 +45,6 @@ def record(mode="seeded", fixture="chain_x.html", verdict="chain",
     }
 
 
-def classify(row):
-    """Return 'invalid', 'inconclusive', 'unscored', or 'scored'."""
-    if not row["verdict"]:
-        return "invalid"
-    if str(row["returncode"]) != "0":
-        return "invalid"
-    if not row["rounds"]:
-        return "invalid"
-    if row["verdict"] == "no-flow" and row["coverage_gaps"]:
-        return "inconclusive"
-    if row["expected"] not in ("positive", "negative"):
-        return "unscored"
-    return "scored"
-
-
-def outcome(row):
-    """For a scored row, return 'tp', 'fp', 'fn', or 'tn'. Otherwise None."""
-    if classify(row) != "scored":
-        return None
-    predicted_chain = row["verdict"] == "chain"
-    if row["expected"] == "positive":
-        return "tp" if predicted_chain else "fn"
-    return "fp" if predicted_chain else "tn"
-
-
-def score(rows):
-    """Aggregate rows into the scorecard counts.
-
-    Returns per-category totals, a confusion matrix, and precision/recall.
-    Recall is None (unavailable) when there are no scored positives, never
-    silently 0. Duplicate (mode, fixture) pairs are reported, not dropped.
-    """
-    counts = {"invalid": 0, "inconclusive": 0, "unscored": 0, "scored": 0}
-    matrix = {"tp": 0, "fp": 0, "fn": 0, "tn": 0}
-    duplicates = []
-    seen = set()
-    for row in rows:
-        key = (row["mode"], row["fixture"])
-        if key in seen:
-            duplicates.append(key)
-        seen.add(key)
-        category = classify(row)
-        counts[category] += 1
-        result = outcome(row)
-        if result:
-            matrix[result] += 1
-    scored_total = sum(matrix.values())
-    precision = None
-    recall = None
-    if matrix["tp"] + matrix["fp"] > 0:
-        precision = matrix["tp"] / (matrix["tp"] + matrix["fp"])
-    if matrix["tp"] + matrix["fn"] > 0:
-        recall = matrix["tp"] / (matrix["tp"] + matrix["fn"])
-    return {
-        "counts": counts,
-        "matrix": matrix,
-        "scored_total": scored_total,
-        "precision": precision,
-        "recall": recall,
-        "duplicates": duplicates,
-    }
-
-
 def load_rows(csv_text):
     """Parse report CSV text into row dicts."""
     reader = csv.DictReader(io.StringIO(csv_text))
@@ -116,12 +55,6 @@ CSV_HEADER = ("mode,fixture,verdict,returncode,rounds,coverage_gaps,"
               "expected,evidence,reviewer")
 
 
-def to_csv(rows):
-    buf = io.StringIO()
-    writer = csv.DictWriter(buf, fieldnames=list(rows[0].keys()))
-    writer.writeheader()
-    writer.writerows(rows)
-    return buf.getvalue()
 def to_csv(rows):
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(rows[0].keys()))
@@ -188,11 +121,8 @@ class TestClassification(unittest.TestCase):
         self.assertEqual(result["counts"]["unscored"], 2)
 
     def test_no_scored_positives_makes_recall_unavailable(self):
-        rows = [record(verdict="no-chain", expected="negative"),
+        rows = [record(fixture="other.html", verdict="no-chain", expected="negative"),
                 record(verdict="chain", expected="negative")]
-        result = score(rows)
-        self.assertIsNone(result["recall"])
-        self.assertIsNotNone(result["precision"])
         result = score(rows)
         self.assertIsNone(result["recall"])
         self.assertIsNotNone(result["precision"])

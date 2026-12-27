@@ -57,7 +57,7 @@ Verdicts count fixtures. A successful process exit says nothing about accuracy.
 | No scored positives | Recall unavailable, never silently zero |
 
 - [x] Run `python3 -m unittest discover -s evaluation -p 'test_*.py'`.
-  Saved in `evaluation/test-results.txt`: 17 tests, all pass. The ten
+  Saved in `evaluation/test-results.txt`: 24 tests, all pass. The ten
   scenario rows are covered by `TestClassification`, and the four scored
   examples yield 50% precision and 50% recall
   (`TestScorecardArithmetic.test_four_scored_examples_yield_fifty_percent`).
@@ -79,8 +79,7 @@ Verdicts count fixtures. A successful process exit says nothing about accuracy.
   rules. List changed verdicts and missing fixtures by ID. Mark comparisons
   with unknown revisions unverified. A missing suite cannot pass. The
   morning and re-run comparisons are in the scorecard's "Run comparability"
-  section; the fixture revision is unchanged and every changed verdict is
-  explained by the `skippedSupplied` fix.
+  section. Revision equivalence remains unverified.
 
 ## 4. Track coverage across the roadmap
 
@@ -97,8 +96,8 @@ Verdicts count fixtures. A successful process exit says nothing about accuracy.
   outstanding gaps and supported claims. Close the review only when someone
   can reproduce the totals from the preserved CSV without access to `/tmp`.
   Done: README-NECESSITY links the scorecard and the preserved summaries;
-  the totals derive from `2026-12-27/results.csv` and
-  `2026-12-27-rerun/*.json` alone.
+  the current totals use `evaluation/labels.csv`, both current summaries
+  and `evaluation/2026-12-27-grammar/quality.csv`.
 
 ## 5. Grammar expansion evidence (TASKS 0.2, 2026-12-27)
 
@@ -107,28 +106,23 @@ shape-selecting grammar, and two structural fixes (source-seeded candidates,
 `propertyReads` rooting) were required to make it observable. Evidence is
 preserved in `evaluation/2026-12-27-grammar/`.
 
-- [x] **A genuine `chain` verdict on a payload-free fixture.**
-  `tests/chain-page-concat.html` — three stages whose values are concatenated
-  into the sink (`script.src = stageA.prefix + stageB.base + stageC.path`) —
-  yields `Verdict: chain`, all three stages NECESSARY in order
-  (`stageA@209 -> stageB@233 -> stageC@257`), and
-  `shapes: {stageA: form, stageB: form, stageC: form}`. Report:
-  `evaluation/2026-12-27-grammar/chain-page-concat.necessity-report.json`;
-  synthesized markup:
-  `evaluation/2026-12-27-grammar/chain-page-concat.necessary-chain-markup.html`.
-  Re-verified under the local-shadowing candidate fix (below): the verdict,
-  necessary set, and shapes are unchanged.
-- [x] **Controls that isolate the two variables.**
-  `chain-page-nopayload.html` (truthy-default gates, non-reflected read) and
-  `chain-page-nopayload-reflected.html` (reflected read, truthy gates) both
-  stay non-`chain`: a gate whose default is always-truthy is never necessary,
-  and the flow signature only names the source that reached the sink. Under the
-  local-shadowing fix `chain-page-nopayload.html` is `no-chain` (the form shape
-  now satisfies the `stageC.path` read, closing the gap, but the fixture's own
-  default already yields the identical flow signature, so nothing is necessary)
-  and `chain-page-nopayload-reflected.html` stays `single-gadget` with
-  `stageC` NECESSARY. The concat fixture shows that making each value
-  load-bearing (via `+`) is what promotes the verdict to `chain`.
+- [x] **Review the concat result against both definitions.** The signature
+  check passes. The recorded chain is a false positive for gated reachability.
+  See [the retrospective review](evaluation/scorecard.md).
+- [x] **Verify offline reporting.** Synthetic negatives exercise false positives,
+  true negatives, excluded rows, duplicates and unavailable denominators.
+  [Archived tests](evaluation/test_audit.py) verify totals and checksums.
+- [x] **Independent negative benchmark coverage.** The benchmark dataset carries
+  positive labels only, so `FP/(FP+TN)` has a zero denominator there. The case
+  suite now supplies the negatives: `cases/dom-clobbering/neg/` holds
+  `chain-page-nopayload.html` (expect `no-chain`) and
+  `chain-page-nopayload-reflected.html` (expect `single-gadget`), each with a
+  `<stem>.expected.json` and a `mode=cases` row in `evaluation/labels.csv`.
+  `cases/run-cases.py --summary` emits `cases-summary.json` (per-case rows plus
+  the `reporting.score()` aggregates); `test_audit.py` asserts
+  `false_positive_rate` is non-`None`. Current matrix `tp 1, fp 0, fn 0, tn 2`,
+  **FPR 0.0**. Keep these separate from the benchmark rates: the benchmark has
+  no negatives, the cases have no dataset fixtures.
 - [x] **Stripped benchmark regression check.** Re-running
   `necessity-benchmark.py --mode stripped` moves chain_03 and chain_05 off
   `no-flow` into `single-gadget` (three necessary names each) with no
@@ -136,9 +130,21 @@ preserved in `evaluation/2026-12-27-grammar/`.
   `chain 0, single-gadget 3, no-chain 0, no-flow 7` (was `0 / 1 / 0 / 9`).
   Preserved in `evaluation/2026-12-27-grammar/stripped-summary.pre-localfilter.json`
   (pre-fix) and `stripped-summary.json` (local-filter; identical tally). None of
-  the ten dataset fixtures reaches `chain` — their stages gate on truthy
-  defaults or reach the sink through separate flows — which is the dataset's
-  structure, not a grammar gap.
+  the ten dataset fixtures reaches `chain`. The counts alone cannot explain why.
+- [x] **Cross-origin candidate carrier.** The synthesized carriers pointed at
+  `baseUrl.href` (the site's own origin), so fixtures 02/08/10 — which gate on
+  `!scriptUrl.startsWith(window.location.origin)` — died at branch 1.
+  `--candidate-href` (default `https://candidate.hulk/x/`) moves the carrier to a
+  distinct host. Stripped tally moves to `chain 0, single-gadget 7, no-chain 0,
+  no-flow 3`: chain_08 gains a real flow (`SOURCE-FROM-WINDOW →
+  SINK-TO-FUNCTION`, `seaInline` necessary) via the two-carrier `document.scripts`
+  shape. chain_09 stays `no-flow` in both modes because `strip_payload` removes
+  the `<div id="cusdis-comments">` the sink writes into, so `container` is null
+  and `isDOMElement(base)` fails — a strip artifact, not a grammar gap (0
+  coverage gaps, so the negative is conclusive). Seeded tally
+  `chain 0, single-gadget 0, no-chain 7, no-flow 3`. Evidence:
+  `evaluation/2026-12-27-grammar/{seeded,stripped}-summary.json`,
+  `quality.csv`, `provenance.md`.
 - [x] **Local-shadowing candidate fix.** `sourceReadNames` seeded candidates
   from the page source's dotted reads, including *locally declared* names
   (`var/let/const X`), which shadow any global `X`. Injecting a shape for a
@@ -154,5 +160,6 @@ preserved in `evaluation/2026-12-27-grammar/`.
   `provenance.md`.
 - [ ] **Not yet claimed:** a `chain` verdict on the `multi-gadget-chains`
   dataset itself, and the remaining 0.2 shapes (`<img name="currentScript">`,
-  `<img name="scripts">`, `cid:` scheme). These defer to the 0.3/0.4 case
-  suites, which will state the expected verdict per case.
+  `cid:` scheme; `<img name="scripts">` landed via the two-carrier emission).
+  These defer to the 0.3/0.4 case suites, which will state the expected verdict
+  per case.

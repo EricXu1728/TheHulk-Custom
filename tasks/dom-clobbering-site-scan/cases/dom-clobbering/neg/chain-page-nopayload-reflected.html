@@ -1,0 +1,32 @@
+<body>
+<!--
+  Reflected-attribute variant of tests/chain-page-nopayload.html.
+
+  Same three-stage gated chain, but the value that reaches the sink is read
+  through a *reflected* IDL attribute (`a.href`) instead of a non-reflected one
+  (`a.path`).
+
+  This distinction is the whole point of the file. `HTMLAnchorElement` exposes
+  `id`, `name`, `href`, `target`, and `type` as JS properties; `path` is not in
+  the IDL, so `a.path` is `undefined` no matter what markup supplies it. A
+  candidate grammar of `<a id name href>` can therefore satisfy a `.href` read
+  but never a `.path` read.
+
+  Expected: the sink receives the anchor's href, so the full-set round records a
+  SINK-TO-SCRIPT-SRC flow and the ablations can run.
+-->
+<script>
+window.stageA = window.stageA || { enabled: false };
+window.stageB = window.stageB || { active: false };
+window.stageC = window.stageC || { path: "/local/" };
+
+function run() {
+  if (!window.stageA) { console.log("stage A off"); return; }
+  if (!window.stageB) { console.log("stage B off"); return; }
+  var script = document.createElement("script");
+  script.src = window.stageC.href + "module.js";
+  document.head.appendChild(script);
+}
+run();
+</script>
+</body>

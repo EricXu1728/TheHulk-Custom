@@ -41,20 +41,12 @@
         "currentScript",
         "head"
       ],
-      "fullset_flows": 2,
-      "verdict": "no-chain",
+      "fullset_flows": 0,
+      "verdict": "no-flow",
       "chain": [],
       "necessary": [],
-      "not_necessary": [
-        "currentScript",
-        "head",
-        "bundle",
-        "__webpack_require__",
-        "update"
-      ],
-      "sinks": [
-        "SINK-TO-SCRIPT-SRC"
-      ],
+      "not_necessary": [],
+      "sinks": [],
       "returncode": 0
     },
     {
@@ -226,23 +218,12 @@
         "commentTemplate",
         "currentScript"
       ],
-      "fullset_flows": 1,
-      "verdict": "no-chain",
+      "fullset_flows": 0,
+      "verdict": "no-flow",
       "chain": [],
       "necessary": [],
-      "not_necessary": [
-        "currentScript",
-        "mode",
-        "clobbered",
-        "present",
-        "verbatim",
-        "dataset",
-        "placeholder",
-        "parsing"
-      ],
-      "sinks": [
-        "SINK-TO-INSERTADJACENTHTML"
-      ],
+      "not_necessary": [],
+      "sinks": [],
       "returncode": 0
     },
     {
@@ -254,22 +235,12 @@
         "currentScript",
         "head"
       ],
-      "fullset_flows": 1,
-      "verdict": "no-chain",
+      "fullset_flows": 0,
+      "verdict": "no-flow",
       "chain": [],
       "necessary": [],
-      "not_necessary": [
-        "currentScript",
-        "head",
-        "analytics",
-        "mode",
-        "clobbered",
-        "present",
-        "dataset"
-      ],
-      "sinks": [
-        "SINK-TO-SCRIPT-TEXT"
-      ],
+      "not_necessary": [],
+      "sinks": [],
       "returncode": 0
     }
   ],
@@ -277,7 +248,7 @@
     "total": 10,
     "chain": 0,
     "single_gadget": 0,
-    "no_chain": 10,
-    "no_flow": 0
+    "no_chain": 7,
+    "no_flow": 3
   }
 }

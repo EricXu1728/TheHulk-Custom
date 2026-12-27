@@ -19,3 +19,5 @@ stripped,chain_07_umeditor_document_write.html,positive,same fixture with the pa
 stripped,chain_08_seajs_function_ctor.html,positive,same fixture with the payload region removed,cline
 stripped,chain_09_cusdis_insertadjacenthtml.html,positive,same fixture with the payload region removed,cline
 stripped,chain_10_analytics_inline_script.html,positive,same fixture with the payload region removed,cline
+cases,chain-page-nopayload.html,negative,payload-free three-stage gated chain; stages gate on truthiness only and the sink value is satisfied by the fixture default, so no property is necessary (no-chain),cline
+cases,chain-page-nopayload-reflected.html,negative,reflected-attribute variant; stageC.href is satisfied by the anchor so stageC is necessary but stageA/stageB are not (single-gadget),cline

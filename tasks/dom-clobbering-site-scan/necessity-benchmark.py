@@ -97,6 +97,12 @@ def main():
     parser.add_argument("--only", nargs="*", default=None, help="fixture stems to run")
     parser.add_argument("--output-dir", default=None)
     parser.add_argument("--max-ablations", type=int, default=12)
+    parser.add_argument("--candidate-href", default=None,
+                        help="URL the synthesized candidate carriers point at. "
+                             "Defaults to a cross-origin URL so fixtures that "
+                             "gate on a cross-origin check (chain_02/08/10) can "
+                             "reach their sink; pass the site URL to force "
+                             "same-origin.")
     args = parser.parse_args()
 
     dataset = Path(args.dataset).resolve()
@@ -119,11 +125,19 @@ def main():
     output_root = Path(args.output_dir) if args.output_dir else Path(tempfile.mkdtemp(prefix="hulk-necessity-out-"))
     output_root.mkdir(parents=True, exist_ok=True)
 
+    # The candidate carriers (anchors, imgs, forms) point at this URL. The
+    # fixtures that gate their chain on a cross-origin check
+    # (`!scriptUrl.startsWith(window.location.origin)`) only reach their sink
+    # when the carrier is cross-origin, so the default is a distinct host. The
+    # sink server answers any path, so the carrier resolves regardless.
+    candidate_href = args.candidate_href or f"https://candidate.hulk/x/"
+
     fixtures = sorted(safe_dir.glob("chain_*.html"))
     if args.only:
         fixtures = [f for f in fixtures if f.stem in args.only]
 
     print(f"Mode: {args.mode} | fixtures: {len(fixtures)} | site port: {site_port}")
+    print(f"Candidate href: {candidate_href}")
     print(f"Safe copies: {safe_dir}")
     print(f"Reports:     {output_root}\n")
 
@@ -132,7 +146,8 @@ def main():
         url = f"http://127.0.0.1:{site_port}/{page.name}"
         env = os.environ.copy()
         env["HULK_MAX_ABLATIONS"] = str(args.max_ablations)
-        proc = subprocess.run([str(SCAN), url, str(args.proxy_port), str(output_root)],
+        proc = subprocess.run([str(SCAN), url, str(args.proxy_port), str(output_root),
+                               "--candidate-href", candidate_href],
                               cwd=REPO, env=env, text=True, capture_output=True)
         log_path = output_root / f"{page.stem}.log"
         log_path.write_text(proc.stdout + "\n" + proc.stderr, encoding="utf-8")

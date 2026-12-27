@@ -1,3 +1,11 @@
+test_benchmark_totals (test_audit.ArchivedEvidence.test_benchmark_totals) ... ok
+test_cases_false_positive_rate (test_audit.ArchivedEvidence.test_cases_false_positive_rate) ... ok
+test_hashes (test_audit.ArchivedEvidence.test_hashes) ... ok
+test_retrospective_control (test_audit.ArchivedEvidence.test_retrospective_control) ... ok
+test_duplicates_excluded (test_audit.NegativeControls.test_duplicates_excluded) ... ok
+test_excluded_rows_do_not_dilute_false_positive_rate (test_audit.NegativeControls.test_excluded_rows_do_not_dilute_false_positive_rate) ... ok
+test_no_negative_denominator (test_audit.NegativeControls.test_no_negative_denominator) ... ok
+test_synthetic_negatives (test_audit.NegativeControls.test_synthetic_negatives) ... ok
 test_duplicate_mode_fixture_is_rejected_and_identified (test_reporting.TestClassification.test_duplicate_mode_fixture_is_rejected_and_identified) ... ok
 test_missing_round_verdict_or_failed_process_is_invalid (test_reporting.TestClassification.test_missing_round_verdict_or_failed_process_is_invalid) ... ok
 test_no_flow_with_coverage_gap_is_inconclusive (test_reporting.TestClassification.test_no_flow_with_coverage_gap_is_inconclusive) ... ok
@@ -17,6 +25,6 @@ test_invalid_outranks_inconclusive_and_unscored (test_reporting.TestScorecardAri
 test_no_flow_without_gap_is_scored_not_inconclusive (test_reporting.TestScorecardArithmetic.test_no_flow_without_gap_is_scored_not_inconclusive) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 0.001s
+Ran 25 tests in 0.003s
 
 OK

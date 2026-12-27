@@ -1,62 +1,88 @@
 # Grammar-expansion run — 2026-12-27
 
 Evidence for TASKS 0.2 (shape-selecting candidate grammar), the local-shadowing
-candidate fix, and the first genuine `chain` verdict. Reviewer: cline (with
+candidate fix, and the recorded concat `chain` verdict. Reviewer: cline (with
 ericx). Source revision and runtime versions unverified. Checksums use SHA-256.
 
 ## Preserved artifacts
 
 | File | Source | SHA-256 |
 | --- | --- | --- |
-| `chain-page-concat.necessity-report.json` | `/tmp/nec-concat3/chain-page-concat.necessity-report.json` | `917370c51613a263bc01ec474d058c4f61940db6ee58d42b06424d51b6690faa` |
+| `chain-page-concat.necessity-report.json` | `/tmp/nec-concat-grammar2/chain-page-concat.necessity-report.json` | `9f98c2af6d663083e0896289a90153a036c0245374975d0616758caa98bb6d67` |
 | `chain-page-concat.necessary-chain-markup.html` | `/tmp/nec-concat3/chain-page-concat.necessary-chain-markup.html` | `221c4a7d59f93a22a3b07f51c1d6a9ea24dba1829d795139a568489a8916b0cb` |
 | `stripped-summary.pre-localfilter.json` | `/tmp/bench-stripped-new/necessity-summary.json` | `e946362d548c69e3b8796561667dc9876f9a1e1f6b4fd935a37da16367870d47` |
-| `chain-page-nopayload.necessity-report.json` | `/tmp/nec-nopayload-localfilter/…` | `23e56c30d0409912…` |
-| `chain-page-nopayload-reflected.necessity-report.json` | `/tmp/nec-reflected-localfilter/…` | `4eeb0b5066e802ac…` |
-| `seeded-summary.json` | `/tmp/bench-seeded-grammar2/necessity-summary.json` | `23c90b361d1687687f1a9edffcbabf05c4772f688c37ee932e4f9a0e6b6acfce` |
-| `stripped-summary.json` | `/tmp/bench-stripped-localfilter/necessity-summary.json` | `c0c1a91a33605398…` |
+| `chain-page-nopayload.necessity-report.json` | `/tmp/nec-nopayload-localfilter/chain-page-nopayload.necessity-report.json` | `23e56c30d040991278008671d5d2af3fa7556aeb9fe2da4a352536af862f74a3` |
+| `chain-page-nopayload-reflected.necessity-report.json` | `/tmp/nec-reflected-localfilter/chain-page-nopayload-reflected.necessity-report.json` | `4eeb0b5066e802ac52e6898438c13934f27287c4e3311387983c8bc04324cd51` |
+| `seeded-summary.json` | `/tmp/bench-seeded-xorigin/necessity-summary.json` | `82531a8995ca2991612f41ada4da9c5ccef1636ec4a8ad4020b9f3b8eabce673` |
+| `stripped-summary.json` | `/tmp/bench-stripped-xorigin/necessity-summary.json` | `a65455b096560c522c17976d4be146bf7861fdc2b4bc2c11897d020e6e63130f` |
+| `cases-summary.json` | `/tmp/cases-summary.json` | `f2aa21ab7e3212741b17fe1ca6ccc0c19b84723ea795a114154567efa67f5a32` |
 
-The preserved copies are byte-identical to their `/tmp` sources (verified by
-re-hashing both sides). The concat report and markup are unchanged by the local
-filter (it only drops the `script` candidate, which is never necessary);
-`chain-page-concat.necessity-report.json` re-hashes to `9f98c2af6d663083…`
-under the local-filter scanner and still records `verdict: chain`, necessary
-`stageA, stageB, stageC`.
+The listed hashes match the archived files and the source copies at review time.
+The previous table pointed at the earlier concat run. The current report
+matches the grammar2 copy. The runs have different hashes.
+
+`quality.csv` preserves round labels, gap counts, warning text and source
+report hashes from the per-fixture JSON in the two current benchmark
+directories listed above. These fields are absent from the summary JSON.
+The original detailed benchmark reports remain outside this archive.
 
 ## Run provenance
 
+- **Cross-origin candidate run (current, both modes).** The candidate carriers
+  point at `https://candidate.hulk/x/` (`--candidate-href`, forwarded as
+  `HULK_CANDIDATE_HREF`). Fixtures 02/08/10 gate their chain on
+  `!scriptUrl.startsWith(window.location.origin)`; with the carrier on the site
+  origin the gate was always false and the chain died at branch 1. The
+  cross-origin carrier unblocks it. Seeded tally
+  `chain 0, single-gadget 0, no-chain 7, no-flow 3`; stripped tally
+  `chain 0, single-gadget 7, no-chain 0, no-flow 3`. chain_08 moves
+  `no-flow` → `single-gadget` in stripped mode with a real flow
+  (`SOURCE-FROM-WINDOW → SINK-TO-FUNCTION`, `seaInline` necessary); chain_09
+  stays `no-flow` in both modes for the reason below.
+- **chain_09 stripped no-flow is a strip artifact, not a grammar gap.**
+  `strip_payload` removes the region between `<body>` and the first `<script>`,
+  which contains `<div id="cusdis-comments">` (line 65, before the script at
+  line 72). The sink's `base` is `container = getElementById("cusdis-comments")`,
+  which is `null` once the div is stripped, so `checkTaintAtSinkInvokeFun`'s
+  `isDOMElement(base)` fails and `insertAdjacentHTML` never records a flow. The
+  report carries 0 coverage gaps, so the negative is *conclusive*: the candidate
+  grammar satisfies every read (`commentTemplate.dataset.html` resolves), the
+  sink simply has no DOM element to write into. A direct Playwright probe of the
+  same page with the div present reaches `insertAdjacentHTML` and prints
+  `Injecting custom template: <b>TPL</b>`, confirming the break is the missing
+  container, not the taint engine.
 - **Concat acceptance run** (`chain-page-concat.necessity-report.json`):
   `scan-necessary.sh http://127.0.0.1:8124/chain-page-concat.html 8899`,
   proxy on 8899, tests served on 8124 (`python3 -m http.server` from
   `tasks/dom-clobbering-site-scan/tests`). Verdict `chain`, necessary
   `stageA, stageB, stageC` in order `stageA@209 -> stageB@233 -> stageC@257`,
   sink `SINK-TO-SCRIPT-SRC`, `shapes: {stageA: form, stageB: form, stageC: form}`.
+- **Case suite, cross-origin** (`cases-summary.json`):
+  `cases/run-cases.py --suite dom-clobbering --summary …`, proxy on 8899.
+  3 cases scored (chain-page-concat `chain`/positive, chain-page-nopayload
+  `no-chain`/negative, chain-page-nopayload-reflected `single-gadget`/negative),
+  1 skipped (the `necessary-chain-markup.html` artifact, no `.expected.json`).
+  Confusion matrix `tp 1, fp 0, fn 0, tn 2`; **false-positive rate 0.0**. This
+  is the only scored source of negatives — the benchmark dataset carries
+  positive labels only, so its FPR denominator is zero.
 - **Stripped benchmark, pre-local-filter** (`stripped-summary.pre-localfilter.json`):
   `necessity-benchmark.py --mode stripped --output-dir /tmp/bench-stripped-new`,
   proxy on 8899. Tally `chain 0, single-gadget 3, no-chain 0, no-flow 7`
   (was `0 / 1 / 0 / 9` before the grammar change). Two fixtures move off
   `no-flow` into `single-gadget` (chain_03, chain_05); chain_06 unchanged;
   no regressions.
-- **Seeded benchmark, local-filter** (`seeded-summary.json`):
+- **Seeded benchmark, local-filter** (superseded by the cross-origin run;
+  retained for the local-shadowing control):
   `necessity-benchmark.py --mode seeded --output-dir /tmp/bench-seeded-grammar2`,
   proxy on 8899. Tally `chain 0, single-gadget 0, no-chain 10, no-flow 0` —
   the expected seeded outcome (the fixture's payload makes every injected
-  anchor redundant). This *restores* the December 27 rerun control
+  anchor redundant). This *restored* the December 27 rerun control
   (`2026-12-27-rerun/seeded-summary.json`, also 10/10 `no-chain`), which the
   source-seeded candidate pass had broken: seeding candidates from the page
   source injected shapes for locally-declared names (`document_obj`,
   `scripts`, `chunkIds`, `config`, `script`, `scriptUrl` in chain_02), and the
   injected markup — inserted before the fixture payload — displaced it, so the
   full-set round lost the baseline flow (chain_02 `no-chain` → `no-flow`).
-- **Stripped benchmark, local-filter** (`stripped-summary.json`):
-  `necessity-benchmark.py --mode stripped --output-dir
-  /tmp/bench-stripped-localfilter`, proxy on 8899. Tally unchanged at
-  `chain 0, single-gadget 3, no-chain 0, no-flow 7`; the only diff against the
-  pre-local-filter run is the `not_necessary` candidate lists (chain_03 drops
-  `polyfills`/`config`, chain_05 drops `comments`/`p`/`container`/`section`/
-  `comment`), i.e. locals are no longer injected. No verdict or necessary-set
-  change. This is the control that matters: the local filter fixes seeded mode
-  without disturbing discovery.
 - **Acceptance controls, local-filter** (`chain-page-nopayload*.json`):
   `chain-page-nopayload.html` → `no-chain` (the form shape now satisfies the
   `stageC.path` read, closing the gap, but the fixture's own default
@@ -87,23 +113,13 @@ Verified on the candidate sets: chain_02 now seeds
 dropped); `chain-page-concat.html` still seeds `stageA, stageB, stageC` (its
 stages are read via `window.`).
 
-## Classification of the seven `no-flow` fixtures (stripped, new grammar)
+## Coverage accounting
 
-| Fixture | Verdict | Coverage gaps | Classification |
-| --- | --- | ---: | --- |
-| chain_01_amp_config_loader | no-flow | 2 (`debugModules.length`) | inconclusive |
-| chain_02_webpack_hmr | no-flow | 5 (`scripts.length`, `chunkIds.length`, `document_obj.getElementsByTagName`) | inconclusive |
-| chain_04_settings_eval | no-flow | 6 (`obj.length`, `dataset.timezone`, `dataset.location`) | inconclusive |
-| chain_07_umeditor_document_write | no-flow | 4 (`toolbar.js`, `origin.var`) | inconclusive |
-| chain_08_seajs_function_ctor | no-flow | 2 (`scripts.length`) | inconclusive |
-| chain_09_cusdis_insertadjacenthtml | no-flow | 2 (`cs.dataset`, `container.insertAdjacentHTML`) | inconclusive |
-| chain_10_analytics_inline_script | no-flow | 0 | conclusive negative |
-
-Six of the seven are *inconclusive* — the candidate grammar cannot express the
-read (non-reflected `length` on an anchor, `dataset` on an HTMLCollection, a
-`getElementById` result mis-rooted as a candidate). chain_10 is the one
-*conclusive* negative: every injected shape resolves, yet no flow is recorded,
-because its sink (`script.textContent = trackerHook.dataset.code`) sits behind
-a `currentScript.src` cross-origin gate that the anchor grammar cannot make
-cross-origin. This matches the scorecard's prediction-mapping rule: gapless
-`no-flow` is a conclusive negative, `no-flow` with a gap is inconclusive.
+The pre-filter stripped run had six no-flow verdicts with gaps. The
+local-filter run had four. The cross-origin run has one (stripped chain_04)
+plus two in seeded mode (chain_09, chain_10, each carrying a single
+`dataset.*` gap). Closing the coverage gaps did not by itself produce a flow,
+so a `no-flow` with zero gaps is now a *conclusive* negative rather than an
+inconclusive one — which is what moves the inconclusive count down. See
+[the scorecard](../scorecard.md) for gap counts across all verdicts and the
+effect of incomplete runs on interpretation.

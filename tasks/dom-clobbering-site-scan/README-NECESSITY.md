@@ -92,6 +92,25 @@ python3 tasks/dom-clobbering-site-scan/necessity-benchmark.py \
 Each fixture costs `2 + k` browser runs, where `k` is the number of observed
 properties (`--max-ablations`, default 12, caps the ablation count).
 
+### The candidate carrier origin
+
+The synthesized carriers (anchors, images, forms) point at `candidateHref`. By
+default `necessity-benchmark.py` uses `https://candidate.hulk/x/` — a distinct
+host — and `scan-necessary.sh` defaults to the site URL itself. Fixtures 02/08/10
+gate their chain on `!scriptUrl.startsWith(window.location.origin)`, so a
+same-origin carrier makes the gate false and the chain dies at branch 1. Pass
+`--candidate-href <url>` to either driver to override:
+
+```sh
+./tasks/dom-clobbering-site-scan/scan-necessary.sh 8080 8899 \
+  --candidate-href https://candidate.hulk/x/
+python3 tasks/dom-clobbering-site-scan/necessity-benchmark.py \
+  --mode stripped --candidate-href https://other.example/ --output-dir /tmp/nec
+```
+
+The benchmark's sink server answers any path, so the carrier resolves
+regardless of host.
+
 ## Outputs
 
 Per fixture, in the report directory:
@@ -241,7 +260,7 @@ is correct here — `stageA` and `stageB` are gates that make the sink reachable
 but removing either anchor leaves the recorded flow intact, because the flow's
 signature only names the source that reached the sink.
 
-### Shape-selecting grammar and a genuine chain (2026-12-27)
+### Shape-selecting grammar and the concatenation control (2026-12-27)
 
 The candidate grammar was expanded from `<a id name href>`-only to a
 **shape-selecting** grammar (TASKS 0.2). `candidateFor(name, readInfo)` reads
@@ -275,24 +294,10 @@ stages each contribute their value to the sink:
 script.src = window.stageA.prefix + window.stageB.base + window.stageC.path;
 ```
 
-The `+` operator merges the taint sources of both operands, so every stage's
-value is load-bearing. Result:
-
-```text
-[full-set] flows=1
-[ablate] stageA: NECESSARY (0/1 flows survive)
-[ablate] stageB: NECESSARY (0/1 flows survive)
-[ablate] stageC: NECESSARY (0/1 flows survive)
-Verdict: chain
-Reason:  3 necessary properties read in order stageA@209 -> stageB@233 -> stageC@257.
-shapes:  {stageA: form, stageB: form, stageC: form}
-```
-
-This is the first `chain` verdict on a payload-free fixture. The contrast with
-`chain-page-nopayload.html` (truthy-default gates → `no-chain`) and
-`chain-page-nopayload-reflected.html` (reflected read, truthy gates →
-`single-gadget`) isolates the two variables: the read must be satisfiable by the
-grammar **and** each stage's value must contribute to the sink.
+The recorded verdict was `chain`. Removing each source separately changed
+the three-source signature but left one tainted flow each time. This passes
+the multi-source regression check and counts as a false positive for
+control-flow gating. See the [scorecard](evaluation/scorecard.md).
 
 **Local-shadowing candidate fix.** `sourceReadNames` seeds the candidate set
 from the page source's dotted reads, but it originally also seeded from
@@ -332,12 +337,42 @@ fixtures off `no-flow` into `single-gadget` with no regressions:
 | the other seven | no-flow | no-flow (unchanged) |
 
 Tally: `chain 0, single-gadget 3, no-chain 0, no-flow 7` (was `0 / 1 / 0 / 9`).
-None of the ten reaches `chain`: each is a multi-gadget page whose stages gate
-on truthy defaults or reach the sink through separate flows, so the necessary
-set is larger than one but the reads do not co-occur in a single flow signature.
-That is the dataset's structure, not a grammar gap — the dedicated
-`chain-page-concat.html` fixture proves the detector reaches `chain` when the
-values are load-bearing.
+None of the ten reaches `chain`. These counts do not distinguish dataset
+effects from detector limitations.
+
+**Cross-origin candidate carrier and the `document.scripts` shape.** Two changes
+moved the stripped tally to `chain 0, single-gadget 7, no-chain 0, no-flow 3`:
+
+- *Cross-origin carriers.* The synthesized carriers pointed at `baseUrl.href`
+  (the site's own origin), so fixtures 02/08/10 — which gate on
+  `!scriptUrl.startsWith(window.location.origin)` — died at branch 1. The
+  default carrier host is now `https://candidate.hulk/x/` (`--candidate-href`).
+- *Two-carrier `document.scripts` shape.* `document.scripts` resolves through
+  the document's *named element collection* only when **≥2** elements share the
+  name; with one, the IDL `HTMLCollection` (script elements only) wins and the
+  page's own inline script stays the last member. `candidateFor` now emits two
+  `<img name=N>` carriers whenever any read chain on a `document`-rooted name
+  ends in `length` (the shape is selected by the read, not a hardcoded name
+  list). chain_08 moved `no-flow` → `single-gadget` with a real flow
+  (`SOURCE-FROM-WINDOW → SINK-TO-FUNCTION`, `seaInline` necessary).
+
+chain_09 stays `no-flow` in both modes, and this is a **strip artifact, not a
+grammar gap**: `strip_payload` removes the region between `<body>` and the first
+`<script>`, which contains `<div id="cusdis-comments">` — the element the sink
+writes into. `container = getElementById("cusdis-comments")` is then `null`, so
+`checkTaintAtSinkInvokeFun`'s `isDOMElement(base)` fails and `insertAdjacentHTML`
+records no flow. The report carries 0 coverage gaps, so the negative is
+*conclusive*: the grammar satisfies every read (`commentTemplate.dataset.html`
+resolves), the sink simply has no DOM element to write into. A direct Playwright
+probe with the div present reaches the sink and prints
+`Injecting custom template: <b>TPL</b>`.
+
+Seeded tally under the cross-origin carrier: `chain 0, single-gadget 0, no-chain
+7, no-flow 3` (baseline flows 14, full-set flows 10). The three `no-flow`
+fixtures (02, 09, 10) lose their baseline flow in the full-set round because the
+injected markup displaces the fixture's own payload; 09 and 10 each carry a
+single `dataset.*` coverage gap, so they are inconclusive rather than conclusive
+negatives.
 
 ## Limitations
 
@@ -347,9 +382,17 @@ values are load-bearing.
 - The candidate grammar is now **shape-selecting** (TASKS 0.2): reflected IDL
   reads stay on an `<a id name href>` anchor, one-level reads `N.prop` become a
   single `<form id=N>` with named controls, two-level reads `N.a.b` become two
-  same-id `<form id=N>` (collection named access), and `dataset.*` reads become
-  an `<i id=N data-leaf>` carrier. Still not synthesized: `<img
-  name="currentScript">`, `<img name="scripts">`, and the `cid:` scheme.
+  same-id `<form id=N>` (collection named access), `dataset.*` reads become an
+  `<i id=N data-leaf>` carrier, and `document`-rooted names read as a collection
+  (a `.length` chain) become **two** `<img name=N>` carriers so the last member's
+  `.src` is the carrier's. Still not synthesized: `<img name="currentScript">`
+  and the `cid:` scheme.
+- `strip_payload` removes everything between `<body>` and the first `<script>`,
+  which can delete application scaffolding the sink needs. chain_09's
+  `<div id="cusdis-comments">` is removed, so its `insertAdjacentHTML` sink has a
+  `null` base and records no flow even though the grammar satisfies every read.
+  A stripped `no-flow` with zero coverage gaps is therefore conclusive about the
+  *grammar* but not always about the *page*.
 - A `chain` verdict requires each stage's **value to contribute to the sink**
   (e.g. via `+`), not merely to gate on truthiness. A page whose defaults are
   always-truthy objects (`window.stageA = window.stageA || { enabled: false }`)
@@ -363,41 +406,14 @@ values are load-bearing.
 
 ## Evaluation status (2026-12-27)
 
-Full scoring, labels, and the coverage table live in
-[evaluation/scorecard.md](evaluation/scorecard.md); the reconciliation of
-the December 27 runs and the Phase 0.1 acceptance review are in
-[evaluation/review.md](evaluation/review.md). The reporting rules are tested
-independently by `evaluation/test_reporting.py` (17 tests, see
-`evaluation/test-results.txt`).
-
-Supported claims, in one paragraph each:
-
-- **Seeded mode** (fixtures keep their payload): the detector reproduces the
-  documented behaviour — all ten fixtures reach their sink at baseline and
-  full-set (14/14 flows) — but no injected anchor is ever necessary, because
-  the fixture's own payload already supplies the clobbering. Verdict: 10/10
-  `no-chain`, which is the expected outcome, not a failure. The
-  local-shadowing candidate fix restored this control after the source-seeded
-  candidate pass had broken it (chain_02 `no-chain` → `no-flow`).
-- **Stripped mode** (payload removed): the shape-selecting scanner detects
-  0/10 chains and 3 single gadgets (chain_03, chain_05, chain_06). Four of
-  the seven `no-flow` verdicts carry coverage gaps and are *inconclusive* —
-  the grammar cannot express reads like `obj.length`, `toolbar.js`, or
-  `dataset.embed` — and three (chain_01, chain_02, chain_10) are conclusive
-  negatives within the grammar's reach. The local-shadowing filter moved
-  chain_01 and chain_02 from inconclusive to conclusive negative by removing
-  gaps misattributed to `var` locals.
-- **Not claimed:** any chain verdict on this dataset. The chains are real;
-  the candidate generator (TASKS 0.2 in [TASKS.md](TASKS.md)) is the gating
-  work. The dedicated `tests/chain-page-concat.html` fixture proves the
-  detector reaches `chain` when each stage's value is load-bearing.
-
-Outstanding gaps: reviewed negative cases (the dataset is all-positive),
-grammar expansion beyond `<a id name href>` (the shape-selecting grammar now
-covers reflected reads, one-level `N.prop`, two-level `N.a.b`, and `dataset.*`;
-still missing `<img name="currentScript">`, `<img name="scripts">`, and the
-`cid:` scheme), and the Phase 0.3/0.4 case suites. Totals above reproduce from
-`evaluation/2026-12-27/results.csv`,
-`evaluation/2026-12-27-rerun/{seeded,stripped}-summary.json`, and
-`evaluation/2026-12-27-grammar/{seeded,stripped}-summary.json` without access
-to `/tmp`.
+The [scorecard](evaluation/scorecard.md) separates raw verdicts, coverage gaps,
+inconclusive rows and retrospective controls. Neither ten-page benchmark
+recorded a chain, and the benchmark dataset carries positive labels only, so
+`FP/(FP+TN)` has a zero denominator there. The **case suite** now supplies the
+negatives: `cases/dom-clobbering/neg/` holds two payload-free controls
+(`no-chain` and `single-gadget`), and `cases/run-cases.py --summary` emits
+`evaluation/2026-12-27-grammar/cases-summary.json` with the confusion matrix
+(`tp 1, fp 0, fn 0, tn 2`) and a **false-positive rate of 0.0**. The offline
+tests (`python3 -m unittest discover -s evaluation -p 'test_*.py'`, 25 tests)
+cover reporting, archived evidence, and the assertion that the case-suite FPR is
+computable.

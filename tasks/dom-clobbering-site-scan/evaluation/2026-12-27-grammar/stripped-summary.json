@@ -22,12 +22,23 @@
       "baseline_observed": [
         "currentScript"
       ],
-      "fullset_flows": 0,
-      "verdict": "no-flow",
-      "chain": [],
-      "necessary": [],
-      "not_necessary": [],
-      "sinks": [],
+      "fullset_flows": 2,
+      "verdict": "single-gadget",
+      "chain": [
+        "hotUpdatePath@977"
+      ],
+      "necessary": [
+        "currentScript",
+        "WEBPACK_CONFIG",
+        "hotUpdatePath"
+      ],
+      "not_necessary": [
+        "__webpack_require__",
+        "update"
+      ],
+      "sinks": [
+        "SINK-TO-SCRIPT-SRC"
+      ],
       "returncode": 0
     },
     {
@@ -147,12 +158,27 @@
       "baseline_observed": [
         "UMEDITOR_HOME_URL"
       ],
-      "fullset_flows": 0,
-      "verdict": "no-flow",
-      "chain": [],
-      "necessary": [],
-      "not_necessary": [],
-      "sinks": [],
+      "fullset_flows": 1,
+      "verdict": "single-gadget",
+      "chain": [
+        "UMEDITOR_HOME_URL@57"
+      ],
+      "necessary": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar"
+      ],
+      "not_necessary": [
+        "below",
+        "clobbered",
+        "write",
+        "toolbar",
+        "origin",
+        "assets"
+      ],
+      "sinks": [
+        "SINK-TO-DOCUMENT-WRITE"
+      ],
       "returncode": 0
     },
     {
@@ -161,12 +187,26 @@
       "baseline_observed": [
         "scripts"
       ],
-      "fullset_flows": 0,
-      "verdict": "no-flow",
-      "chain": [],
-      "necessary": [],
-      "not_necessary": [],
-      "sinks": [],
+      "fullset_flows": 1,
+      "verdict": "single-gadget",
+      "chain": [
+        "seaInline@553"
+      ],
+      "necessary": [
+        "scripts",
+        "seaModules",
+        "seaInline"
+      ],
+      "not_necessary": [
+        "mode",
+        "clobbered",
+        "present",
+        "dataset",
+        "resolution"
+      ],
+      "sinks": [
+        "SINK-TO-FUNCTION"
+      ],
       "returncode": 0
     },
     {
@@ -189,20 +229,33 @@
       "baseline_observed": [
         "currentScript"
       ],
-      "fullset_flows": 0,
-      "verdict": "no-flow",
-      "chain": [],
-      "necessary": [],
-      "not_necessary": [],
-      "sinks": [],
+      "fullset_flows": 1,
+      "verdict": "single-gadget",
+      "chain": [
+        "trackerHook@393"
+      ],
+      "necessary": [
+        "currentScript",
+        "analyticsConfig",
+        "trackerHook"
+      ],
+      "not_necessary": [
+        "mode",
+        "clobbered",
+        "present",
+        "dataset"
+      ],
+      "sinks": [
+        "SINK-TO-SCRIPT-TEXT"
+      ],
       "returncode": 0
     }
   ],
   "counts": {
     "total": 10,
     "chain": 0,
-    "single_gadget": 3,
+    "single_gadget": 7,
     "no_chain": 0,
-    "no_flow": 7
+    "no_flow": 3
   }
 }

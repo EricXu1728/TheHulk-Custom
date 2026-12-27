@@ -134,19 +134,38 @@ them. The shape choice is recorded per necessary name in `report.shapes`.
 - [ ] `<img name="currentScript">` (the webpack/mavo/mathjax primitive).
       - Not yet a distinct shape; `currentScript` reads still fall back to the
         anchor. Deferred to 0.3 if a `pos/` case needs it.
-- [ ] `<img name="scripts">` for `document.scripts[len-1].src`.
-      - Deferred with the above.
+- [x] `<img name="scripts">` for `document.scripts[len-1].src`.
+      - Done via the two-carrier emission in `candidateFor`. `document.scripts`
+        resolves through the document's *named element collection* only when
+        **≥2** elements share the name; with one, the IDL `HTMLCollection`
+        (script elements only) wins and the page's own inline script stays the
+        last member, so a single carrier never reaches the sink. The shape is
+        chosen by "is this name read through `document`"
+        (`documentRootedNames`/`needsImgShape`) plus "is it read as a
+        collection" (a `.length` chain), not a hardcoded name list: when any
+        read chain on the name ends in `length`, `candidateFor` emits **two**
+        `<img name=N>` carriers, and the last member's `.src` is the carrier's.
+        Verified by probe (2×`<img name="scripts">` → `document.scripts` =
+        `[IMG, IMG]`; 2×`<script name="scripts">` → length 3, last is the page
+        script with `src=""`). chain_08 moved `no-flow` → `single-gadget` with a
+        real flow (`SOURCE-FROM-WINDOW → SINK-TO-FUNCTION`, `seaInline`
+        necessary).
 - [ ] `cid:` opaque scheme for the `innerHTML` quote-breakout case.
       - Deferred; no `pos/` case exercises it yet.
 
-**Acceptance (met 2026-12-27):** `tests/chain-page-concat.html` — a payload-free
-page whose three stages each contribute their value to the sink via
-`script.src = stageA.prefix + stageB.base + stageC.path` — yields a genuine
-`chain` verdict with all three stages NECESSARY in order, and
-`shapes: {stageA: form, stageB: form, stageC: form}`. The `+` operator merges
-the taint sources of both operands, so each stage's value is load-bearing; this
-is what the truthy-default gates in `chain-page-nopayload{,-reflected}.html`
-cannot express (see [evaluation/review.md](evaluation/review.md)).
+**Cross-origin candidate carrier.** The synthesized carriers point at
+`candidateHref`, which defaults to `baseUrl.href` — the site's own origin.
+Fixtures 02/08/10 gate their chain on
+`!scriptUrl.startsWith(window.location.origin)`, so the gate was always false
+and the chain died at branch 1. `scan-necessary.sh --candidate-href <url>`
+(forwarded as `HULK_CANDIDATE_HREF`) and `necessity-benchmark.py
+--candidate-href <url>` (default `https://candidate.hulk/x/`) move the carrier
+to a distinct host. The sink server answers any path, so the carrier resolves
+regardless. This is what unblocks chain_08's flow.
+
+**Partial acceptance.** The concat fixture passes its signature regression.
+Its unconditional reads make the verdict a false positive for the gated
+research definition. See [review](evaluation/scorecard.md).
 
 **Candidate sourcing fix:** the candidate set is now seeded from the page
 source's reads (`sourceReadNames`), unioned with the baseline's observed
@@ -186,9 +205,19 @@ last segment of the chain group. The previous `rest[0]`-only logic added
 
 Each must fail for a *stated* reason.
 
-- [ ] **Independent observations** — A, B, C each reach unrelated operations;
+- [x] **Independent observations** — A, B, C each reach unrelated operations;
       only C reaches the sink. Expected `single-gadget`. This is the exact
       structure the old criterion could not distinguish.
+      - Landed as `cases/dom-clobbering/neg/chain-page-nopayload-reflected.html`
+        (expect `single-gadget`, `stageC` necessary, `shapes: {stageC: a}`) and
+        `cases/dom-clobbering/neg/chain-page-nopayload.html` (expect `no-chain`:
+        the three stages gate on truthiness only and the sink value is satisfied
+        by the fixture's own default, so nothing is necessary). Each carries a
+        `<stem>.expected.json` with a written `why`, and a `mode=cases` row in
+        `evaluation/labels.csv` (`expected=negative`). Both pass under
+        `cases/run-cases.py`; together with the `pos/` concat case they give the
+        suite a non-zero negative denominator, so the false-positive rate is
+        computable (currently 0.0 — see `evaluation/2026-12-27-grammar/cases-summary.json`).
 - [ ] **Necessary-but-ungated** — all three necessary, but no control-flow
       dependency between them. Expected `chain` with a note that gating is
       unproven; documents the criterion's limit.

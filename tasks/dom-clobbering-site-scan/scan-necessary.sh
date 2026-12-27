@@ -13,7 +13,7 @@ TASK_PATH=$(dirname "$SCRIPT_PATH")
 THEHULK_PATH=$(realpath "$TASK_PATH/../..")
 
 usage() {
-  echo "Usage: $0 <site-port|site-url> [proxy-port] [report-dir]" >&2
+  echo "Usage: $0 <site-port|site-url> [proxy-port] [report-dir] [--candidate-href <url>]" >&2
   exit 2
 }
 
@@ -22,16 +22,27 @@ TARGET_INPUT=$1
 shift
 PROXY_PORT=8899
 REPORT_DIR=""
+CANDIDATE_HREF=""
 
 if [[ $# -gt 0 && "$1" =~ ^[0-9]+$ ]]; then
   PROXY_PORT=$1
   shift
 fi
-if [[ $# -gt 0 ]]; then
-  REPORT_DIR=$1
-  shift
-fi
-if [[ $# -gt 0 ]]; then usage; fi
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --candidate-href)
+      [[ $# -ge 2 ]] || { usage; exit 2; }
+      CANDIDATE_HREF=$2
+      shift 2
+      ;;
+    *)
+      # Positional report-dir (back-compatible with the old signature).
+      REPORT_DIR=$1
+      shift
+      ;;
+  esac
+done
+if [[ -n "$REPORT_DIR" && "$REPORT_DIR" =~ ^-- ]]; then usage; fi
 
 if [[ "$TARGET_INPUT" =~ ^[0-9]+$ ]]; then
   SITE_URL="http://127.0.0.1:$TARGET_INPUT/"
@@ -64,6 +75,7 @@ HULK_RUN_ID="$RUN_ID" \
 HULK_OUTPUT_DIR="$OUTPUT_DIR" \
 HULK_WORKSPACE="$WORKSPACE" \
 HULK_SITE_URL="$SITE_URL" \
+HULK_CANDIDATE_HREF="$CANDIDATE_HREF" \
 HULK_BROWSER_CONFIG="$BROWSER_CONFIG" \
 node "$TASK_PATH/discover-chains-necessary.js"
 

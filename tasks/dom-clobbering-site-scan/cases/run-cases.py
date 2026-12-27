@@ -45,6 +45,27 @@ REPO = Path(__file__).resolve().parents[3]
 TASK = REPO / "tasks" / "dom-clobbering-site-scan"
 SCAN = TASK / "scan-necessary.sh"
 
+sys.path.insert(0, str(TASK / "evaluation"))
+import reporting  # noqa: E402  (path set up above)
+
+
+def build_summary(score_rows, counts, output_root, candidate_href):
+    """Assemble the machine-readable case summary.
+
+    Carries the per-case rows (shaped for `reporting.score()`) plus the
+    aggregated scorecard, so the false-positive rate is computable from the
+    case suite's negatives alone — the benchmark dataset has positives only.
+    """
+    aggregates = reporting.score(score_rows)
+    return {
+        "mode": "cases",
+        "output_root": str(output_root),
+        "candidate_href": candidate_href,
+        "case_counts": counts,
+        "rows": score_rows,
+        "aggregates": aggregates,
+    }
+
 
 def free_port():
     with socket.socket() as sock:
@@ -98,15 +119,45 @@ def compare(report, expectation):
     return (not problems), problems
 
 
-def scan_case(html_path, site_port, proxy_port, output_root):
+def scan_case(html_path, site_port, proxy_port, output_root, candidate_href=None):
     """Run scan-necessary.sh over one case; return (report, returncode, log)."""
     url = f"http://127.0.0.1:{site_port}/{html_path.name}"
+    argv = [str(SCAN), url, str(proxy_port), str(output_root)]
+    if candidate_href:
+        argv += ["--candidate-href", candidate_href]
     env = os.environ.copy()
-    proc = subprocess.run([str(SCAN), url, str(proxy_port), str(output_root)],
-                          cwd=REPO, env=env, text=True, capture_output=True)
+    proc = subprocess.run(argv, cwd=REPO, env=env, text=True, capture_output=True)
     report_path = output_root / f"{html_path.stem}.necessity-report.json"
     report = json.loads(report_path.read_text()) if report_path.exists() else {}
     return report, proc.returncode, proc.stdout + "\n" + proc.stderr
+
+
+def score_row(suite_name, html_path, report, returncode, expectation):
+    """Build one reporting.score() row from a scanned case.
+
+    The row carries the fields `evaluation/reporting.py` classifies on: mode,
+    fixture, verdict, returncode, rounds, coverage_gaps, and the independent
+    expected label. `expected` comes from the case's design (the
+    `.expected.json` verdict), never from the scanner's verdict: a case whose
+    expected verdict is `chain` is a positive, anything else a negative.
+    """
+    expected_verdict = (expectation or {}).get("verdict")
+    expected = "positive" if expected_verdict == "chain" else "negative"
+    rounds = "|".join(r.get("label", "") for r in report.get("rounds", []))
+    gaps = report.get("coverageGaps") or []
+    return {
+        "mode": "cases",
+        "fixture": html_path.name,
+        "verdict": report.get("verdict") or "",
+        "returncode": str(returncode),
+        "rounds": rounds,
+        "coverage_gaps": "|".join(
+            f"{g.get('name')}.{g.get('property')}" if isinstance(g, dict) else str(g)
+            for g in gaps),
+        "expected": expected,
+        "evidence": f"cases/{suite_name}/{html_path.name} design + .expected.json",
+        "reviewer": "cline",
+    }
 
 
 def main():
@@ -117,6 +168,16 @@ def main():
     parser.add_argument("--cases-dir", default=str(TASK / "cases"))
     parser.add_argument("--proxy-port", type=int, default=8899)
     parser.add_argument("--output-dir", default=None)
+    parser.add_argument("--candidate-href", default=None,
+                        help="URL the synthesized candidate carriers point at; "
+                             "forwarded to scan-necessary.sh. Defaults to the "
+                             "scanner's own (the site URL), so pass a distinct "
+                             "host for fixtures that gate on a cross-origin "
+                             "check.")
+    parser.add_argument("--summary", default=None,
+                        help="Path to write a machine-readable summary JSON "
+                             "(per-case rows plus the reporting.score() "
+                             "aggregates, including false_positive_rate).")
     args = parser.parse_args()
 
     if not SCAN.is_file():
@@ -150,6 +211,7 @@ def main():
     output_root.mkdir(parents=True, exist_ok=True)
 
     results = []
+    score_rows = []
     for suite, html_path, dest in case_files:
         expectation = load_expectation(html_path)
         stem = f"{suite.name}__{html_path.stem}"
@@ -159,12 +221,14 @@ def main():
             results.append((suite.name, html_path.name, "skip", []))
             continue
         report, returncode, log = scan_case(dest, site_port, args.proxy_port,
-                                            output_root)
+                                            output_root, args.candidate_href)
         (output_root / f"{stem}.log").write_text(log, encoding="utf-8")
         if returncode != 0:
             print(f"   EXIT {returncode}; see {output_root / (stem + '.log')}")
             results.append((suite.name, html_path.name, "error",
                             [f"exit {returncode}"]))
+            score_rows.append(score_row(suite.name, html_path, report,
+                                        returncode, expectation))
             continue
         passed, problems = compare(report, expectation)
         status = "pass" if passed else "FAIL"
@@ -174,6 +238,8 @@ def main():
         for problem in problems:
             print(f"      - {problem}")
         results.append((suite.name, html_path.name, status, problems))
+        score_rows.append(score_row(suite.name, html_path, report,
+                                    returncode, expectation))
 
     server.shutdown()
     server.server_close()
@@ -184,6 +250,18 @@ def main():
         counts[status] = counts.get(status, 0) + 1
     print(f"CASES: {len(results)} | " + " | ".join(f"{k} {v}" for k, v in counts.items()))
     print(f"Reports: {output_root}")
+
+    if args.summary:
+        summary = build_summary(score_rows, counts, output_root, args.candidate_href)
+        summary_path = Path(args.summary)
+        summary_path.parent.mkdir(parents=True, exist_ok=True)
+        summary_path.write_text(json.dumps(summary, indent=2) + "\n",
+                                encoding="utf-8")
+        agg = summary["aggregates"]
+        fpr = agg.get("false_positive_rate")
+        print(f"Summary: {summary_path}")
+        print(f"  FPR = {fpr if fpr is not None else 'n/a (no negatives scored)'}")
+
     return 0 if counts["FAIL"] == 0 and counts["error"] == 0 else 1
 
 
