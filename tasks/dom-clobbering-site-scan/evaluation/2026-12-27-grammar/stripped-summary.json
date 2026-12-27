@@ -52,11 +52,11 @@
         "loader",
         "a",
         "Element",
-        "polyfills",
         "URL",
         "base",
-        "config",
-        "root"
+        "root",
+        "script",
+        "bundle"
       ],
       "sinks": [
         "SINK-TO-SCRIPT-SRC"
@@ -99,12 +99,7 @@
       "not_necessary": [
         "data",
         "c",
-        "comments",
-        "p",
-        "container",
-        "section",
         "avatarDefault",
-        "comment",
         "payload"
       ],
       "sinks": [

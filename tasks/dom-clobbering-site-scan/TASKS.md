@@ -67,14 +67,16 @@ adding any new class. This is the prerequisite for everything below.
 - [ ] **Acceptance:** `tests/chain-page-nopayload.html` reaches its sink with
       `stageC` resolving to the anchor, and `script.src` carrying the anchor's
       `href` rather than `/local/`.
-      - **NOT MET on the original fixture** (see
+      - **NOT MET on the literal criterion** (see
         [evaluation/review.md](evaluation/review.md), "Phase 0.1 acceptance
-        review"). `stageC` does resolve to the anchor, but the fixture reads
-        `stageC.path`, which is not a reflected IDL attribute, so the read
-        yields `undefined` and the taint is dropped at
-        `TaintHelper.createTaintValue`. The sink receives
-        `"undefinedmodule.js"`. The criterion stays open until the candidate
-        grammar can supply non-reflected reads (0.2).
+        review"). Under the shape-selecting grammar (0.2) the `stageC.path`
+        read *is* now satisfiable — the form shape supplies it and the gap
+        closes — but the verdict is `no-chain`, not `chain`: the fixture's own
+        default `{path:"/local/"}` already yields the identical flow signature,
+        so the injected anchor is redundant. The literal criterion ("`script.src`
+        carrying the anchor's `href` rather than `/local/`") stays open pending
+        a case where the injected value is load-bearing;
+        `tests/chain-page-concat.html` reaches `chain`.
       - `tests/chain-page-nopayload-reflected.html` (reading `stageC.href`)
         satisfies the acceptance criterion exactly and yields
         `single-gadget` with `stageC` NECESSARY — recorded as a separate
@@ -151,6 +153,17 @@ source's reads (`sourceReadNames`), unioned with the baseline's observed
 window/document reads. The baseline alone is insufficient for payload-free pages
 whose defaults are object literals (`window.stageA = window.stageA || {…}`),
 which record no window-property source at baseline.
+
+**Local-shadowing candidate fix:** `sourceReadNames` excludes `var/let/const`-
+declared names from the *bare* read pass. A local shadows any global of the same
+name, so a bare `X.y` read is a read on the local, not on a clobberable global;
+injecting a shape for a local displaced the fixture's own payload and broke the
+seeded control (chain_02 `no-chain` → `no-flow`). `window.X` reads still reach
+the global, and a local assigned from a global (`var config = window.X`) is
+covered by the windowed pass plus `propertyReads`' alias pass. This restores
+the seeded benchmark to 10/10 `no-chain` (14/14 flows) without changing the
+stripped tally. See
+[evaluation/2026-12-27-grammar/provenance.md](evaluation/2026-12-27-grammar/provenance.md).
 
 **`propertyReads` rooting fix:** chains are rooted at the first segment naming a
 candidate, and the property read on the root is the segment immediately after it

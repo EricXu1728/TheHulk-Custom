@@ -19,8 +19,7 @@
         "stageA",
         "stageB",
         "stageC",
-        "head",
-        "script"
+        "head"
       ],
       "observed": [
         "stageA",
@@ -57,8 +56,7 @@
       "injected": [
         "stageB",
         "stageC",
-        "head",
-        "script"
+        "head"
       ],
       "flowCount": 1,
       "baselineFlowCount": 1,
@@ -96,8 +94,7 @@
       "injected": [
         "stageA",
         "stageC",
-        "head",
-        "script"
+        "head"
       ],
       "flowCount": 1,
       "baselineFlowCount": 1,
@@ -135,8 +132,7 @@
       "injected": [
         "stageA",
         "stageB",
-        "head",
-        "script"
+        "head"
       ],
       "flowCount": 1,
       "baselineFlowCount": 1,
@@ -174,51 +170,7 @@
       "injected": [
         "stageA",
         "stageB",
-        "stageC",
-        "script"
-      ],
-      "flowCount": 1,
-      "baselineFlowCount": 1,
-      "survivingSignatures": [
-        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|stageA@209,stageB@233,stageC@257|273"
-      ],
-      "lostSignatures": [],
-      "necessary": false,
-      "observed": [
-        "stageA",
-        "stageB",
-        "stageC",
-        "head"
-      ],
-      "flows": [
-        {
-          "sourceReason": "SOURCE-FROM-WINDOW",
-          "sinkReason": "SINK-TO-SCRIPT-SRC",
-          "reads": [
-            {
-              "name": "stageA",
-              "location": 209
-            },
-            {
-              "name": "stageB",
-              "location": 233
-            },
-            {
-              "name": "stageC",
-              "location": 257
-            }
-          ],
-          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|stageA@209,stageB@233,stageC@257|273"
-        }
-      ]
-    },
-    {
-      "removed": "script",
-      "injected": [
-        "stageA",
-        "stageB",
-        "stageC",
-        "head"
+        "stageC"
       ],
       "flowCount": 1,
       "baselineFlowCount": 1,
@@ -265,8 +217,7 @@
     "stageC"
   ],
   "notNecessary": [
-    "head",
-    "script"
+    "head"
   ],
   "chain": [
     {

@@ -289,10 +289,36 @@ shapes:  {stageA: form, stageB: form, stageC: form}
 ```
 
 This is the first `chain` verdict on a payload-free fixture. The contrast with
-`chain-page-nopayload.html` (truthy-default gates → `single-gadget`) and
+`chain-page-nopayload.html` (truthy-default gates → `no-chain`) and
 `chain-page-nopayload-reflected.html` (reflected read, truthy gates →
 `single-gadget`) isolates the two variables: the read must be satisfiable by the
 grammar **and** each stage's value must contribute to the sink.
+
+**Local-shadowing candidate fix.** `sourceReadNames` seeds the candidate set
+from the page source's dotted reads, but it originally also seeded from
+*locally declared* names (`var/let/const X`), which shadow any global `X`. A
+bare `X.y` read is then a read on the local, not on a clobberable global, and
+injecting a shape for a local displaced the fixture's own payload — breaking the
+seeded control (chain_02 `no-chain` → `no-flow`, full-set flows 0). The fix
+excludes `var/let/const`-declared names from the *bare* read pass only:
+
+- `window.X` still reaches the global even when a local `X` exists, so the
+  windowed pass is untouched.
+- A local assigned from a global (`var config = window.WEBPACK_CONFIG`) is still
+  covered: the windowed pass adds `WEBPACK_CONFIG`, and `propertyReads`' alias
+  pass attributes `config.hotReload` back to it.
+
+Verified on the candidate sets: chain_02 now seeds
+`WEBPACK_CONFIG, hotUpdatePath, attack, bundle, __webpack_require__, update`
+(locals `document_obj`, `scripts`, `chunkIds`, `config`, `script`, `scriptUrl`
+dropped); `chain-page-concat.html` still seeds `stageA, stageB, stageC` (its
+stages are read via `window.`). The seeded benchmark is restored to 10/10
+`no-chain` (14/14 baseline-to-full-set flows) and the stripped tally is
+unchanged (`chain 0, single-gadget 3, no-chain 0, no-flow 7`); the only
+stripped diff is the `not_necessary` candidate lists, i.e. locals are no longer
+injected. Evidence:
+`evaluation/2026-12-27-grammar/{seeded,stripped}-summary.json` and
+`provenance.md`.
 
 **Stripped benchmark regression.** Re-running `necessity-benchmark.py --mode
 stripped` over `data/multi-gadget-chains` after the grammar change moves two
@@ -329,10 +355,9 @@ values are load-bearing.
   always-truthy objects (`window.stageA = window.stageA || { enabled: false }`)
   never makes its gates necessary, so it collapses to `single-gadget`. See
   `tests/chain-page-concat.html` (chain) vs `tests/chain-page-nopayload.html`
-  (single-gadget control).
+  (no-chain control).
 - Each fixture costs `2 + k` browser runs, where `k` is the observed property
   count. A full 10-fixture pass takes roughly 15 minutes per mode.
-- Hulk's proxy caches instrumented JavaScript keyed by `host:port`. Reusing a
 - Hulk's proxy caches instrumented JavaScript keyed by `host:port`. Reusing a
   port after editing a page serves stale code; use a fresh port.
 
@@ -349,22 +374,30 @@ Supported claims, in one paragraph each:
 
 - **Seeded mode** (fixtures keep their payload): the detector reproduces the
   documented behaviour — all ten fixtures reach their sink at baseline and
-  full-set — but no injected anchor is ever necessary, because the fixture's
-  own payload already supplies the clobbering. Verdict: 10/10 `no-chain`,
-  which is the expected outcome, not a failure.
-- **Stripped mode** (payload removed): the anchor-grammar scanner detects
-  0/10 chains and 1 single gadget (chain_06). Six of the nine `no-flow`
-  verdicts carry coverage gaps and are *inconclusive* — the grammar cannot
-  express reads like `APP_CONFIG.debug` or `currentScript.src` on an anchor —
-  and three are conclusive negatives within the grammar's reach.
+  full-set (14/14 flows) — but no injected anchor is ever necessary, because
+  the fixture's own payload already supplies the clobbering. Verdict: 10/10
+  `no-chain`, which is the expected outcome, not a failure. The
+  local-shadowing candidate fix restored this control after the source-seeded
+  candidate pass had broken it (chain_02 `no-chain` → `no-flow`).
+- **Stripped mode** (payload removed): the shape-selecting scanner detects
+  0/10 chains and 3 single gadgets (chain_03, chain_05, chain_06). Four of
+  the seven `no-flow` verdicts carry coverage gaps and are *inconclusive* —
+  the grammar cannot express reads like `obj.length`, `toolbar.js`, or
+  `dataset.embed` — and three (chain_01, chain_02, chain_10) are conclusive
+  negatives within the grammar's reach. The local-shadowing filter moved
+  chain_01 and chain_02 from inconclusive to conclusive negative by removing
+  gaps misattributed to `var` locals.
 - **Not claimed:** any chain verdict on this dataset. The chains are real;
   the candidate generator (TASKS 0.2 in [TASKS.md](TASKS.md)) is the gating
-  work.
+  work. The dedicated `tests/chain-page-concat.html` fixture proves the
+  detector reaches `chain` when each stage's value is load-bearing.
 
 Outstanding gaps: reviewed negative cases (the dataset is all-positive),
-grammar expansion beyond `<a id name href>`, and the Phase 0.3/0.4 case
-suites. Totals above reproduce from
-`evaluation/2026-12-27/results.csv` and
-`evaluation/2026-12-27-rerun/{seeded,stripped}-summary.json` without access
+grammar expansion beyond `<a id name href>` (the shape-selecting grammar now
+covers reflected reads, one-level `N.prop`, two-level `N.a.b`, and `dataset.*`;
+still missing `<img name="currentScript">`, `<img name="scripts">`, and the
+`cid:` scheme), and the Phase 0.3/0.4 case suites. Totals above reproduce from
+`evaluation/2026-12-27/results.csv`,
+`evaluation/2026-12-27-rerun/{seeded,stripped}-summary.json`, and
+`evaluation/2026-12-27-grammar/{seeded,stripped}-summary.json` without access
 to `/tmp`.
-  port after editing a page serves stale code; use a fresh port.

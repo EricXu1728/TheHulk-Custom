@@ -105,16 +105,37 @@ const HOST_OBJECTS = new Set([
 function sourceReadNames(source) {
   if (!source) return [];
   const code = source.replace(/<!--[\s\S]*?-->/g, " ");
-  const names = new Set();
-  // `window.X` and `window.X.y...`
-  const windowed = /\bwindow\s*\.\s*([A-Za-z_$][\w$]*)/g;
+  const windowed = new Set();
+  const bare = new Set();
+  // `window.X` and `window.X.y...` — an explicit global reference.
+  const windowedPattern = /\bwindow\s*\.\s*([A-Za-z_$][\w$]*)/g;
   let match;
-  while ((match = windowed.exec(code)) !== null) names.add(match[1]);
+  while ((match = windowedPattern.exec(code)) !== null) windowed.add(match[1]);
   // Bare dotted reads `X.y` / `X.y.z` where X is an identifier. These cover
   // pages that reach a clobbered global without the `window.` prefix.
-  const bare = /\b([A-Za-z_$][\w$]*)\s*\.\s*[A-Za-z_$][\w$]*/g;
-  while ((match = bare.exec(code)) !== null) {
-    if (!HOST_OBJECTS.has(match[1])) names.add(match[1]);
+  const barePattern = /\b([A-Za-z_$][\w$]*)\s*\.\s*[A-Za-z_$][\w$]*/g;
+  while ((match = barePattern.exec(code)) !== null) {
+    if (!HOST_OBJECTS.has(match[1])) bare.add(match[1]);
+  }
+  // Exclude locally declared names from the *bare* reads. A `var/let/const X`
+  // binding shadows any global X, so a bare `X.y` read is a read on the local,
+  // not on a clobberable global. Without this filter the candidate set fills
+  // with locals (chain_02's `document_obj`, `scripts`, `chunkIds`, `config`,
+  // `script`, `scriptUrl`), and injecting a shape for a local displaces the
+  // fixture's own payload — the seeded control then loses its baseline flow
+  // (chain_02 no-chain -> no-flow).
+  //
+  // The exclusion applies only to bare reads: `window.X` reaches the global
+  // even when a local X exists, and a local assigned from a global
+  // (`var config = window.WEBPACK_CONFIG`) is covered by the windowed pass
+  // plus propertyReads' alias pass, which attributes `config.hotReload` back
+  // to WEBPACK_CONFIG.
+  const locals = new Set();
+  const decl = /\b(?:var|let|const)\s+([A-Za-z_$][\w$]*)/g;
+  while ((match = decl.exec(code)) !== null) locals.add(match[1]);
+  const names = new Set(windowed);
+  for (const name of bare) {
+    if (!locals.has(name)) names.add(name);
   }
   return [...names].filter(name => !HOST_OBJECTS.has(name));
 }
