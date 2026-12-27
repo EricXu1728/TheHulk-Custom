@@ -1,0 +1,219 @@
+{
+  "mode": "seeded",
+  "dataset": "/home/ericx/hulkwork/data/multi-gadget-chains",
+  "fixtures": [
+    {
+      "fixture": "chain_01_amp_config_loader.html",
+      "baseline_flows": 2,
+      "baseline_observed": [
+        "APP_CONFIG",
+        "debugEndpoint",
+        "moduleRegistry",
+        "head"
+      ],
+      "fullset_flows": 2,
+      "verdict": "no-chain",
+      "chain": [],
+      "necessary": [],
+      "not_necessary": [
+        "head"
+      ],
+      "sinks": [
+        "SINK-TO-SCRIPT-SRC"
+      ],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_02_webpack_hmr.html",
+      "baseline_flows": 2,
+      "baseline_observed": [
+        "WEBPACK_CONFIG",
+        "hotUpdatePath",
+        "currentScript",
+        "head"
+      ],
+      "fullset_flows": 2,
+      "verdict": "no-chain",
+      "chain": [],
+      "necessary": [],
+      "not_necessary": [
+        "currentScript",
+        "head"
+      ],
+      "sinks": [
+        "SINK-TO-SCRIPT-SRC"
+      ],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_03_polyfills_loader.html",
+      "baseline_flows": 1,
+      "baseline_observed": [
+        "ShadyDOM",
+        "customElements",
+        "WebComponents",
+        "polyfillConfig",
+        "head"
+      ],
+      "fullset_flows": 1,
+      "verdict": "no-chain",
+      "chain": [],
+      "necessary": [],
+      "not_necessary": [
+        "customElements",
+        "head"
+      ],
+      "sinks": [
+        "SINK-TO-SCRIPT-SRC"
+      ],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_04_settings_eval.html",
+      "baseline_flows": 1,
+      "baseline_observed": [
+        "SETTINGS",
+        "debugPanel",
+        "showInfos"
+      ],
+      "fullset_flows": 1,
+      "verdict": "no-chain",
+      "chain": [],
+      "necessary": [],
+      "not_necessary": [
+        "debugPanel"
+      ],
+      "sinks": [
+        "SINK-TO-EVAL"
+      ],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_05_debug_config_innerhtml.html",
+      "baseline_flows": 3,
+      "baseline_observed": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar"
+      ],
+      "fullset_flows": 3,
+      "verdict": "no-chain",
+      "chain": [],
+      "necessary": [],
+      "not_necessary": [],
+      "sinks": [
+        "SINK-TO-DOM-ELEMENT-INNERHTML"
+      ],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_06_mathjax_root_extensions.html",
+      "baseline_flows": 1,
+      "baseline_observed": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "head"
+      ],
+      "fullset_flows": 1,
+      "verdict": "no-chain",
+      "chain": [],
+      "necessary": [],
+      "not_necessary": [
+        "childNodes",
+        "head"
+      ],
+      "sinks": [
+        "SINK-TO-SCRIPT-SRC"
+      ],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_07_umeditor_document_write.html",
+      "baseline_flows": 1,
+      "baseline_observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar"
+      ],
+      "fullset_flows": 1,
+      "verdict": "no-chain",
+      "chain": [],
+      "necessary": [],
+      "not_necessary": [],
+      "sinks": [
+        "SINK-TO-DOCUMENT-WRITE"
+      ],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_08_seajs_function_ctor.html",
+      "baseline_flows": 1,
+      "baseline_observed": [
+        "seaModules",
+        "seaInline",
+        "scripts"
+      ],
+      "fullset_flows": 1,
+      "verdict": "no-chain",
+      "chain": [],
+      "necessary": [],
+      "not_necessary": [
+        "scripts"
+      ],
+      "sinks": [
+        "SINK-TO-FUNCTION"
+      ],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_09_cusdis_insertadjacenthtml.html",
+      "baseline_flows": 1,
+      "baseline_observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "fullset_flows": 1,
+      "verdict": "no-chain",
+      "chain": [],
+      "necessary": [],
+      "not_necessary": [
+        "currentScript"
+      ],
+      "sinks": [
+        "SINK-TO-INSERTADJACENTHTML"
+      ],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_10_analytics_inline_script.html",
+      "baseline_flows": 1,
+      "baseline_observed": [
+        "analyticsConfig",
+        "trackerHook",
+        "currentScript",
+        "head"
+      ],
+      "fullset_flows": 1,
+      "verdict": "no-chain",
+      "chain": [],
+      "necessary": [],
+      "not_necessary": [
+        "currentScript",
+        "head"
+      ],
+      "sinks": [
+        "SINK-TO-SCRIPT-TEXT"
+      ],
+      "returncode": 0
+    }
+  ],
+  "counts": {
+    "total": 10,
+    "chain": 0,
+    "single_gadget": 0,
+    "no_chain": 10,
+    "no_flow": 0
+  }
+}

@@ -1,0 +1,383 @@
+# Task list: case suites and scope expansion
+
+Start with the [evaluation checklist](EVALUATION.md). It tracks the December 27
+evidence, open acceptance questions, and reporting tests separately from the
+development roadmap below.
+
+Working plan for hardening the chain detector, then widening it from
+DOM-clobbering-only to mixed-vulnerability chains.
+
+## Guiding principle
+
+Every vulnerability class gets the same treatment before the next one is added:
+
+1. Write **positive** cases (must be detected) and **negative** cases (must not).
+2. Run the case suite; fix the detector until both pass.
+3. Write **mixed** cases that combine the new class with every class added so
+   far. A single class alone may not reach the sink; the mix should.
+4. Only then move to the next class.
+
+A class is "robust" when its own suite is green **and** every earlier suite is
+still green (no regressions).
+
+---
+
+## Case-suite conventions
+
+Adopt these for every suite. They exist because the first round of results
+showed the old benchmark could not tell a chain from a coincidence.
+
+- **`pos/`** — expected `chain` (or the class-specific positive verdict).
+- **`neg/`** — expected `no-chain`, `no-flow`, or `single-gadget`. Each negative
+  case must state *which* verdict it expects and why.
+- **`mixed/`** — two or more classes; expected `chain` with a multi-class
+  `chain` field.
+- Every case is **payload-free by default**. The fixture must not ship its own
+  clobbering payload, or the scanner gets credit for markup it did not write.
+  This is the lesson of the 2026-12-26 run.
+- Every case records an **expected chain** (ordered property/source names) so
+  the report can be compared structurally, not just counted.
+- Every case is runnable through the existing driver:
+  `scan-necessary.sh <url> 8899` and `necessity-benchmark.py --dataset <dir>`.
+
+### Directory layout
+
+```text
+tasks/dom-clobbering-site-scan/cases/
+  dom-clobbering/
+    pos/  neg/  mixed/
+  prototype-pollution/
+    pos/  neg/  mixed/
+  script-gadgets/
+---
+
+## Phase 0 — Harden DOM-clobbering chain detection
+
+Goal: make the existing detector trustworthy on cases it was built for, before
+adding any new class. This is the prerequisite for everything below.
+
+### 0.1 Fix the injection-timing blocker (highest priority)
+
+- [x] Inject candidate markup **before the first executable `<script>`** instead
+      of via a Playwright init script.
+      - Done via `page.route` in `callbacks/import-fragment-anchors.js`,
+        inserting after `<body>`. Driven by `HULK_INJECT_MARKUP`; the
+        `[HULK-INJECT]` probes are gated behind `HULK_INJECT_DEBUG=1`.
+      - Route rewriting and the Jalangi init script coexist fine.
+- [ ] **Acceptance:** `tests/chain-page-nopayload.html` reaches its sink with
+      `stageC` resolving to the anchor, and `script.src` carrying the anchor's
+      `href` rather than `/local/`.
+      - **NOT MET on the original fixture** (see
+        [evaluation/review.md](evaluation/review.md), "Phase 0.1 acceptance
+        review"). `stageC` does resolve to the anchor, but the fixture reads
+        `stageC.path`, which is not a reflected IDL attribute, so the read
+        yields `undefined` and the taint is dropped at
+        `TaintHelper.createTaintValue`. The sink receives
+        `"undefinedmodule.js"`. The criterion stays open until the candidate
+        grammar can supply non-reflected reads (0.2).
+      - `tests/chain-page-nopayload-reflected.html` (reading `stageC.href`)
+        satisfies the acceptance criterion exactly and yields
+        `single-gadget` with `stageC` NECESSARY — recorded as a separate
+        entry, not as satisfaction of the original fixture's criterion.
+- [x] Report unsatisfiable reads as coverage gaps rather than silent `no-flow`.
+      - The scanner extracts each candidate's read properties from the page
+        source, probes their resolved type in the live page, and writes
+        `clobberResolution.json` per round. `undefined` reads become
+        `coverageGaps` entries and appear in `verdictReason`.
+- [x] Re-run both modes over `data/multi-gadget-chains` and record whether
+      `stripped` moves off `no-flow`.
+      - Done 2026-12-27 with the working-tree scanner (`namesSuppliedByPage`
+        + `skippedSupplied`). Seeded (`/tmp/nec-seeded-4`, preserved as
+        `evaluation/2026-12-27-rerun/seeded-summary.json`): 10/10 `no-chain`,
+        baseline flows restored — the expected seeded outcome now that
+        injected anchors no longer displace the fixtures' own payload shapes.
+      - Stripped (`/tmp/nec-stripped-4`, preserved as
+        `evaluation/2026-12-27-rerun/stripped-summary.json`): unchanged —
+        chain_06 `single-gadget`, nine `no-flow`, of which six carry
+        coverage gaps (inconclusive). `stripped` does **not** move off
+        `no-flow`; that is TASKS 0.2 (grammar expansion) work, not a
+        regression.
+
+### 0.2 Expand the candidate grammar
+
+The grammar was `<a id name href>` only. It is now a **shape-selecting** grammar:
+`candidateFor(name, readInfo)` inspects the dotted read chains the page makes on
+each candidate name (parsed from source by `propertyReads`, which also tracks
+`var cfg = window.X` aliases) and synthesizes the element shape that satisfies
+them. The shape choice is recorded per necessary name in `report.shapes`.
+
+- [x] Two same-id elements → `HTMLCollection` with a named member.
+      - `formFor` emits two same-id `<form id=N>` for a two-level read `N.a.b`:
+        the first is named with the intermediate segment, the leaf is carried as
+        `data-<leaf>`. Collection named access cannot see nested controls, so the
+        two-form shape is required.
+- [x] Nested form clobbering for `a.b.c` (two `<form id>`s, one named, one
+      control).
+      - Same shape as above; the leaf rides on a `data-*` attribute because the
+        named form's own named access would be shadowed by a nested control.
+- [x] Single-form clobbering for `a.b`.
+      - `formFor` emits one `<form id=N>` with named `<input>` controls for each
+        `N.prop` read. Verified: `chain-page-concat.html` produces
+        `shapes: {stageA: form, stageB: form, stageC: form}`.
+- [x] `data-*` attributes as raw-code carriers for `eval`/`Function`/
+      `insertAdjacentHTML`/`script.textContent`.
+      - `dataCarrierFor` emits `<i id=N data-leaf=…>` for `dataset.*` reads;
+        `leafIsReflected` treats any `data-*` leaf as anchor-answerable.
+- [x] Element-type selection driven by the observed read (e.g. a `.src` read
+      implies an anchor or image, not a form).
+      - `ANCHOR_REFLECTED_PROPS` + `leafIsReflected` + `anchorSatisfiesTwoLevel`
+        keep reflected IDL reads (`href`, `protocol`, `dataset`, …) on the anchor
+        shape; only non-reflected reads escalate to a form. Mixed reads emit both
+        an anchor and a form.
+- [ ] `<img name="currentScript">` (the webpack/mavo/mathjax primitive).
+      - Not yet a distinct shape; `currentScript` reads still fall back to the
+        anchor. Deferred to 0.3 if a `pos/` case needs it.
+- [ ] `<img name="scripts">` for `document.scripts[len-1].src`.
+      - Deferred with the above.
+- [ ] `cid:` opaque scheme for the `innerHTML` quote-breakout case.
+      - Deferred; no `pos/` case exercises it yet.
+
+**Acceptance (met 2026-12-27):** `tests/chain-page-concat.html` — a payload-free
+page whose three stages each contribute their value to the sink via
+`script.src = stageA.prefix + stageB.base + stageC.path` — yields a genuine
+`chain` verdict with all three stages NECESSARY in order, and
+`shapes: {stageA: form, stageB: form, stageC: form}`. The `+` operator merges
+the taint sources of both operands, so each stage's value is load-bearing; this
+is what the truthy-default gates in `chain-page-nopayload{,-reflected}.html`
+cannot express (see [evaluation/review.md](evaluation/review.md)).
+
+**Candidate sourcing fix:** the candidate set is now seeded from the page
+source's reads (`sourceReadNames`), unioned with the baseline's observed
+window/document reads. The baseline alone is insufficient for payload-free pages
+whose defaults are object literals (`window.stageA = window.stageA || {…}`),
+which record no window-property source at baseline.
+
+**`propertyReads` rooting fix:** chains are rooted at the first segment naming a
+candidate, and the property read on the root is the segment immediately after it
+— falling back to the regex's separate `prop` capture when the candidate is the
+last segment of the chain group. The previous `rest[0]`-only logic added
+`undefined` (serialised as a spurious `null` property read) for reads like
+`head.appendChild`.
+
+### 0.3 Positive cases
+
+- [ ] One `pos/` case per sink category already instrumented: `script.src`,
+      `eval`, `innerHTML`, `document.write`, `Function`,
+      `insertAdjacentHTML`, `script.textContent`.
+- [ ] One `pos/` case per clobbering primitive in 0.2.
+- [ ] Two- and three-stage gated chains, each stage necessary.
+- [ ] A case where the chain is only reachable through a **branch** (the
+      original research claim), to prove gating is detected.
+
+### 0.4 Negative cases
+
+Each must fail for a *stated* reason.
+
+- [ ] **Independent observations** — A, B, C each reach unrelated operations;
+      only C reaches the sink. Expected `single-gadget`. This is the exact
+      structure the old criterion could not distinguish.
+- [ ] **Necessary-but-ungated** — all three necessary, but no control-flow
+      dependency between them. Expected `chain` with a note that gating is
+      unproven; documents the criterion's limit.
+- [ ] **Sanitized source** — value passes through escaping/`parseInt` before the
+      sink. Expected `no-flow`.
+- [ ] **Infeasible branch** — the gate's condition can never be satisfied by any
+      candidate. Expected `no-flow`.
+- [ ] **Wrong element type** — the read needs a nested property an anchor cannot
+      supply. Expected `no-chain`.
+- [ ] **Sink not instrumented** — flow reaches a sink outside the current rules.
+      Expected `no-flow`, and should be listed as a coverage gap, not a miss.
+- [ ] **Dead code** — the gadget exists but its function is never called.
+      Expected `no-flow`.
+- [ ] **Ordering regression** — payload after script (the original bug). Expected
+      `no-flow` until 0.1 lands.
+
+### 0.5 Verify no regressions
+
+- [ ] Original `scan.sh` still reports its 10/10 attributed flows.
+- [ ] `necessity-benchmark.py --mode seeded` still reports 10/10 `no-chain`
+      (the fixtures' payloads make every anchor redundant).
+- [ ] Record both numbers in `cases/README.md` as the baseline.
+
+### 0.6 Strengthen the criterion (optional, if 0.3–0.4 expose gaps)
+
+- [ ] Distinguish *necessity* from *gating* explicitly: after establishing a
+      necessary set, test whether removing the **earlier** stage changes whether
+      the **later** source is read at all.
+- [ ] Emit a `chain` graph (vertices = source reads with locations, edges =
+      proven dependencies) rather than a flat ordered list.
+
+**Exit criteria for Phase 0:** all `pos/` detected, all `neg/` correctly
+rejected, and the two baseline numbers above recorded.
+    pos/  neg/  mixed/
+  attribute-injection/
+    pos/  neg/  mixed/
+  dom-xss/
+    pos/  neg/  mixed/
+  README.md          <- per-class expectations and known gaps
+```
+---
+
+## Phase 1 — Prototype pollution
+
+First new class. Nothing exists for it today: the runtime has no pollution
+source or sink, and `__proto__` appears only inside `libs/`.
+
+### 1.1 Instrumentation
+
+- [ ] Add a pollution **source**: a read whose value originates from a merged
+      user-controlled object (`SOURCE-FROM-POLLUTION`, or reuse of
+      `SOURCE-FROM-BROWSER-API`).
+- [ ] Add a pollution **sink**: writes through a merge/extend helper
+      (`Object.assign`, `for..in` copy, `$.extend`-style, recursive merge).
+- [ ] Decide and document the guard question: does the detector require a
+      `hasOwnProperty` guard, or treat an unguarded merge as the gadget?
+- [ ] Note the UoPF precedent (Liu, An, Cao, S&P 2024) — it chains *undefined*
+      properties in Node template engines. Different primitive and environment;
+      cite it and state the difference.
+
+### 1.2 Cases
+
+- [ ] `pos/` — classic pollution: an unguarded merge sets a property that a
+      later read consumes, reaching a sink.
+- [ ] `pos/` — pollution that matters only through a **default lookup**
+      (`config.debug || false`), the DOM-clobbering-shaped analogue.
+- [ ] `neg/` — guarded merge (`hasOwnProperty`) blocks the pollution.
+- [ ] `neg/` — polluted property is never read. Expected `no-flow`.
+- [ ] `neg/` — pollution reaches a non-consequential operation.
+      Expected `single-gadget`.
+- [ ] `mixed/` — **DOM clobbering → prototype pollution → sink**: a clobbered
+      global selects which merge runs, and the polluted value reaches the sink.
+- [ ] `mixed/` — **prototype pollution → DOM clobbering → sink**: a polluted
+      default changes a branch that decides whether a clobbered read happens.
+- [ ] `mixed/` — pollution alone does not reach the sink, clobbering alone does
+      not, but the combination does. This is the case that justifies the whole
+      scope expansion.
+
+**Exit criteria:** pollution suite green, plus the Phase 0 suites still green.
+
+---
+
+## Phase 2 — Script gadgets
+
+Code-construction gadgets: the value becomes code rather than data.
+
+### 2.1 Instrumentation
+
+- [ ] Confirm and document existing coverage: `SINK-TO-EVAL` (added in commit
+      `4b0a3aa`, via a Jalangi hook on the direct-`eval` argument) and
+      `SINK-TO-FUNCTION`.
+- [ ] Consider `setTimeout`/`setInterval` with a string argument, and
+      `new Worker(..., {type:"module"})`, if the cases need them.
+- [ ] Distinguish *code* sinks from *URL* sinks in the report, since the
+      attacker's goal differs (arbitrary execution vs. origin-controlled load).
+
+### 2.2 Cases
+
+- [ ] `pos/` — tainted string into `eval`.
+- [ ] `pos/` — tainted string into `new Function(...)()`.
+- [ ] `pos/` — tainted string into `setTimeout`.
+- [ ] `neg/` — tainted value into a *numeric* or boolean position (no code
+      execution). Expected `no-flow`.
+- [ ] `neg/` — `eval` present but its argument untainted.
+- [ ] `mixed/` — **DOM clobbering → script gadget**: a clobbered `data-*` carries
+      raw code into `eval` (chains 04/08/09/10 already show this shape).
+- [ ] `mixed/` — **prototype pollution → script gadget**: a polluted default
+      supplies the code string.
+- [ ] `mixed/` — **script gadget → DOM clobbering**: executed code reads a
+      clobbered global.
+
+**Exit criteria:** script-gadget suite green, all earlier suites green.
+---
+
+## Phase 3 — HTML attribute injection
+
+Markup lands inside an attribute value rather than element content.
+
+### 3.1 Instrumentation
+
+- [ ] Enable `SOURCE-FROM-BROWSER-API` and `SOURCE-FROM-DOM-ELEMENT` in
+      `taint-tracking.js:52-57` (both are currently `false`), and confirm the
+      `blacklistForBrowserAPIs` filter does not swallow the relevant reads.
+- [ ] Add sinks for attribute writes: `setAttribute`, and direct property forms
+      beyond `src`/`srcdoc` if the cases need them.
+- [ ] Document the quoting/escaping question: which attribute contexts allow a
+      breakout (`"` vs `'` vs unquoted), and whether the detector models it.
+
+### 3.2 Cases
+
+- [ ] `pos/` — quote breakout from an attribute value into a new attribute.
+- [ ] `pos/` — `javascript:` URL in an `href`/`src` attribute sink.
+- [ ] `neg/` — value escaped so the quote is neutralized. Expected `no-flow`.
+- [ ] `neg/` — attribute context where no breakout is possible.
+- [ ] `mixed/` — **DOM clobbering → attribute injection**: a clobbered global
+      supplies the attribute value (the `cid:` scheme case in chain 05 is the
+      existing example).
+- [ ] `mixed/` — **prototype pollution → attribute injection**: a polluted
+      default is the attribute value.
+- [ ] `mixed/` — **attribute injection → script gadget**: the injected attribute
+      carries an event handler or `javascript:` URL that executes code.
+
+**Exit criteria:** attribute-injection suite green, all earlier suites green.
+
+---
+
+## Phase 4 — DOM-based XSS
+
+Location/URL-driven sources reaching a sink without a server round trip.
+
+### 4.1 Instrumentation
+
+- [ ] Confirm `SINK-TO-WINDOW-LOCATION`, `SINK-TO-LOCATION-HREF`, and
+      `SINK-TO-DOCUMENT-COOKIE`/`DOMAIN` are enabled and exercised.
+- [ ] Add `location.hash`, `location.search`, `document.URL`, and
+      `document.referrer` as sources if they are not already tainted.
+- [ ] Decide how to treat `document.write` as both a sink and an execution
+      vector; document the choice.
+
+### 4.2 Cases
+
+- [ ] `pos/` — `location.hash` into `innerHTML`.
+- [ ] `pos/` — `location.search` into `document.write`.
+- [ ] `neg/` — location value sanitized before the sink.
+- [ ] `neg/` — location read but never reaching a sink.
+- [ ] `mixed/` — **DOM clobbering → DOM XSS**: a clobbered global selects the
+      branch that reads the location.
+- [ ] `mixed/` — **DOM XSS → DOM clobbering**: the location value clobbers or
+      selects a named property.
+- [ ] `mixed/` — **all four classes**: DOM clobbering gates a merge, the merged
+      value selects a branch, the branch reads the location, and the result
+      reaches `innerHTML`. This is the capstone case for the scope expansion.
+
+**Exit criteria:** DOM-XSS suite green, all earlier suites green.
+
+---
+
+## Phase 5 — Consolidation
+
+- [ ] One unified runner that executes every suite and reports per-class and
+      per-mix pass/fail.
+- [ ] Retain artifacts for every run: reports, logs, and a summary JSON. The
+      earlier 10/10 patch result survived only in a slide deck; do not repeat
+      that.
+- [ ] Update `Final Report.tex` and the README with the corrected claim:
+      ablation-based necessity, payload-free cases, and the mixed-class results.
+- [ ] Write down the honest scope statement: what the candidate grammar can and
+      cannot synthesize, and which verdicts are inconclusive rather than
+      negative.
+
+---
+
+## Known risks
+
+- **Injection timing** (0.1) blocks payload-free cases. Everything in Phase 0.3
+  onward depends on it.
+- **Proxy cache** is keyed by `host:port`; reusing a port after editing a page
+  serves stale instrumented JS. Use a fresh port per run.
+- **Necessity ≠ gating.** Ablation proves a read must occur, not that one read
+  controls the next. Keep this limitation visible in every report.
+- **Cost.** Each fixture costs `2 + k` browser runs. A full suite across five
+  classes will be slow; consider caching or a smaller smoke subset during
+  iteration.
+- **Sink coverage boundaries.** A `no-flow` verdict may mean "not instrumented"
+  rather than "not vulnerable". Always record which.

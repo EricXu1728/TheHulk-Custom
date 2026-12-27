@@ -1,0 +1,21 @@
+mode,fixture,expected,evidence,reviewer
+seeded,chain_01_amp_config_loader.html,positive,fixture header documents Source->Branch->Source->Sink with a combined payload; data/multi-gadget-chains/README.md row 01,cline
+seeded,chain_02_webpack_hmr.html,positive,fixture header documents the chain; data/multi-gadget-chains/README.md row 02,cline
+seeded,chain_03_polyfills_loader.html,positive,fixture header documents the chain; data/multi-gadget-chains/README.md row 03,cline
+seeded,chain_04_settings_eval.html,positive,fixture header documents the chain; data/multi-gadget-chains/README.md row 04,cline
+seeded,chain_05_debug_config_innerhtml.html,positive,fixture header documents the chain; data/multi-gadget-chains/README.md row 05,cline
+seeded,chain_06_mathjax_root_extensions.html,positive,fixture header documents the chain; data/multi-gadget-chains/README.md row 06,cline
+seeded,chain_07_umeditor_document_write.html,positive,fixture header documents the chain; data/multi-gadget-chains/README.md row 07,cline
+seeded,chain_08_seajs_function_ctor.html,positive,fixture header documents the chain; data/multi-gadget-chains/README.md row 08,cline
+seeded,chain_09_cusdis_insertadjacenthtml.html,positive,fixture header documents the chain; data/multi-gadget-chains/README.md row 09,cline
+seeded,chain_10_analytics_inline_script.html,positive,fixture header documents the chain; data/multi-gadget-chains/README.md row 10,cline
+stripped,chain_01_amp_config_loader.html,positive,same fixture with the payload region removed; vulnerability is in the app code which strip_payload keeps,cline
+stripped,chain_02_webpack_hmr.html,positive,same fixture with the payload region removed,cline
+stripped,chain_03_polyfills_loader.html,positive,same fixture with the payload region removed,cline
+stripped,chain_04_settings_eval.html,positive,same fixture with the payload region removed,cline
+stripped,chain_05_debug_config_innerhtml.html,positive,same fixture with the payload region removed,cline
+stripped,chain_06_mathjax_root_extensions.html,positive,same fixture with the payload region removed,cline
+stripped,chain_07_umeditor_document_write.html,positive,same fixture with the payload region removed,cline
+stripped,chain_08_seajs_function_ctor.html,positive,same fixture with the payload region removed,cline
+stripped,chain_09_cusdis_insertadjacenthtml.html,positive,same fixture with the payload region removed,cline
+stripped,chain_10_analytics_inline_script.html,positive,same fixture with the payload region removed,cline

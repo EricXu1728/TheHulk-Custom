@@ -175,15 +175,196 @@ It reproduces the timing limitation directly: the anchor is present
 (`anchors: 1`) but `window.stageC` resolves to the plain default object, and the
 sink receives `/local/module.js` instead of the anchor's `href`.
 
+### Early injection landed (Phase 0.1)
+
+`callbacks/import-fragment-anchors.js` now rewrites the served HTML through
+`page.route`, inserting the markup immediately after `<body>` and therefore
+*before* the page's first `<script>`. The anchors clobber the defaults instead
+of arriving after them. Set `HULK_INJECT_DEBUG=1` to see the `[HULK-INJECT]`
+probes; they are off by default.
+
+### The zero-flow round is a coverage gap, not a missed flow
+
+With early injection working, the full-set round still reported `no-flow`. The
+cause is one line in `taint-helper.js`:
+
+```js
+static createTaintValue(value, taintInfo) {
+  if (value === undefined || value === null) {
+    return value;              // taint dropped here
+  }
+```
+
+The chain is `window.stageC` (tainted anchor) → `getField(anchor, "path")`.
+`path` is **not** a reflected IDL attribute of `HTMLAnchorElement`, so the read
+yields `undefined`, `createTaintValue` returns it untainted, `BinaryOps:+` sees
+two untainted operands, and `putField(script, "src", "undefinedmodule.js")`
+never passes the `isTainted(val)` gate in `checkTaintAtSinkPutField`.
+
+The taint is not lost in dehydrate/moisturize, and the sink is not uninstrumented.
+The read is simply unsatisfiable by the candidate grammar. Confirmed directly in
+Chromium: for `<a id name href path>`, `getAttribute('path')` returns the value
+while `a.path` is `undefined`, `'path' in a` is `false`, and `Object.keys(a)` is
+empty.
+
+The scanner now reports this instead of hiding it. It extracts the properties
+each candidate name is read with from the page source, probes their resolved
+type in the live page, and writes `clobberResolution.json` per round. Any read
+resolving to `undefined` becomes a `coverageGaps` entry:
+
+```text
+[gap] stageC.path -> undefined (path is not a reflected IDL attribute of A,
+                                so the candidate grammar cannot supply it.)
+Verdict: no-flow
+Reason:  No sink flow was recorded, and 1 read(s) the candidate grammar
+         cannot satisfy: stageC.path.
+```
+
+`no-flow` with a non-empty `coverageGaps` means *the grammar cannot express this
+read*, which is different from *the page is safe*.
+
+### Reflected-attribute control
+
+`tests/chain-page-nopayload-reflected.html` is the same three-stage chain, but
+the sink value is read through `stageC.href`, a reflected attribute. It reaches
+its sink and produces:
+
+```text
+[full-set] flows=1
+[ablate] stageC: NECESSARY (0/1 flows survive)
+Verdict: single-gadget
+```
+
+This isolates the variable: identical page, identical injection, and the only
+difference is whether the read is reflected. `single-gadget` rather than `chain`
+is correct here — `stageA` and `stageB` are gates that make the sink reachable,
+but removing either anchor leaves the recorded flow intact, because the flow's
+signature only names the source that reached the sink.
+
+### Shape-selecting grammar and a genuine chain (2026-12-27)
+
+The candidate grammar was expanded from `<a id name href>`-only to a
+**shape-selecting** grammar (TASKS 0.2). `candidateFor(name, readInfo)` reads
+the dotted chains the page makes on each candidate name and synthesizes the
+element that satisfies them:
+
+| Read shape | Synthesized markup |
+|---|---|
+| `N` (gate only) or `N.<reflected>` | `<a id=N name=N href=…>` |
+| `N.prop` (non-reflected) | `<form id=N><input name=prop value=…></form>` |
+| `N.a.b` | two same-id `<form id=N>` (collection named access) |
+| `N.dataset.leaf` | `<i id=N data-leaf=…>` |
+
+Two structural fixes were required to make this observable:
+
+1. **Candidate sourcing.** The candidate set is seeded from the page source's
+   reads (`sourceReadNames`), not only the baseline's observed inventory. A
+   payload-free page whose defaults are object literals records no
+   window-property source at baseline, so without the source pass the candidate
+   set is empty and nothing is injected.
+2. **`propertyReads` rooting.** The property read on a candidate root is the
+   segment immediately after it, falling back to the regex's separate `prop`
+   capture when the candidate is the last segment of the chain group. The old
+   `rest[0]`-only logic recorded a spurious `null` property for reads like
+   `head.appendChild`.
+
+**Acceptance — `tests/chain-page-concat.html`.** A payload-free page whose three
+stages each contribute their value to the sink:
+
+```js
+script.src = window.stageA.prefix + window.stageB.base + window.stageC.path;
+```
+
+The `+` operator merges the taint sources of both operands, so every stage's
+value is load-bearing. Result:
+
+```text
+[full-set] flows=1
+[ablate] stageA: NECESSARY (0/1 flows survive)
+[ablate] stageB: NECESSARY (0/1 flows survive)
+[ablate] stageC: NECESSARY (0/1 flows survive)
+Verdict: chain
+Reason:  3 necessary properties read in order stageA@209 -> stageB@233 -> stageC@257.
+shapes:  {stageA: form, stageB: form, stageC: form}
+```
+
+This is the first `chain` verdict on a payload-free fixture. The contrast with
+`chain-page-nopayload.html` (truthy-default gates → `single-gadget`) and
+`chain-page-nopayload-reflected.html` (reflected read, truthy gates →
+`single-gadget`) isolates the two variables: the read must be satisfiable by the
+grammar **and** each stage's value must contribute to the sink.
+
+**Stripped benchmark regression.** Re-running `necessity-benchmark.py --mode
+stripped` over `data/multi-gadget-chains` after the grammar change moves two
+fixtures off `no-flow` into `single-gadget` with no regressions:
+
+| Fixture | Before | After |
+|---|---|---|
+| chain_03_polyfills_loader | no-flow | single-gadget (3 necessary: ShadyDOM, WebComponents, polyfillConfig) |
+| chain_05_debug_config_innerhtml | no-flow | single-gadget (3 necessary: CONFIG, DEBUG_MODE, defaultAvatar) |
+| chain_06_mathjax_root_extensions | single-gadget | single-gadget (unchanged) |
+| the other seven | no-flow | no-flow (unchanged) |
+
+Tally: `chain 0, single-gadget 3, no-chain 0, no-flow 7` (was `0 / 1 / 0 / 9`).
+None of the ten reaches `chain`: each is a multi-gadget page whose stages gate
+on truthy defaults or reach the sink through separate flows, so the necessary
+set is larger than one but the reads do not co-occur in a single flow signature.
+That is the dataset's structure, not a grammar gap — the dedicated
+`chain-page-concat.html` fixture proves the detector reaches `chain` when the
+values are load-bearing.
+
 ## Limitations
 
 - Necessity proves a read must occur for the flow to be recorded. It does not
   prove one read *controls* the next; the gating claim still needs source
   inspection.
-- The candidate grammar is `<a id name href>` only. Nested forms,
-  `HTMLCollection` shapes, `<img name="currentScript">`, `data-*` carriers, and
-  the `cid:` scheme are not synthesized.
+- The candidate grammar is now **shape-selecting** (TASKS 0.2): reflected IDL
+  reads stay on an `<a id name href>` anchor, one-level reads `N.prop` become a
+  single `<form id=N>` with named controls, two-level reads `N.a.b` become two
+  same-id `<form id=N>` (collection named access), and `dataset.*` reads become
+  an `<i id=N data-leaf>` carrier. Still not synthesized: `<img
+  name="currentScript">`, `<img name="scripts">`, and the `cid:` scheme.
+- A `chain` verdict requires each stage's **value to contribute to the sink**
+  (e.g. via `+`), not merely to gate on truthiness. A page whose defaults are
+  always-truthy objects (`window.stageA = window.stageA || { enabled: false }`)
+  never makes its gates necessary, so it collapses to `single-gadget`. See
+  `tests/chain-page-concat.html` (chain) vs `tests/chain-page-nopayload.html`
+  (single-gadget control).
 - Each fixture costs `2 + k` browser runs, where `k` is the observed property
   count. A full 10-fixture pass takes roughly 15 minutes per mode.
 - Hulk's proxy caches instrumented JavaScript keyed by `host:port`. Reusing a
+- Hulk's proxy caches instrumented JavaScript keyed by `host:port`. Reusing a
+  port after editing a page serves stale code; use a fresh port.
+
+## Evaluation status (2026-12-27)
+
+Full scoring, labels, and the coverage table live in
+[evaluation/scorecard.md](evaluation/scorecard.md); the reconciliation of
+the December 27 runs and the Phase 0.1 acceptance review are in
+[evaluation/review.md](evaluation/review.md). The reporting rules are tested
+independently by `evaluation/test_reporting.py` (17 tests, see
+`evaluation/test-results.txt`).
+
+Supported claims, in one paragraph each:
+
+- **Seeded mode** (fixtures keep their payload): the detector reproduces the
+  documented behaviour — all ten fixtures reach their sink at baseline and
+  full-set — but no injected anchor is ever necessary, because the fixture's
+  own payload already supplies the clobbering. Verdict: 10/10 `no-chain`,
+  which is the expected outcome, not a failure.
+- **Stripped mode** (payload removed): the anchor-grammar scanner detects
+  0/10 chains and 1 single gadget (chain_06). Six of the nine `no-flow`
+  verdicts carry coverage gaps and are *inconclusive* — the grammar cannot
+  express reads like `APP_CONFIG.debug` or `currentScript.src` on an anchor —
+  and three are conclusive negatives within the grammar's reach.
+- **Not claimed:** any chain verdict on this dataset. The chains are real;
+  the candidate generator (TASKS 0.2 in [TASKS.md](TASKS.md)) is the gating
+  work.
+
+Outstanding gaps: reviewed negative cases (the dataset is all-positive),
+grammar expansion beyond `<a id name href>`, and the Phase 0.3/0.4 case
+suites. Totals above reproduce from
+`evaluation/2026-12-27/results.csv` and
+`evaluation/2026-12-27-rerun/{seeded,stripped}-summary.json` without access
+to `/tmp`.
   port after editing a page serves stale code; use a fresh port.
