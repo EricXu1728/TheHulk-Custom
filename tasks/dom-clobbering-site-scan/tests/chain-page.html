@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head><title>Necessity control: dependent 3-stage chain</title></head>
+<body>
+<!--
+  Control fixture for the necessity criterion. Each stage gates the next, so all
+  three named properties must be present for the sink to be reached:
+
+    stageA truthy  ->  stageB truthy  ->  stageC reaches the sink
+
+  Removing any one anchor must make the flow disappear. The anchors are supplied
+  through the URL fragment, which the import callback appends before the page's
+  own script runs, matching the fixtures' payload-before-script ordering.
+-->
+<script>
+// stageA is read as a truthiness gate. An anchor clobbers it to an element,
+// which is truthy, so a plain anchor is enough to open the first branch.
+window.stageA = window.stageA || { enabled: false };
+window.stageB = window.stageB || { active: false };
+// stageC.path is read and concatenated into the sink URL. Anchors coerce to
+// their href string, so an anchor supplies an attacker-controlled path.
+window.stageC = window.stageC || { path: "/local/" };
+
+function run() {
+  if (!window.stageA) { console.log("stage A off"); return; }
+  if (!window.stageB) { console.log("stage B off"); return; }
+  var script = document.createElement("script");
+  script.src = window.stageC.path + "module.js";
+  document.head.appendChild(script);
+}
+run();
+</script>
+</body>
+</html>
