@@ -1,0 +1,302 @@
+{
+  "fixture": "http://127.0.0.1:52609/chain_08_seajs_function_ctor.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "seaModules",
+        "seaInline",
+        "scripts"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-FUNCTION",
+          "reads": [
+            {
+              "name": "seaInline",
+              "location": 553
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+        }
+      ]
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "sea",
+        "mode",
+        "clobbered",
+        "present",
+        "dataset",
+        "resolution"
+      ],
+      "observed": [
+        "seaModules",
+        "seaInline",
+        "scripts"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-FUNCTION",
+          "reads": [
+            {
+              "name": "seaInline",
+              "location": 553
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+        }
+      ]
+    }
+  ],
+  "ablations": [
+    {
+      "removed": "sea",
+      "injected": [
+        "mode",
+        "clobbered",
+        "present",
+        "dataset",
+        "resolution"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "seaModules",
+        "seaInline",
+        "scripts"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-FUNCTION",
+          "reads": [
+            {
+              "name": "seaInline",
+              "location": 553
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+        }
+      ]
+    },
+    {
+      "removed": "mode",
+      "injected": [
+        "sea",
+        "clobbered",
+        "present",
+        "dataset",
+        "resolution"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "seaModules",
+        "seaInline",
+        "scripts"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-FUNCTION",
+          "reads": [
+            {
+              "name": "seaInline",
+              "location": 553
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+        }
+      ]
+    },
+    {
+      "removed": "clobbered",
+      "injected": [
+        "sea",
+        "mode",
+        "present",
+        "dataset",
+        "resolution"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "seaModules",
+        "seaInline",
+        "scripts"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-FUNCTION",
+          "reads": [
+            {
+              "name": "seaInline",
+              "location": 553
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+        }
+      ]
+    },
+    {
+      "removed": "present",
+      "injected": [
+        "sea",
+        "mode",
+        "clobbered",
+        "dataset",
+        "resolution"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "seaModules",
+        "seaInline",
+        "scripts"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-FUNCTION",
+          "reads": [
+            {
+              "name": "seaInline",
+              "location": 553
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+        }
+      ]
+    },
+    {
+      "removed": "dataset",
+      "injected": [
+        "sea",
+        "mode",
+        "clobbered",
+        "present",
+        "resolution"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "seaModules",
+        "seaInline",
+        "scripts"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-FUNCTION",
+          "reads": [
+            {
+              "name": "seaInline",
+              "location": 553
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+        }
+      ]
+    },
+    {
+      "removed": "resolution",
+      "injected": [
+        "sea",
+        "mode",
+        "clobbered",
+        "present",
+        "dataset"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "seaModules",
+        "seaInline",
+        "scripts"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-FUNCTION",
+          "reads": [
+            {
+              "name": "seaInline",
+              "location": 553
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+        }
+      ]
+    }
+  ],
+  "coverageGaps": [
+    {
+      "name": "dataset",
+      "property": "factory",
+      "resolvedAs": "[object HTMLElement]",
+      "isElement": true,
+      "tagName": "I",
+      "reason": "factory is not a reflected IDL attribute of I, so the candidate grammar cannot supply it."
+    }
+  ],
+  "skippedSupplied": [
+    "seaModules",
+    "seaInline",
+    "scripts"
+  ],
+  "errors": [],
+  "necessary": [],
+  "notNecessary": [
+    "sea",
+    "mode",
+    "clobbered",
+    "present",
+    "dataset",
+    "resolution"
+  ],
+  "chain": [],
+  "chainLength": 0,
+  "sinks": [
+    "SINK-TO-FUNCTION"
+  ],
+  "verdict": "no-chain",
+  "verdictReason": "No property in the candidate set was necessary for the recorded sink flow.",
+  "shapes": {}
+}

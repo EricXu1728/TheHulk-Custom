@@ -41,12 +41,19 @@
         "currentScript",
         "head"
       ],
-      "fullset_flows": 0,
-      "verdict": "no-flow",
+      "fullset_flows": 2,
+      "verdict": "no-chain",
       "chain": [],
       "necessary": [],
-      "not_necessary": [],
-      "sinks": [],
+      "not_necessary": [
+        "head",
+        "bundle",
+        "__webpack_require__",
+        "update"
+      ],
+      "sinks": [
+        "SINK-TO-SCRIPT-SRC"
+      ],
       "returncode": 0
     },
     {
@@ -71,7 +78,6 @@
         "Element",
         "URL",
         "base",
-        "root",
         "script",
         "bundle"
       ],
@@ -197,7 +203,6 @@
       "chain": [],
       "necessary": [],
       "not_necessary": [
-        "scripts",
         "sea",
         "mode",
         "clobbered",
@@ -218,12 +223,22 @@
         "commentTemplate",
         "currentScript"
       ],
-      "fullset_flows": 0,
-      "verdict": "no-flow",
+      "fullset_flows": 1,
+      "verdict": "no-chain",
       "chain": [],
       "necessary": [],
-      "not_necessary": [],
-      "sinks": [],
+      "not_necessary": [
+        "mode",
+        "clobbered",
+        "present",
+        "verbatim",
+        "dataset",
+        "placeholder",
+        "parsing"
+      ],
+      "sinks": [
+        "SINK-TO-INSERTADJACENTHTML"
+      ],
       "returncode": 0
     },
     {
@@ -235,12 +250,21 @@
         "currentScript",
         "head"
       ],
-      "fullset_flows": 0,
-      "verdict": "no-flow",
+      "fullset_flows": 1,
+      "verdict": "no-chain",
       "chain": [],
       "necessary": [],
-      "not_necessary": [],
-      "sinks": [],
+      "not_necessary": [
+        "head",
+        "analytics",
+        "mode",
+        "clobbered",
+        "present",
+        "dataset"
+      ],
+      "sinks": [
+        "SINK-TO-SCRIPT-TEXT"
+      ],
       "returncode": 0
     }
   ],
@@ -248,7 +272,7 @@
     "total": 10,
     "chain": 0,
     "single_gadget": 0,
-    "no_chain": 7,
-    "no_flow": 3
+    "no_chain": 10,
+    "no_flow": 0
   }
 }

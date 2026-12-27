@@ -1,0 +1,55 @@
+{
+  "fixture": "http://127.0.0.1:45459/chain_08_seajs_function_ctor.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "scripts"
+      ],
+      "flows": []
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "scripts",
+        "seaModules",
+        "seaInline",
+        "mode",
+        "clobbered",
+        "present",
+        "dataset",
+        "resolution"
+      ],
+      "observed": [
+        "scripts"
+      ],
+      "flows": []
+    }
+  ],
+  "ablations": [],
+  "coverageGaps": [
+    {
+      "name": "scripts",
+      "property": "length",
+      "resolvedAs": "http://127.0.0.1:45459/chain_08_seajs_function_ctor.html",
+      "isElement": true,
+      "tagName": "A",
+      "reason": "length is not a reflected IDL attribute of A, so the candidate grammar cannot supply it."
+    },
+    {
+      "name": "scripts",
+      "property": "scripts.length",
+      "resolvedAs": "http://127.0.0.1:45459/chain_08_seajs_function_ctor.html",
+      "isElement": true,
+      "tagName": "A",
+      "reason": "The read chain scripts.length resolves to undefined on http://127.0.0.1:45459/chain_08_seajs_function_ctor.html, so the injected shape does not satisfy it."
+    }
+  ],
+  "skippedSupplied": [],
+  "errors": [],
+  "verdict": "no-flow",
+  "verdictReason": "No sink flow was recorded, and 2 read(s) the candidate grammar cannot satisfy: scripts.length, scripts.scripts.length.",
+  "shapes": {}
+}

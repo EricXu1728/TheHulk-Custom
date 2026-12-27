@@ -1,0 +1,66 @@
+{
+  "mode": "cases",
+  "output_root": "/tmp/cases-out",
+  "candidate_href": null,
+  "case_counts": {
+    "pass": 3,
+    "FAIL": 0,
+    "skip": 1,
+    "error": 0
+  },
+  "rows": [
+    {
+      "mode": "cases",
+      "fixture": "chain-page-nopayload-reflected.html",
+      "verdict": "single-gadget",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "negative",
+      "evidence": "cases/dom-clobbering/chain-page-nopayload-reflected.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-nopayload.html",
+      "verdict": "no-chain",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "negative",
+      "evidence": "cases/dom-clobbering/chain-page-nopayload.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-concat.html",
+      "verdict": "chain",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "positive",
+      "evidence": "cases/dom-clobbering/chain-page-concat.html design + .expected.json",
+      "reviewer": "cline"
+    }
+  ],
+  "aggregates": {
+    "false_positive_rate": 0.0,
+    "false_positives": [],
+    "counts": {
+      "invalid": 0,
+      "inconclusive": 0,
+      "unscored": 0,
+      "scored": 3
+    },
+    "matrix": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 2
+    },
+    "scored_total": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "duplicates": []
+  }
+}

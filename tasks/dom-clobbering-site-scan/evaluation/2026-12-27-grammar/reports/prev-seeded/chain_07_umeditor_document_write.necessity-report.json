@@ -1,0 +1,326 @@
+{
+  "fixture": "http://127.0.0.1:53147/chain_07_umeditor_document_write.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOCUMENT-WRITE",
+          "reads": [
+            {
+              "name": "UMEDITOR_HOME_URL",
+              "location": 57
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+        }
+      ]
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "below",
+        "clobbered",
+        "write",
+        "toolbar",
+        "origin",
+        "assets"
+      ],
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOCUMENT-WRITE",
+          "reads": [
+            {
+              "name": "UMEDITOR_HOME_URL",
+              "location": 57
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+        }
+      ]
+    }
+  ],
+  "ablations": [
+    {
+      "removed": "below",
+      "injected": [
+        "clobbered",
+        "write",
+        "toolbar",
+        "origin",
+        "assets"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOCUMENT-WRITE",
+          "reads": [
+            {
+              "name": "UMEDITOR_HOME_URL",
+              "location": 57
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+        }
+      ]
+    },
+    {
+      "removed": "clobbered",
+      "injected": [
+        "below",
+        "write",
+        "toolbar",
+        "origin",
+        "assets"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOCUMENT-WRITE",
+          "reads": [
+            {
+              "name": "UMEDITOR_HOME_URL",
+              "location": 57
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+        }
+      ]
+    },
+    {
+      "removed": "write",
+      "injected": [
+        "below",
+        "clobbered",
+        "toolbar",
+        "origin",
+        "assets"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOCUMENT-WRITE",
+          "reads": [
+            {
+              "name": "UMEDITOR_HOME_URL",
+              "location": 57
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+        }
+      ]
+    },
+    {
+      "removed": "toolbar",
+      "injected": [
+        "below",
+        "clobbered",
+        "write",
+        "origin",
+        "assets"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOCUMENT-WRITE",
+          "reads": [
+            {
+              "name": "UMEDITOR_HOME_URL",
+              "location": 57
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+        }
+      ]
+    },
+    {
+      "removed": "origin",
+      "injected": [
+        "below",
+        "clobbered",
+        "write",
+        "toolbar",
+        "assets"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOCUMENT-WRITE",
+          "reads": [
+            {
+              "name": "UMEDITOR_HOME_URL",
+              "location": 57
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+        }
+      ]
+    },
+    {
+      "removed": "assets",
+      "injected": [
+        "below",
+        "clobbered",
+        "write",
+        "toolbar",
+        "origin"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOCUMENT-WRITE",
+          "reads": [
+            {
+              "name": "UMEDITOR_HOME_URL",
+              "location": 57
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+        }
+      ]
+    }
+  ],
+  "coverageGaps": [
+    {
+      "name": "toolbar",
+      "property": "js",
+      "resolvedAs": "[object BarProp]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "toolbar resolved to [object BarProp], which has no js property."
+    },
+    {
+      "name": "toolbar",
+      "property": "toolbar.js",
+      "resolvedAs": "[object BarProp]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "The read chain toolbar.js resolves to undefined on [object BarProp], so the injected shape does not satisfy it."
+    },
+    {
+      "name": "origin",
+      "property": "var",
+      "resolvedAs": "http://127.0.0.1:53147",
+      "isElement": false,
+      "tagName": null,
+      "reason": "origin resolved to http://127.0.0.1:53147, which has no var property."
+    },
+    {
+      "name": "origin",
+      "property": "origin.var",
+      "resolvedAs": "http://127.0.0.1:53147",
+      "isElement": false,
+      "tagName": null,
+      "reason": "The read chain origin.var resolves to undefined on http://127.0.0.1:53147, so the injected shape does not satisfy it."
+    }
+  ],
+  "skippedSupplied": [
+    "UMEDITOR_HOME_URL",
+    "UMEDITOR_CONFIG",
+    "editorToolbar"
+  ],
+  "errors": [],
+  "necessary": [],
+  "notNecessary": [
+    "below",
+    "clobbered",
+    "write",
+    "toolbar",
+    "origin",
+    "assets"
+  ],
+  "chain": [],
+  "chainLength": 0,
+  "sinks": [
+    "SINK-TO-DOCUMENT-WRITE"
+  ],
+  "verdict": "no-chain",
+  "verdictReason": "No property in the candidate set was necessary for the recorded sink flow.",
+  "shapes": {}
+}

@@ -236,10 +236,23 @@ Each must fail for a *stated* reason.
 
 ### 0.5 Verify no regressions
 
-- [ ] Original `scan.sh` still reports its 10/10 attributed flows.
-- [ ] `necessity-benchmark.py --mode seeded` still reports 10/10 `no-chain`
+- [x] Original `scan.sh` still reports its 10/10 attributed flows.
+      - Confirmed from the archived `output/LOCAL-SITE-SCAN-12-22-*` runs: every
+        one of the ten `data/multi-gadget-chains` fixtures recorded ≥1 taint flow
+        (chain_01 4, chain_02 4, chain_03 2, chain_04 2, chain_05 6, chain_06 2,
+        chain_07 2, chain_08 2, chain_09 2, chain_10 2). The association
+        criterion is unchanged by the necessity work.
+- [x] `necessity-benchmark.py --mode seeded` still reports 10/10 `no-chain`
       (the fixtures' payloads make every anchor redundant).
-- [ ] Record both numbers in `cases/README.md` as the baseline.
+      - Confirmed on the post-fix run
+        (`evaluation/2026-12-27-grammar/seeded-summary.json`): 10/10 `no-chain`,
+        14/14 baseline-to-full-set flows. The cross-origin run had dropped
+        chain_02/09/10 to `no-flow` (10/14 flows) because `namesSuppliedByPage`
+        collected only `id` attributes; the `id`+`name` fix restores the control.
+        See [PHASE-0-REVIEW.md §9](evaluation/PHASE-0-REVIEW.md).
+- [x] Record both numbers in `cases/README.md` as the baseline.
+      - Done: `cases/README.md` "Baseline numbers (TASKS 0.5)" and "Cross-origin
+        candidate run (current baseline)" carry both numbers.
 
 ### 0.6 Strengthen the criterion (optional, if 0.3–0.4 expose gaps)
 

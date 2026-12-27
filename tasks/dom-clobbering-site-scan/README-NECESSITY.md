@@ -372,7 +372,14 @@ Seeded tally under the cross-origin carrier: `chain 0, single-gadget 0, no-chain
 fixtures (02, 09, 10) lose their baseline flow in the full-set round because the
 injected markup displaces the fixture's own payload; 09 and 10 each carry a
 single `dataset.*` coverage gap, so they are inconclusive rather than conclusive
-negatives.
+negatives. **This was a regression, since fixed:** those fixtures supply
+`currentScript` as `<img name="currentScript">` (a `name`, not an `id`), and
+`namesSuppliedByPage` collected only `id`, so the scanner injected a second
+`currentScript` carrier and the named access collapsed to an `HTMLCollection`.
+The fix collects both attributes; the re-run restores `chain 0, single-gadget 0,
+no-chain 10, no-flow 0` with **14/14 baseline-to-full-set flows**
+(`evaluation/2026-12-27-grammar/seeded-summary.json`). See
+[PHASE-0-REVIEW.md §9](evaluation/PHASE-0-REVIEW.md).
 
 ## Limitations
 
@@ -413,7 +420,28 @@ recorded a chain, and the benchmark dataset carries positive labels only, so
 negatives: `cases/dom-clobbering/neg/` holds two payload-free controls
 (`no-chain` and `single-gadget`), and `cases/run-cases.py --summary` emits
 `evaluation/2026-12-27-grammar/cases-summary.json` with the confusion matrix
-(`tp 1, fp 0, fn 0, tn 2`) and a **false-positive rate of 0.0**. The offline
-tests (`python3 -m unittest discover -s evaluation -p 'test_*.py'`, 25 tests)
-cover reporting, archived evidence, and the assertion that the case-suite FPR is
-computable.
+(`tp 1, fp 0, fn 0, tn 2`) and a **false-positive rate of 0.0** (denominator 2,
+Wilson 95% CI [0.000, 0.614]; n = 3, so the rate does not estimate a
+population). The offline tests
+(`python3 -m unittest discover -s evaluation -p 'test_*.py'`, 33 tests)
+cover reporting, archived evidence, the Wilson intervals, and the assertion
+that the case-suite FPR is computable.
+
+The full Phase 0 completion report — classification definitions, ground-truth
+methodology, confusion matrices, FP/FN analysis, validity determinations,
+regression analysis, and the pass/fail decision — is in
+[PHASE-0-REVIEW.md](evaluation/PHASE-0-REVIEW.md). **Decision: fail.** The
+implementation behaves as programmed, but ground-truth accuracy and research
+support remain unresolved: no dataset fixture reaches `chain`, and the one
+synthetic `chain` verdict (`chain-page-concat.html`) is a multi-source data
+flow with unconditional reads, not a control-flow-dependent chain.
+
+**Seeded-mode regression fixed.** The cross-origin run had dropped chain_02/09/10
+to `no-flow` (10/14 flows) because those fixtures supply `currentScript` as
+`<img name="currentScript">` — a `name`, not an `id` — and `namesSuppliedByPage`
+collected only `id`, so the scanner injected a second `currentScript` carrier
+and the named access collapsed to an `HTMLCollection`. The fix collects both
+attributes; the re-run restores **14/14 flows and 10/10 `no-chain`**
+(`evaluation/2026-12-27-grammar/seeded-summary.json`). Raw reports for every
+run are archived under `evaluation/2026-12-27-grammar/reports/`, and
+`regenerate.py` rebuilds the quality tables without `/tmp`.

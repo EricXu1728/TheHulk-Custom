@@ -1,0 +1,64 @@
+{
+  "fixture": "http://127.0.0.1:43863/chain_10_analytics_inline_script.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "analyticsConfig",
+        "trackerHook",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-TEXT",
+          "reads": [
+            {
+              "name": "trackerHook",
+              "location": 393
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-TEXT|trackerHook@393|529"
+        }
+      ]
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "currentScript",
+        "head",
+        "analytics",
+        "mode",
+        "clobbered",
+        "present",
+        "dataset"
+      ],
+      "observed": [
+        "currentScript"
+      ],
+      "flows": []
+    }
+  ],
+  "ablations": [],
+  "coverageGaps": [
+    {
+      "name": "dataset",
+      "property": "code",
+      "resolvedAs": "[object HTMLElement]",
+      "isElement": true,
+      "tagName": "I",
+      "reason": "code is not a reflected IDL attribute of I, so the candidate grammar cannot supply it."
+    }
+  ],
+  "skippedSupplied": [
+    "analyticsConfig",
+    "trackerHook"
+  ],
+  "errors": [],
+  "verdict": "no-flow",
+  "verdictReason": "No sink flow was recorded, and 1 read(s) the candidate grammar cannot satisfy: dataset.code.",
+  "shapes": {}
+}

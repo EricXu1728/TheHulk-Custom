@@ -67,9 +67,14 @@ regenerate `cases-summary.json`; the current matrix is `tp 1, fp 0, fn 0, tn 2`,
 Recorded here as the regression baseline for the case suites:
 
 - Original `scan.sh` (association criterion): 10/10 attributed flows on
-  `data/multi-gadget-chains`.
+  `data/multi-gadget-chains`. Confirmed from the archived
+  `output/LOCAL-SITE-SCAN-12-22-*` runs — every fixture recorded ≥1 taint flow
+  (chain_01 4, chain_02 4, chain_03 2, chain_04 2, chain_05 6, chain_06 2,
+  chain_07 2, chain_08 2, chain_09 2, chain_10 2).
 - `necessity-benchmark.py --mode seeded`: 10/10 `no-chain` — the fixtures'
   payloads make every injected anchor redundant (the expected seeded outcome).
+  Post-fix run: 14/14 baseline-to-full-set flows
+  ([seeded-summary.json](../evaluation/2026-12-27-grammar/seeded-summary.json)).
 - `necessity-benchmark.py --mode stripped`: `chain 0, single-gadget 3, no-chain
   0, no-flow 7` under the shape-selecting grammar with the local-shadowing
   candidate fix (see
@@ -82,9 +87,15 @@ cross-origin, which unblocks the fixtures that gate on
 `!scriptUrl.startsWith(window.location.origin)`:
 
 - `necessity-benchmark.py --mode seeded`: `chain 0, single-gadget 0, no-chain 7,
-  no-flow 3` (baseline flows 14, full-set flows 10).
+  no-flow 3` (baseline flows 14, full-set flows 10) under the cross-origin
+  carrier; **restored to `no-chain 10, no-flow 0` with 14/14 flows** after the
+  `namesSuppliedByPage` `id`+`name` fix (see
+  [evaluation/2026-12-27-grammar/seeded-summary.json](../evaluation/2026-12-27-grammar/seeded-summary.json)
+  and [PHASE-0-REVIEW.md §9](../evaluation/PHASE-0-REVIEW.md)).
 - `necessity-benchmark.py --mode stripped`: `chain 0, single-gadget 7, no-chain
   0, no-flow 3` (baseline flows 0, full-set flows 8). chain_08 gains a real flow
   via the two-carrier `document.scripts` shape; chain_09 stays `no-flow` because
-  `strip_payload` removes the `<div id="cusdis-comments">` the sink writes into.
-- `cases/run-cases.py --suite dom-clobbering`: 3 pass, 0 fail, 1 skip; FPR 0.0.
+  `strip_payload` removes the `<div id="cusdis-comments">` the sink writes into
+  — recorded as an **invalid** experiment, not a negative prediction.
+- `cases/run-cases.py --suite dom-clobbering`: 3 pass, 0 fail, 1 skip; FPR 0.0
+  (denominator 2, Wilson 95% CI [0.000, 0.614]; n = 3).

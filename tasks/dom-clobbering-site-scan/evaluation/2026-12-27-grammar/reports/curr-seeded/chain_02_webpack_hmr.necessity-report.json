@@ -1,0 +1,64 @@
+{
+  "fixture": "http://127.0.0.1:43863/chain_02_webpack_hmr.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "WEBPACK_CONFIG",
+        "hotUpdatePath",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "hotUpdatePath",
+              "location": 977
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "hotUpdatePath",
+              "location": 977
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305"
+        }
+      ]
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "currentScript",
+        "head",
+        "bundle",
+        "__webpack_require__",
+        "update"
+      ],
+      "observed": [
+        "currentScript"
+      ],
+      "flows": []
+    }
+  ],
+  "ablations": [],
+  "coverageGaps": [],
+  "skippedSupplied": [
+    "WEBPACK_CONFIG",
+    "hotUpdatePath"
+  ],
+  "errors": [],
+  "verdict": "no-flow",
+  "verdictReason": "No sink flow was recorded with the full candidate set injected.",
+  "shapes": {}
+}

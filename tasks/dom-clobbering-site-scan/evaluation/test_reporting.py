@@ -30,7 +30,7 @@ else:
 def record(mode="seeded", fixture="chain_x.html", verdict="chain",
            rounds=("baseline", "full-set"), returncode=0,
            coverage_gaps=(), expected=None, evidence="manual source reading",
-           reviewer="reviewer"):
+           reviewer="reviewer", validity="valid"):
     """Build one synthetic report row. Override fields via keyword args."""
     return {
         "mode": mode,
@@ -42,6 +42,7 @@ def record(mode="seeded", fixture="chain_x.html", verdict="chain",
         "expected": expected or "",
         "evidence": evidence,
         "reviewer": reviewer,
+        "validity": validity,
     }
 
 
@@ -185,6 +186,76 @@ class TestScorecardArithmetic(unittest.TestCase):
         row = record(verdict="no-flow", expected="negative")
         self.assertEqual(classify(row), "scored")
         self.assertEqual(outcome(row), "tn")
+
+    def test_invalid_validity_is_excluded_from_accuracy(self):
+        # A malformed experiment (e.g. strip_payload removed a required
+        # component) is invalid even with a good verdict, rounds and label:
+        # it must never be counted as a successful negative.
+        row = record(verdict="no-chain", expected="positive", validity="invalid")
+        self.assertEqual(classify(row), "invalid")
+        self.assertIsNone(outcome(row))
+        result = score([row])
+        self.assertEqual(result["counts"]["invalid"], 1)
+        self.assertEqual(result["scored_total"], 0)
+
+    def test_validity_defaults_to_valid(self):
+        # A row without a validity field is valid (back-compatible).
+        row = record(verdict="chain", expected="positive")
+        del row["validity"]
+        self.assertEqual(classify(row), "scored")
+
+
+class TestConfidenceIntervals(unittest.TestCase):
+    """Every reported percentage carries a denominator and a Wilson CI."""
+
+    def test_wilson_interval_is_none_for_zero_denominator(self):
+        from reporting import wilson_interval
+        self.assertIsNone(wilson_interval(0, 0))
+
+    def test_wilson_interval_brackets_the_point_estimate(self):
+        from reporting import wilson_interval
+        low, high = wilson_interval(1, 2)
+        self.assertLessEqual(low, 0.5)
+        self.assertGreaterEqual(high, 0.5)
+        self.assertLess(low, high)
+
+    def test_wilson_interval_of_zero_is_wide_not_tight(self):
+        # 0/2 must NOT produce a tight [0,0] interval: the small sample has
+        # to be visible. The upper bound is well above zero.
+        from reporting import wilson_interval
+        low, high = wilson_interval(0, 2)
+        self.assertEqual(low, 0.0)
+        self.assertGreater(high, 0.3)
+
+    def test_score_reports_denominators_and_intervals(self):
+        rows = [
+            record(fixture="tp.html", verdict="chain", expected="positive"),
+            record(fixture="tn.html", verdict="no-chain", expected="negative"),
+        ]
+        result = score(rows)
+        self.assertEqual(result["false_positive_rate_denominator"], 1)
+        self.assertEqual(result["precision_denominator"], 1)
+        self.assertEqual(result["recall_denominator"], 1)
+        self.assertIsNotNone(result["false_positive_rate_ci95"])
+        self.assertIsNotNone(result["precision_ci95"])
+        self.assertIsNotNone(result["recall_ci95"])
+
+    def test_score_lists_false_negatives_by_name(self):
+        rows = [
+            record(fixture="fn.html", verdict="no-chain", expected="positive"),
+            record(fixture="tn.html", verdict="no-chain", expected="negative"),
+        ]
+        result = score(rows)
+        self.assertEqual(result["false_negatives"], [("seeded", "fn.html")])
+        self.assertEqual(result["false_positives"], [])
+
+    def test_unavailable_rates_stay_none_with_zero_denominator(self):
+        # No negatives scored -> FPR unavailable, never silently 0.
+        rows = [record(fixture="tp.html", verdict="chain", expected="positive")]
+        result = score(rows)
+        self.assertIsNone(result["false_positive_rate"])
+        self.assertEqual(result["false_positive_rate_denominator"], 0)
+        self.assertIsNone(result["false_positive_rate_ci95"])
 
 
 class TestCsvRoundTrip(unittest.TestCase):

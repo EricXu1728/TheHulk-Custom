@@ -57,10 +57,13 @@ Verdicts count fixtures. A successful process exit says nothing about accuracy.
 | No scored positives | Recall unavailable, never silently zero |
 
 - [x] Run `python3 -m unittest discover -s evaluation -p 'test_*.py'`.
-  Saved in `evaluation/test-results.txt`: 24 tests, all pass. The ten
-  scenario rows are covered by `TestClassification`, and the four scored
+  Saved in `evaluation/test-results.txt`: 33 tests, all pass. The ten
+  scenario rows are covered by `TestClassification`, the four scored
   examples yield 50% precision and 50% recall
-  (`TestScorecardArithmetic.test_four_scored_examples_yield_fifty_percent`).
+  (`TestScorecardArithmetic.test_four_scored_examples_yield_fifty_percent`),
+  and `TestConfidenceIntervals` plus the validity tests cover the Wilson
+  intervals, the named FP/FN lists, and the rule that an invalid experiment
+  is never counted as a successful negative.
 
 ## 3. Establish what can be claimed
 
@@ -163,3 +166,48 @@ preserved in `evaluation/2026-12-27-grammar/`.
   `cid:` scheme; `<img name="scripts">` landed via the two-carrier emission).
   These defer to the 0.3/0.4 case suites, which will state the expected verdict
   per case.
+
+## 6. Phase 0 completion review (2026-12-27)
+
+- [x] **Write `evaluation/PHASE-0-REVIEW.md`.** The twelve-section completion
+  report: research hypothesis, formal classification definitions (single
+  gadget / multiple independent observations / multi-source data flow /
+  control-flow-dependent chain / inconclusive / invalid), experimental
+  methodology, ground-truth methodology, sample counts, confusion matrices,
+  FP/FN analysis, invalid and inconclusive experiments, regression analysis,
+  known limitations, outstanding checklist items, and an explicit pass/fail
+  decision. **Decision: fail** — the implementation behaves as programmed, but
+  ground-truth accuracy and research support remain unresolved (no dataset
+  fixture reaches `chain`, and the one synthetic `chain` verdict is a
+  multi-source data flow with unconditional reads).
+- [x] **Resolve the `chain-page-concat.html` conflicting classification.** It
+  is a **TP** for the implementation question (its `.expected.json` says
+  `chain`) and a **FP** for the research question (its reads are unconditional,
+  so it is a multi-source data flow, not a control-flow-dependent chain). Both
+  labels are recorded in separate matrices; neither is dropped. See
+  [PHASE-0-REVIEW.md §6](evaluation/PHASE-0-REVIEW.md).
+- [x] **Correct false-positive reporting.** `reporting.score()` now reports TP,
+  FP, TN and FN individually, lists every FP and FN fixture by name, reports
+  the denominator alongside every percentage, returns `None` (rendered `N/A`)
+  for unavailable metrics, and attaches a Wilson 95% confidence interval to
+  each. Synthetic reporting tests (`TestConfidenceIntervals`) are kept separate
+  from the experimental observations.
+- [x] **Audit experimental validity.** `quality.csv` carries a `validity`
+  column; `reporting.classify` treats a non-`valid` row as invalid, so a
+  malformed experiment is never counted as a successful negative. Stripped
+  chain_09 is recorded **invalid** (strip_payload removed the sink's container
+  div). Invalid experiments are excluded from accuracy.
+- [x] **Resolve regression-reporting inconsistencies.** Both result sets are
+  preserved (`reports/prev-*` and `reports/curr-*`, `quality.prev.csv`,
+  `*-summary.prev.json`). Every changed fixture is documented in
+  [PHASE-0-REVIEW.md §9](evaluation/PHASE-0-REVIEW.md). The seeded regression
+  (14 → 10 flows) is **root-caused and fixed**: `namesSuppliedByPage` collected
+  only `id` attributes, so fixtures supplying `currentScript` as
+  `<img name="currentScript">` received a second carrier and the named access
+  collapsed to an `HTMLCollection`. The fix collects both attributes; the re-run
+  restores 14/14 flows and 10/10 `no-chain`.
+- [x] **Establish reproducibility.** Git hashes, browser/runtime versions,
+  dataset checksums (`dataset-checksums.txt`), raw reports (`reports/`),
+  coverage gaps and warnings are all archived. `regenerate.py` rebuilds
+  `quality.csv` and the summaries from the archived reports without `/tmp`;
+  the 33 reporting tests independently reproduce the results.

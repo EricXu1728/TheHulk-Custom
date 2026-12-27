@@ -1,0 +1,351 @@
+{
+  "fixture": "http://127.0.0.1:53147/chain_05_debug_config_innerhtml.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        }
+      ]
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "data",
+        "c",
+        "avatarDefault",
+        "payload"
+      ],
+      "observed": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        }
+      ]
+    }
+  ],
+  "ablations": [
+    {
+      "removed": "data",
+      "injected": [
+        "c",
+        "avatarDefault",
+        "payload"
+      ],
+      "flowCount": 3,
+      "baselineFlowCount": 3,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865",
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865",
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        }
+      ]
+    },
+    {
+      "removed": "c",
+      "injected": [
+        "data",
+        "avatarDefault",
+        "payload"
+      ],
+      "flowCount": 3,
+      "baselineFlowCount": 3,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865",
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865",
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        }
+      ]
+    },
+    {
+      "removed": "avatarDefault",
+      "injected": [
+        "data",
+        "c",
+        "payload"
+      ],
+      "flowCount": 3,
+      "baselineFlowCount": 3,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865",
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865",
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        }
+      ]
+    },
+    {
+      "removed": "payload",
+      "injected": [
+        "data",
+        "c",
+        "avatarDefault"
+      ],
+      "flowCount": 3,
+      "baselineFlowCount": 3,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865",
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865",
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        }
+      ]
+    }
+  ],
+  "coverageGaps": [],
+  "skippedSupplied": [
+    "CONFIG",
+    "DEBUG_MODE",
+    "defaultAvatar"
+  ],
+  "errors": [],
+  "necessary": [],
+  "notNecessary": [
+    "data",
+    "c",
+    "avatarDefault",
+    "payload"
+  ],
+  "chain": [],
+  "chainLength": 0,
+  "sinks": [
+    "SINK-TO-DOM-ELEMENT-INNERHTML"
+  ],
+  "verdict": "no-chain",
+  "verdictReason": "No property in the candidate set was necessary for the recorded sink flow.",
+  "shapes": {}
+}

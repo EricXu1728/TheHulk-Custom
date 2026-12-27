@@ -16,15 +16,20 @@ test_reviewed_negative_conclusive_negative_is_true_negative (test_reporting.Test
 test_reviewed_positive_chain_verdict_is_true_positive (test_reporting.TestClassification.test_reviewed_positive_chain_verdict_is_true_positive) ... ok
 test_reviewed_positive_conclusive_negative_is_false_negative (test_reporting.TestClassification.test_reviewed_positive_conclusive_negative_is_false_negative) ... ok
 test_same_fixture_in_two_modes_is_retained_separately (test_reporting.TestClassification.test_same_fixture_in_two_modes_is_retained_separately) ... ok
+test_score_lists_false_negatives_by_name (test_reporting.TestConfidenceIntervals.test_score_lists_false_negatives_by_name) ... ok
+test_score_reports_denominators_and_intervals (test_reporting.TestConfidenceIntervals.test_score_reports_denominators_and_intervals) ... ok
+test_unavailable_rates_stay_none_with_zero_denominator (test_reporting.TestConfidenceIntervals.test_unavailable_rates_stay_none_with_zero_denominator) ... ok
+test_wilson_interval_brackets_the_point_estimate (test_reporting.TestConfidenceIntervals.test_wilson_interval_brackets_the_point_estimate) ... ok
+test_wilson_interval_is_none_for_zero_denominator (test_reporting.TestConfidenceIntervals.test_wilson_interval_is_none_for_zero_denominator) ... ok
+test_wilson_interval_of_zero_is_wide_not_tight (test_reporting.TestConfidenceIntervals.test_wilson_interval_of_zero_is_wide_not_tight) ... ok
 test_empty_fields_parse_as_empty_strings (test_reporting.TestCsvRoundTrip.test_empty_fields_parse_as_empty_strings) ... ok
 test_round_trip_preserves_fields (test_reporting.TestCsvRoundTrip.test_round_trip_preserves_fields) ... ok
 test_categories_sum_to_row_total (test_reporting.TestScorecardArithmetic.test_categories_sum_to_row_total) ... ok
 test_confusion_matrix_sums_to_scored_total (test_reporting.TestScorecardArithmetic.test_confusion_matrix_sums_to_scored_total) ... ok
 test_four_scored_examples_yield_fifty_percent (test_reporting.TestScorecardArithmetic.test_four_scored_examples_yield_fifty_percent) ... ok
 test_invalid_outranks_inconclusive_and_unscored (test_reporting.TestScorecardArithmetic.test_invalid_outranks_inconclusive_and_unscored) ... ok
+test_invalid_validity_is_excluded_from_accuracy (test_reporting.TestScorecardArithmetic.test_invalid_validity_is_excluded_from_accuracy) ... ok
 test_no_flow_without_gap_is_scored_not_inconclusive (test_reporting.TestScorecardArithmetic.test_no_flow_without_gap_is_scored_not_inconclusive) ... ok
-
-----------------------------------------------------------------------
-Ran 25 tests in 0.003s
-
+test_validity_defaults_to_valid (test_reporting.TestScorecardArithmetic.test_validity_defaults_to_valid) ... ok
+Ran 33 tests in 0.003s
 OK

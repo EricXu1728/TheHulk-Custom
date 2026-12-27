@@ -66,8 +66,17 @@ function namesSuppliedByPage(source) {
   const firstScript = /<script\b/i.exec(code);
   const head = firstScript ? code.slice(0, firstScript.index) : code;
 
+  // A name the page supplies in its own markup is already clobberable, so
+  // injecting a carrier for it would *displace* the fixture's shape: the
+  // injected markup lands ahead of the payload, and two same-named elements
+  // turn a single-element named access into an HTMLCollection. chain_02/09/10
+  // supply `currentScript` as `<img name="currentScript">` (a `name`, not an
+  // `id`); collecting only `id` let the scanner inject a second carrier, the
+  // document's named collection resolved to a 2-element collection, and the
+  // page's `.src` / `.dataset` read failed (the seeded full-set regression).
+  // Both attributes are therefore collected.
   const supplied = new Set();
-  const pattern = /\bid\s*=\s*["']([^"']+)["']/gi;
+  const pattern = /\b(?:id|name)\s*=\s*["']([^"']+)["']/gi;
   let match;
   while ((match = pattern.exec(head)) !== null) {
     supplied.add(match[1]);

@@ -1,0 +1,299 @@
+{
+  "fixture": "http://127.0.0.1:52609/chain_04_settings_eval.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "SETTINGS",
+        "debugPanel",
+        "showInfos"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-EVAL",
+          "reads": [
+            {
+              "name": "SETTINGS",
+              "location": 25
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-EVAL|SETTINGS@25|153"
+        }
+      ]
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "debugPanel",
+        "obj",
+        "dataset",
+        "present",
+        "requirements"
+      ],
+      "observed": [
+        "SETTINGS",
+        "debugPanel",
+        "showInfos"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-EVAL",
+          "reads": [
+            {
+              "name": "SETTINGS",
+              "location": 25
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-EVAL|SETTINGS@25|153"
+        }
+      ]
+    }
+  ],
+  "ablations": [
+    {
+      "removed": "debugPanel",
+      "injected": [
+        "obj",
+        "dataset",
+        "present",
+        "requirements"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-EVAL|SETTINGS@25|153"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "SETTINGS",
+        "debugPanel",
+        "showInfos"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-EVAL",
+          "reads": [
+            {
+              "name": "SETTINGS",
+              "location": 25
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-EVAL|SETTINGS@25|153"
+        }
+      ]
+    },
+    {
+      "removed": "obj",
+      "injected": [
+        "debugPanel",
+        "dataset",
+        "present",
+        "requirements"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-EVAL|SETTINGS@25|153"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "SETTINGS",
+        "debugPanel",
+        "showInfos"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-EVAL",
+          "reads": [
+            {
+              "name": "SETTINGS",
+              "location": 25
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-EVAL|SETTINGS@25|153"
+        }
+      ]
+    },
+    {
+      "removed": "dataset",
+      "injected": [
+        "debugPanel",
+        "obj",
+        "present",
+        "requirements"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-EVAL|SETTINGS@25|153"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "SETTINGS",
+        "debugPanel",
+        "showInfos"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-EVAL",
+          "reads": [
+            {
+              "name": "SETTINGS",
+              "location": 25
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-EVAL|SETTINGS@25|153"
+        }
+      ]
+    },
+    {
+      "removed": "present",
+      "injected": [
+        "debugPanel",
+        "obj",
+        "dataset",
+        "requirements"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-EVAL|SETTINGS@25|153"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "SETTINGS",
+        "debugPanel",
+        "showInfos"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-EVAL",
+          "reads": [
+            {
+              "name": "SETTINGS",
+              "location": 25
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-EVAL|SETTINGS@25|153"
+        }
+      ]
+    },
+    {
+      "removed": "requirements",
+      "injected": [
+        "debugPanel",
+        "obj",
+        "dataset",
+        "present"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-EVAL|SETTINGS@25|153"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "SETTINGS",
+        "debugPanel",
+        "showInfos"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-EVAL",
+          "reads": [
+            {
+              "name": "SETTINGS",
+              "location": 25
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-EVAL|SETTINGS@25|153"
+        }
+      ]
+    }
+  ],
+  "coverageGaps": [
+    {
+      "name": "obj",
+      "property": "length",
+      "resolvedAs": "https://candidate.hulk/x/",
+      "isElement": true,
+      "tagName": "A",
+      "reason": "length is not a reflected IDL attribute of A, so the candidate grammar cannot supply it."
+    },
+    {
+      "name": "obj",
+      "property": "obj.length",
+      "resolvedAs": "https://candidate.hulk/x/",
+      "isElement": true,
+      "tagName": "A",
+      "reason": "The read chain obj.length resolves to undefined on https://candidate.hulk/x/, so the injected shape does not satisfy it."
+    },
+    {
+      "name": "dataset",
+      "property": "timezone",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "dataset resolved to [object HTMLCollection], which has no timezone property."
+    },
+    {
+      "name": "dataset",
+      "property": "location",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "dataset resolved to [object HTMLCollection], which has no location property."
+    },
+    {
+      "name": "dataset",
+      "property": "dataset.timezone",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "The read chain dataset.timezone resolves to undefined on [object HTMLCollection], so the injected shape does not satisfy it."
+    },
+    {
+      "name": "dataset",
+      "property": "dataset.location",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "The read chain dataset.location resolves to undefined on [object HTMLCollection], so the injected shape does not satisfy it."
+    }
+  ],
+  "skippedSupplied": [
+    "SETTINGS",
+    "showInfos"
+  ],
+  "errors": [],
+  "necessary": [],
+  "notNecessary": [
+    "debugPanel",
+    "obj",
+    "dataset",
+    "present",
+    "requirements"
+  ],
+  "chain": [],
+  "chainLength": 0,
+  "sinks": [
+    "SINK-TO-EVAL"
+  ],
+  "verdict": "no-chain",
+  "verdictReason": "No property in the candidate set was necessary for the recorded sink flow.",
+  "shapes": {}
+}

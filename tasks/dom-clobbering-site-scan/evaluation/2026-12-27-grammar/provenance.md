@@ -13,9 +13,10 @@ ericx). Source revision and runtime versions unverified. Checksums use SHA-256.
 | `stripped-summary.pre-localfilter.json` | `/tmp/bench-stripped-new/necessity-summary.json` | `e946362d548c69e3b8796561667dc9876f9a1e1f6b4fd935a37da16367870d47` |
 | `chain-page-nopayload.necessity-report.json` | `/tmp/nec-nopayload-localfilter/chain-page-nopayload.necessity-report.json` | `23e56c30d040991278008671d5d2af3fa7556aeb9fe2da4a352536af862f74a3` |
 | `chain-page-nopayload-reflected.necessity-report.json` | `/tmp/nec-reflected-localfilter/chain-page-nopayload-reflected.necessity-report.json` | `4eeb0b5066e802ac52e6898438c13934f27287c4e3311387983c8bc04324cd51` |
-| `seeded-summary.json` | `/tmp/bench-seeded-xorigin/necessity-summary.json` | `82531a8995ca2991612f41ada4da9c5ccef1636ec4a8ad4020b9f3b8eabce673` |
+| `seeded-summary.json` | `/tmp/bench-seeded-fixed/necessity-summary.json` | `89b356a4426b1d733206fb637b8e390a1b8d8dd3c250520b6cdffd306698efd9` |
+| `seeded-summary.prev.json` | `/tmp/bench-seeded-xorigin/necessity-summary.json` | `82531a8995ca2991612f41ada4da9c5ccef1636ec4a8ad4020b9f3b8eabce673` |
 | `stripped-summary.json` | `/tmp/bench-stripped-xorigin/necessity-summary.json` | `a65455b096560c522c17976d4be146bf7861fdc2b4bc2c11897d020e6e63130f` |
-| `cases-summary.json` | `/tmp/cases-summary.json` | `f2aa21ab7e3212741b17fe1ca6ccc0c19b84723ea795a114154567efa67f5a32` |
+| `cases-summary.json` | `reports/curr-cases/cases-summary.json` | `f2aa21ab7e3212741b17fe1ca6ccc0c19b84723ea795a114154567efa67f5a32` |
 
 The listed hashes match the archived files and the source copies at review time.
 The previous table pointed at the earlier concat run. The current report
@@ -28,9 +29,23 @@ The original detailed benchmark reports remain outside this archive.
 
 ## Run provenance
 
-- **Cross-origin candidate run (current, both modes).** The candidate carriers
-  point at `https://candidate.hulk/x/` (`--candidate-href`, forwarded as
-  `HULK_CANDIDATE_HREF`). Fixtures 02/08/10 gate their chain on
+- **Seeded benchmark, post-fix (current).** `necessity-benchmark.py --mode
+  seeded --output-dir /tmp/bench-seeded-fixed`, proxy on 8899, cross-origin
+  carrier. Tally `chain 0, single-gadget 0, no-chain 10, no-flow 0`; baseline
+  flows 14, full-set flows 14. This **restores** the seeded control that the
+  cross-origin run had broken: chain_02/09/10 supply `currentScript` as
+  `<img name="currentScript">` (a `name`, not an `id`), and
+  `namesSuppliedByPage` collected only `id` attributes, so the scanner injected
+  a second `currentScript` carrier, the document's named access collapsed to an
+  `HTMLCollection`, and the full-set round lost the baseline flow (14 → 10). The
+  fix collects both `id` and `name`, so a name the page supplies is no longer
+  re-injected (`skippedSupplied` now names `currentScript` for these fixtures).
+  Archived as `seeded-summary.json` (hash below) with the superseded run kept as
+  `seeded-summary.prev.json` and the per-fixture reports under
+  `reports/curr-seeded-fixed/`.
+- **Cross-origin candidate run (superseded, both modes).** The candidate
+  carriers point at `https://candidate.hulk/x/` (`--candidate-href`, forwarded
+  as `HULK_CANDIDATE_HREF`). Fixtures 02/08/10 gate their chain on
   `!scriptUrl.startsWith(window.location.origin)`; with the carrier on the site
   origin the gate was always false and the chain died at branch 1. The
   cross-origin carrier unblocks it. Seeded tally
@@ -38,7 +53,8 @@ The original detailed benchmark reports remain outside this archive.
   `chain 0, single-gadget 7, no-chain 0, no-flow 3`. chain_08 moves
   `no-flow` → `single-gadget` in stripped mode with a real flow
   (`SOURCE-FROM-WINDOW → SINK-TO-FUNCTION`, `seaInline` necessary); chain_09
-  stays `no-flow` in both modes for the reason below.
+  stays `no-flow` in both modes for the reason below. The seeded `no-flow`
+  verdicts (chain_02/09/10) are the regression the post-fix run corrects.
 - **chain_09 stripped no-flow is a strip artifact, not a grammar gap.**
   `strip_payload` removes the region between `<body>` and the first `<script>`,
   which contains `<div id="cusdis-comments">` (line 65, before the script at
@@ -118,8 +134,30 @@ stages are read via `window.`).
 The pre-filter stripped run had six no-flow verdicts with gaps. The
 local-filter run had four. The cross-origin run has one (stripped chain_04)
 plus two in seeded mode (chain_09, chain_10, each carrying a single
-`dataset.*` gap). Closing the coverage gaps did not by itself produce a flow,
-so a `no-flow` with zero gaps is now a *conclusive* negative rather than an
-inconclusive one — which is what moves the inconclusive count down. See
-[the scorecard](../scorecard.md) for gap counts across all verdicts and the
-effect of incomplete runs on interpretation.
+`dataset.*` gap). The post-fix seeded run has **no** no-flow verdicts (all ten
+are `no-chain`), so its inconclusive count is zero; the gap entries it does
+carry (25 across seven fixtures) are on `no-chain` verdicts, where they record
+reads the grammar cannot satisfy but which did not prevent a flow. Closing the
+coverage gaps did not by itself produce a flow, so a `no-flow` with zero gaps is
+a *conclusive* negative rather than an inconclusive one — which is what moves
+the inconclusive count down. See [the scorecard](../scorecard.md) for gap counts
+across all verdicts and the effect of incomplete runs on interpretation.
+
+## Reproducibility
+
+- **Git.** Commit `1e1ec44` (branch `progress-check`) is the cross-origin run;
+  the `namesSuppliedByPage` `id`+`name` fix is committed on top (see
+  `git log`). The scanner source is `discover-chains-necessary.js`.
+- **Runtime.** Node v22.22.3, Chromium 123.0.6312.4 (Playwright), Python
+  3.14.8, TheHulk proxy on port 8899.
+- **Dataset checksums.** SHA-256 of every `data/multi-gadget-chains/*.html` and
+  its README is recorded in `dataset-checksums.txt`.
+- **Raw reports.** Every per-fixture report for both modes and both the
+  superseded and current runs is archived under `reports/`
+  (`prev-seeded`, `prev-stripped`, `curr-seeded`, `curr-stripped`,
+  `curr-seeded-fixed`, `curr-cases`), so the scorecard and `quality.csv`
+  regenerate without `/tmp`.
+- **Regeneration.** `python3 regenerate.py` rebuilds `quality.csv`,
+  `quality.prev.csv`, and the three summaries from the archived reports and
+  labels; `python3 -m unittest discover -s evaluation -p 'test_*.py'` from the
+  site-scan directory independently reproduces the reporting results (33 tests).

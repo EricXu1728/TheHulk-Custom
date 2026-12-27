@@ -50,7 +50,7 @@ class ArchivedEvidence(unittest.TestCase):
     def test_hashes(self):
         hashes = re.findall(r'^\| `([^`]+)` \| `[^`]+` \| `([0-9a-f]{64})`',
                             (RUN / 'provenance.md').read_text(), re.M)
-        self.assertEqual(len(hashes), 8)
+        self.assertEqual(len(hashes), 9)
         for name, digest in hashes:
             self.assertEqual(hashlib.sha256((RUN / name).read_bytes()).hexdigest(), digest, name)
 
@@ -74,12 +74,17 @@ class ArchivedEvidence(unittest.TestCase):
             return keyed
 
         # labels.csv carries the two benchmark modes plus the two `cases` rows;
-        # quality.csv carries the benchmark modes only.
+        # quality.csv carries the benchmark modes only. The seeded summary is
+        # the post-fix run (seeded-summary.fixed.json); the superseded 14->10
+        # run is preserved as seeded-summary.prev.json.
         labels = index(ROOT / 'labels.csv', 22)
         quality = index(RUN / 'quality.csv', 20)
-        for mode, gaps, affected, inconclusive, flows in [
-                ('seeded', 20, 7, 2, (14, 10)), ('stripped', 15, 4, 1, (0, 8))]:
-            data = json.loads((RUN / (mode + '-summary.json')).read_text())
+        summary_name = {'seeded': 'seeded-summary.fixed.json',
+                        'stripped': 'stripped-summary.json'}
+        for mode, gaps, affected, inconclusive, invalid, flows in [
+                ('seeded', 25, 7, 0, 0, (14, 14)),
+                ('stripped', 15, 4, 1, 1, (0, 8))]:
+            data = json.loads((RUN / summary_name[mode]).read_text())
             rows = []
             for r in data['fixtures']:
                 key = (mode, r['fixture'])
@@ -93,7 +98,10 @@ class ArchivedEvidence(unittest.TestCase):
             result = score(rows)
             self.assertFalse(result['duplicates'])
             self.assertEqual(result['counts']['inconclusive'], inconclusive)
-            self.assertEqual(result['matrix']['fn'], 10 - inconclusive)
+            self.assertEqual(result['counts']['invalid'], invalid)
+            # Scored positives are the false negatives; invalid rows are
+            # excluded, so FN = 10 - inconclusive - invalid.
+            self.assertEqual(result['matrix']['fn'], 10 - inconclusive - invalid)
             self.assertIsNone(result['false_positive_rate'])
 
     def test_cases_false_positive_rate(self):
