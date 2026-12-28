@@ -1,0 +1,25 @@
+<body>
+<!--
+  Negative case (TASKS 0.4, sink not instrumented): the flow reaches a sink
+  outside the current rules. `String.prototype.replace` is not a taint sink,
+  so the tainted value is computed but never recorded as a flow:
+
+      var url = "/x/" + window.stageC.path;
+      url.replace("/x/", "/y/");          // not instrumented
+
+  The read `stageC.path` is satisfied (no coverage gap), but no sink rule
+  matches, so the report records no flow. Expected verdict: `no-flow` with
+  zero coverage gaps, and the sink should be listed as a coverage boundary
+  rather than a miss — the page *is* vulnerable, the detector just does not
+  model this sink yet.
+-->
+<script>
+window.stageC = window.stageC || { path: "/local/" };
+
+function run() {
+  var url = "/x/" + window.stageC.path;
+  url.replace("/x/", "/y/");
+}
+run();
+</script>
+</body>

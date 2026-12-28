@@ -1,0 +1,28 @@
+<body>
+<!--
+  Negative case (TASKS 0.4, sanitized source): the clobbered value passes
+  through a sanitizer that discards it before the sink, so no taint reaches
+  the sink and no flow is recorded:
+
+      script.src = sanitize(window.stageC.path);   // sanitize returns "/safe/"
+
+  The read `stageC.path` still happens (the form shape satisfies it, so there
+  is no coverage gap), but the sink value is the constant "/safe/", which is
+  untainted. Expected verdict: `no-flow` with zero coverage gaps — a
+  *conclusive* negative, not an inconclusive one.
+-->
+<script>
+window.stageC = window.stageC || { path: "/local/" };
+
+function sanitize(value) {
+  return "/safe/";
+}
+
+function run() {
+  var script = document.createElement("script");
+  script.src = sanitize(window.stageC.path);
+  document.head.appendChild(script);
+}
+run();
+</script>
+</body>

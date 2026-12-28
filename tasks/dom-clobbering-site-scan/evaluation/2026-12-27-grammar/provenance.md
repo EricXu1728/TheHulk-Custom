@@ -15,8 +15,8 @@ ericx). Source revision and runtime versions unverified. Checksums use SHA-256.
 | `chain-page-nopayload-reflected.necessity-report.json` | `/tmp/nec-reflected-localfilter/chain-page-nopayload-reflected.necessity-report.json` | `4eeb0b5066e802ac52e6898438c13934f27287c4e3311387983c8bc04324cd51` |
 | `seeded-summary.json` | `/tmp/bench-seeded-fixed/necessity-summary.json` | `89b356a4426b1d733206fb637b8e390a1b8d8dd3c250520b6cdffd306698efd9` |
 | `seeded-summary.prev.json` | `/tmp/bench-seeded-xorigin/necessity-summary.json` | `82531a8995ca2991612f41ada4da9c5ccef1636ec4a8ad4020b9f3b8eabce673` |
-| `stripped-summary.json` | `/tmp/bench-stripped-xorigin/necessity-summary.json` | `a65455b096560c522c17976d4be146bf7861fdc2b4bc2c11897d020e6e63130f` |
-| `cases-summary.json` | `reports/curr-cases/cases-summary.json` | `f2aa21ab7e3212741b17fe1ca6ccc0c19b84723ea795a114154567efa67f5a32` |
+| `stripped-summary.json` | `/tmp/bench-stripped-xorigin/necessity-summary.json` | `946fb5f826e8ad1ab82642c0b0f69132ee6e643733d87882782d33d7de1260fe` |
+| `cases-summary.json` | `reports/curr-cases/cases-summary.json` | `b45ff1027718428c6698f445919a4ce6830f9f96f27e530fcd876bf5e0736de4` |
 
 The listed hashes match the archived files and the source copies at review time.
 The previous table pointed at the earlier concat run. The current report
@@ -25,7 +25,7 @@ matches the grammar2 copy. The runs have different hashes.
 `quality.csv` preserves round labels, gap counts, warning text and source
 report hashes from the per-fixture JSON in the two current benchmark
 directories listed above. These fields are absent from the summary JSON.
-The original detailed benchmark reports remain outside this archive.
+Detailed reports are in `reports/`.
 
 ## Run provenance
 
@@ -55,18 +55,23 @@ The original detailed benchmark reports remain outside this archive.
   (`SOURCE-FROM-WINDOW → SINK-TO-FUNCTION`, `seaInline` necessary); chain_09
   stays `no-flow` in both modes for the reason below. The seeded `no-flow`
   verdicts (chain_02/09/10) are the regression the post-fix run corrects.
-- **chain_09 stripped no-flow is a strip artifact, not a grammar gap.**
-  `strip_payload` removes the region between `<body>` and the first `<script>`,
-  which contains `<div id="cusdis-comments">` (line 65, before the script at
-  line 72). The sink's `base` is `container = getElementById("cusdis-comments")`,
-  which is `null` once the div is stripped, so `checkTaintAtSinkInvokeFun`'s
-  `isDOMElement(base)` fails and `insertAdjacentHTML` never records a flow. The
-  report carries 0 coverage gaps, so the negative is *conclusive*: the candidate
-  grammar satisfies every read (`commentTemplate.dataset.html` resolves), the
-  sink simply has no DOM element to write into. A direct Playwright probe of the
-  same page with the div present reaches `insertAdjacentHTML` and prints
-  `Injecting custom template: <b>TPL</b>`, confirming the break is the missing
-  container, not the taint engine.
+- **chain_09 stripped no-flow was a strip artifact, not a grammar gap (resolved).**
+  The old `strip_payload` removed the region between `<body>` and the first
+  `<script>`, which contains `<div id="cusdis-comments">` (line 65, before the
+  script at line 72). The sink's `base` is `container =
+  getElementById("cusdis-comments")`, which was `null` once the div was stripped,
+  so `checkTaintAtSinkInvokeFun`'s `isDOMElement(base)` failed and
+  `insertAdjacentHTML` recorded no flow. The report carried 0 coverage gaps, so
+  the negative was *conclusive*: the candidate grammar satisfied every read
+  (`commentTemplate.dataset.html` resolves), the sink simply had no DOM element
+  to write into. A direct Playwright probe of the same page with the div present
+  reached `insertAdjacentHTML` and printed `Injecting custom template: <b>TPL</b>`,
+  confirming the break was the missing container, not the taint engine. The
+  rewritten `strip_payload` walks the payload region and drops only the
+  `<img|form|a>` gadgets carrying `name=`/`id=`, keeping comments and benign
+  containers, so the re-run records chain_09 as a **valid** `single-gadget`
+  experiment (`commentTemplate` necessary); the superseded invalid run is
+  preserved under `reports/prev-stripped/`.
 - **Concat acceptance run** (`chain-page-concat.necessity-report.json`):
   `scan-necessary.sh http://127.0.0.1:8124/chain-page-concat.html 8899`,
   proxy on 8899, tests served on 8124 (`python3 -m http.server` from
@@ -75,12 +80,17 @@ The original detailed benchmark reports remain outside this archive.
   sink `SINK-TO-SCRIPT-SRC`, `shapes: {stageA: form, stageB: form, stageC: form}`.
 - **Case suite, cross-origin** (`cases-summary.json`):
   `cases/run-cases.py --suite dom-clobbering --summary …`, proxy on 8899.
-  3 cases scored (chain-page-concat `chain`/positive, chain-page-nopayload
-  `no-chain`/negative, chain-page-nopayload-reflected `single-gadget`/negative),
-  1 skipped (the `necessary-chain-markup.html` artifact, no `.expected.json`).
-  Confusion matrix `tp 1, fp 0, fn 0, tn 2`; **false-positive rate 0.0**. This
-  is the only scored source of negatives — the benchmark dataset carries
-  positive labels only, so its FPR denominator is zero.
+  16 cases scored (8 positives — `chain-page-concat` plus one per clobbering
+  sink (`eval`, `new Function`, `innerHTML`, `document.write`,
+  `insertAdjacentHTML`, `script.textContent`) and the branch-gated
+  `chain-page-gated`, all `chain`; 8 negatives — `chain-page-nopayload`
+  `no-chain`, `chain-page-nopayload-reflected` `single-gadget`, and
+  `chain-page-{sanitized,infeasible,unsinked,deadcode,wrongtype}` `no-flow`,
+  `chain-page-ordering` `single-gadget`), 1 skipped (the
+  `necessary-chain-markup.html` artifact, no `.expected.json`). Confusion matrix
+  `tp 8, fp 0, fn 0, tn 8`; **false-positive rate 0.0** (denominator 8, Wilson
+  95% CI [0.000, 0.324]). This is the only scored source of negatives — the
+  benchmark dataset carries positive labels only, so its FPR denominator is zero.
 - **Stripped benchmark, pre-local-filter** (`stripped-summary.pre-localfilter.json`):
   `necessity-benchmark.py --mode stripped --output-dir /tmp/bench-stripped-new`,
   proxy on 8899. Tally `chain 0, single-gadget 3, no-chain 0, no-flow 7`
@@ -146,7 +156,7 @@ across all verdicts and the effect of incomplete runs on interpretation.
 ## Reproducibility
 
 - **Git.** Commit `1e1ec44` (branch `progress-check`) is the cross-origin run;
-  the `namesSuppliedByPage` `id`+`name` fix is committed on top (see
+  commit `877d877` contains the subsequent fix (see
   `git log`). The scanner source is `discover-chains-necessary.js`.
 - **Runtime.** Node v22.22.3, Chromium 123.0.6312.4 (Playwright), Python
   3.14.8, TheHulk proxy on port 8899.
@@ -157,7 +167,11 @@ across all verdicts and the effect of incomplete runs on interpretation.
   (`prev-seeded`, `prev-stripped`, `curr-seeded`, `curr-stripped`,
   `curr-seeded-fixed`, `curr-cases`), so the scorecard and `quality.csv`
   regenerate without `/tmp`.
-- **Regeneration.** `python3 regenerate.py` rebuilds `quality.csv`,
-  `quality.prev.csv`, and the three summaries from the archived reports and
-  labels; `python3 -m unittest discover -s evaluation -p 'test_*.py'` from the
-  site-scan directory independently reproduces the reporting results (33 tests).
+- **Verification.** From this directory run `python3 regenerate.py --check`.
+  The frozen [manifest](archive.sha256) pins the inputs at audit time.
+  It detects changes since that snapshot. It cannot authenticate earlier runs.
+  Run `python3 regenerate.py` to rebuild both quality tables and `metrics.json`.
+  The archived summaries are immutable inputs. The two earlier quality groups
+  use `prev-seeded` and `prev-stripped`. The intermediate seeded regression
+  uses `curr-seeded` and `seeded-summary.prev.json`. Only the fixed seeded
+  series and current stripped series enter the benchmark metrics.

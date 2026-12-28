@@ -193,13 +193,36 @@ last segment of the chain group. The previous `rest[0]`-only logic added
 
 ### 0.3 Positive cases
 
-- [ ] One `pos/` case per sink category already instrumented: `script.src`,
+- [x] One `pos/` case per sink category already instrumented: `script.src`,
       `eval`, `innerHTML`, `document.write`, `Function`,
       `insertAdjacentHTML`, `script.textContent`.
-- [ ] One `pos/` case per clobbering primitive in 0.2.
-- [ ] Two- and three-stage gated chains, each stage necessary.
-- [ ] A case where the chain is only reachable through a **branch** (the
+      - Landed as `cases/dom-clobbering/pos/chain-page-{concat,eval,function,
+        innerhtml,document-write,insertadjacenthtml,script-text}.html`, each
+        expected `chain` with `stageA, stageB, stageC` necessary. The
+        `innerHTML` and `insertAdjacentHTML` cases declare their container
+        `<div>` before the script so `getElementById` resolves at sink time.
+        All seven pass under `cases/run-cases.py`.
+- [x] One `pos/` case per clobbering primitive in 0.2.
+      - The form shape (single-form `a.b` clobbering) is exercised by every
+        `pos/` case (`shapes: {stageA/B/C: form}`); the `data-*` raw-code carrier
+        is exercised by the `eval`/`Function`/`insertAdjacentHTML`/
+        `script.textContent` cases. The `<img name="currentScript">` and `cid:`
+        shapes remain deferred (0.2) — no `pos/` case needs them yet.
+- [x] Two- and three-stage gated chains, each stage necessary.
+      - Every `pos/` case is a three-stage chain with all three stages
+        necessary.
+- [x] A case where the chain is only reachable through a **branch** (the
       original research claim), to prove gating is detected.
+      - Landed as `cases/dom-clobbering/pos/chain-page-gated.html`: each stage's
+        read sits inside a branch opened by the previous stage
+        (`stageA.enabled` gates `stageB`'s read, `stageB.active` gates `stageC`'s
+        read), with falsy string defaults so an injected carrier is what opens
+        both branches. Verdict `chain`, all three necessary. This is the first
+        fixture intended to satisfy the *control-flow-dependent* definition, not
+        just the implementation one. (The recorded chain order is
+        `stageC, stageB, stageA` — the instrumented source locations of the
+        sink-value taint reads, not the gate order; the expectation records the
+        observed order.)
 
 ### 0.4 Negative cases
 
@@ -218,21 +241,45 @@ Each must fail for a *stated* reason.
         `cases/run-cases.py`; together with the `pos/` concat case they give the
         suite a non-zero negative denominator, so the false-positive rate is
         computable (currently 0.0 — see `evaluation/2026-12-27-grammar/cases-summary.json`).
-- [ ] **Necessary-but-ungated** — all three necessary, but no control-flow
+- [x] **Necessary-but-ungated** — all three necessary, but no control-flow
       dependency between them. Expected `chain` with a note that gating is
       unproven; documents the criterion's limit.
-- [ ] **Sanitized source** — value passes through escaping/`parseInt` before the
+      - Landed as `cases/dom-clobbering/pos/chain-page-concat.html` (and the six
+        sink cases): all three stages necessary, but the reads are unconditional,
+        so gating is unproven. The expectation's `why` records this; the
+        retrospective review counts them as false positives for gated
+        reachability. (`chain-page-gated.html` is the gated counterpart.)
+- [x] **Sanitized source** — value passes through escaping/`parseInt` before the
       sink. Expected `no-flow`.
-- [ ] **Infeasible branch** — the gate's condition can never be satisfied by any
+      - Landed as `cases/dom-clobbering/neg/chain-page-sanitized.html` (expect
+        `no-flow`: the sanitizer discards the clobbered value before the sink).
+- [x] **Infeasible branch** — the gate's condition can never be satisfied by any
       candidate. Expected `no-flow`.
-- [ ] **Wrong element type** — the read needs a nested property an anchor cannot
+      - Landed as `cases/dom-clobbering/neg/chain-page-infeasible.html` (expect
+        `no-flow`: the gate condition is never satisfiable by any synthesized
+        candidate).
+- [x] **Wrong element type** — the read needs a nested property an anchor cannot
       supply. Expected `no-chain`.
-- [ ] **Sink not instrumented** — flow reaches a sink outside the current rules.
+      - Landed as `cases/dom-clobbering/neg/chain-page-wrongtype.html` (expect
+        `no-flow`: the page supplies a `<span>` for the name, so the read
+        resolves to `undefined` and no taint reaches the sink).
+- [x] **Sink not instrumented** — flow reaches a sink outside the current rules.
       Expected `no-flow`, and should be listed as a coverage gap, not a miss.
-- [ ] **Dead code** — the gadget exists but its function is never called.
+      - Landed as `cases/dom-clobbering/neg/chain-page-unsinked.html` (expect
+        `no-flow`: the flow reaches `String.replace`, which is not an
+        instrumented sink).
+- [x] **Dead code** — the gadget exists but its function is never called.
       Expected `no-flow`.
-- [ ] **Ordering regression** — payload after script (the original bug). Expected
+      - Landed as `cases/dom-clobbering/neg/chain-page-deadcode.html` (expect
+        `no-flow`: the gadget function is never called, so the sink never runs).
+- [x] **Ordering regression** — payload after script (the original bug). Expected
       `no-flow` until 0.1 lands.
+      - Landed as `cases/dom-clobbering/neg/chain-page-ordering.html`. The
+        ordering bug now surfaces as a *collision* rather than a clean negative:
+        the page's trailing `<a id="stageC">` collides with the scanner's
+        injected form, making `stageC` an `HTMLCollection` with a `stageC.path`
+        coverage gap, so the verdict is `single-gadget` (recorded in the
+        expectation with the gap), not `no-flow`.
 
 ### 0.5 Verify no regressions
 

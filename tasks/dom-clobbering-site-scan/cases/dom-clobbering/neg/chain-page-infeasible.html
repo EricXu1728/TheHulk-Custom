@@ -1,0 +1,27 @@
+<body>
+<!--
+  Negative case (TASKS 0.4, infeasible branch): the gate's condition can never
+  be satisfied by any candidate the grammar synthesizes, so the sink is
+  unreachable:
+
+      if (window.stageA.depth > 3) { ... }   // a carrier coerces to a string;
+                                             // "..." > 3 is false
+
+  The read `stageA.depth` is satisfied (the form shape supplies a control), so
+  there is no coverage gap, but the comparison is always false and the sink
+  never runs. Expected verdict: `no-flow` with zero coverage gaps — a
+  conclusive negative about the *branch*, not about the grammar.
+-->
+<script>
+window.stageA = window.stageA || { depth: 0 };
+
+function run() {
+  if (window.stageA.depth > 3) {
+    var script = document.createElement("script");
+    script.src = "/deep/" + window.stageA.depth;
+    document.head.appendChild(script);
+  }
+}
+run();
+</script>
+</body>

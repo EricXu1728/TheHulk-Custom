@@ -1,0 +1,30 @@
+<body>
+<!--
+  Positive case (TASKS 0.3): a payload-free three-stage chain whose sink is
+  `innerHTML`. Each stage's value is concatenated into the markup written to
+  the container, so the `+` operator merges every stage's taint and each stage
+  is necessary:
+
+      container.innerHTML = stageA.prefix + stageB.base + stageC.path;
+
+  The container div is declared BEFORE the script so `getElementById` resolves
+  at run time (the original version placed it after and recorded no flow).
+  The defaults are falsy-ish strings so an injected carrier (which coerces to
+  its href) is what makes each operand a meaningful string. The shape-selecting
+  grammar answers the non-reflected `N.prop` reads with a single <form id=N>
+  per stage. Expected verdict: `chain`, necessary stageA/stageB/stageC in read
+  order. This is the `innerHTML` member of the per-sink-category positive set.
+-->
+<div id="target"></div>
+<script>
+window.stageA = window.stageA || "";
+window.stageB = window.stageB || "";
+window.stageC = window.stageC || "";
+
+function run() {
+  var container = document.getElementById("target");
+  container.innerHTML = window.stageA.prefix + window.stageB.base + window.stageC.path;
+}
+run();
+</script>
+</body>

@@ -27,39 +27,62 @@ only when no case fails or errors.
 
 ### pos/
 
-| Case | Expected | Status |
-| --- | --- | --- |
-| `chain-page-concat.html` | `chain`, necessary `stageA, stageB, stageC` in order, shapes `{stageA/B/C: form}` | **pass** |
+| Case | Sink | Expected | Status |
+| --- | --- | --- | --- |
+| `chain-page-concat.html` | `script.src` | `chain`, necessary `stageA, stageB, stageC` in order, shapes `{stageA/B/C: form}` | **pass** |
+| `chain-page-eval.html` | `eval` | `chain`, necessary `stageA, stageB, stageC` | **pass** |
+| `chain-page-function.html` | `new Function` | `chain`, necessary `stageA, stageB, stageC` | **pass** |
+| `chain-page-innerhtml.html` | `innerHTML` | `chain`, necessary `stageA, stageB, stageC` | **pass** |
+| `chain-page-document-write.html` | `document.write` | `chain`, necessary `stageA, stageB, stageC` | **pass** |
+| `chain-page-insertadjacenthtml.html` | `insertAdjacentHTML` | `chain`, necessary `stageA, stageB, stageC` | **pass** |
+| `chain-page-script-text.html` | `script.textContent` | `chain`, necessary `stageA, stageB, stageC` | **pass** |
+| `chain-page-gated.html` | `script.src` (branch-gated) | `chain`, necessary `stageA, stageB, stageC` | **pass** |
 
-The expectation records a multi-source regression. Under the separate
-control-flow definition this fixture is a retrospective negative and its
-`chain` result is a false positive. See [review](../evaluation/scorecard.md).
+The first seven record a multi-source regression: each stage's value is
+concatenated into one sink expression, so all three are necessary, but the reads
+are unconditional. Under the separate control-flow definition these fixtures are
+retrospective negatives and their `chain` result is a false positive. See
+[review](../evaluation/scorecard.md). `chain-page-gated.html` is the exception:
+each stage's read sits inside a branch opened by the previous stage, so it is a
+positive for the research definition as well as the implementation one. The
+`innerHTML` and `insertAdjacentHTML` cases declare their container `<div>`
+*before* the script, so `getElementById` resolves at sink time.
 
 ### neg/ and mixed/
 
-`neg/` now holds the two TASKS 0.4 "independent observations" controls;
-`mixed/` is still empty.
+`neg/` holds the two TASKS 0.4 "independent observations" controls plus six
+failure-mode negatives; `mixed/` is still empty.
 
 | Case | Expected | Status |
 | --- | --- | --- |
 | `neg/chain-page-nopayload.html` | `no-chain`, nothing necessary | **pass** |
 | `neg/chain-page-nopayload-reflected.html` | `single-gadget`, necessary `stageC`, shapes `{stageC: a}` | **pass** |
+| `neg/chain-page-sanitized.html` | `no-flow` (sanitizer discards the clobbered value) | **pass** |
+| `neg/chain-page-infeasible.html` | `no-flow` (gate condition never satisfiable) | **pass** |
+| `neg/chain-page-unsinked.html` | `no-flow` (flow reaches `String.replace`, not a sink) | **pass** |
+| `neg/chain-page-deadcode.html` | `no-flow` (gadget function never called) | **pass** |
+| `neg/chain-page-wrongtype.html` | `no-flow` (page supplies a `<span>`, read resolves to `undefined`) | **pass** |
+| `neg/chain-page-ordering.html` | `single-gadget` (ordering regression surfaces as a collision) | **pass** |
 
-Both are payload-free three-stage gated chains. `chain-page-nopayload.html`
-reads the sink value through a *non-reflected* attribute (`stageC.path`), which
-the fixture's own default `{path:"/local/"}` already satisfies, so the injected
-anchor is redundant and nothing is necessary (`no-chain`).
-`chain-page-nopayload-reflected.html` reads it through a *reflected* attribute
-(`stageC.href`), which only the anchor supplies, so `stageC` is necessary — but
-`stageA`/`stageB` gate on truthiness only and are not necessary, giving
-`single-gadget`. Each carries a `<stem>.expected.json` with a written `why`.
+`chain-page-nopayload.html` reads the sink value through a *non-reflected*
+attribute (`stageC.path`), which the fixture's own default `{path:"/local/"}`
+already satisfies, so the injected anchor is redundant and nothing is necessary
+(`no-chain`). `chain-page-nopayload-reflected.html` reads it through a
+*reflected* attribute (`stageC.href`), which only the anchor supplies, so
+`stageC` is necessary — but `stageA`/`stageB` gate on truthiness only and are
+not necessary, giving `single-gadget`. `chain-page-ordering.html` is the
+original ordering bug: the page's trailing `<a id="stageC">` collides with the
+scanner's injected form, making `stageC` an `HTMLCollection` with a
+`stageC.path` coverage gap, so the ordering regression surfaces as a
+`single-gadget` collision rather than a clean negative. Each case carries a
+`<stem>.expected.json` with a written `why`.
 
-These two negatives are the suite's only scored negative predictions, so they
-are what makes the false-positive rate computable: the benchmark dataset
-carries positive labels only (`FP/(FP+TN)` has a zero denominator there). Run
+These eight negatives are the suite's scored negative predictions, so they are
+what makes the false-positive rate computable: the benchmark dataset carries
+positive labels only (`FP/(FP+TN)` has a zero denominator there). Run
 `python3 cases/run-cases.py --suite dom-clobbering --summary <path>` to
-regenerate `cases-summary.json`; the current matrix is `tp 1, fp 0, fn 0, tn 2`,
-**FPR 0.0** (see
+regenerate `cases-summary.json`; the current matrix is `tp 8, fp 0, fn 0, tn 8`,
+**FPR 0.0** (denominator 8, Wilson 95% CI [0.000, 0.324]; n = 16; see
 [evaluation/2026-12-27-grammar/cases-summary.json](../evaluation/2026-12-27-grammar/cases-summary.json)).
 
 ## Baseline numbers (TASKS 0.5)
@@ -92,10 +115,12 @@ cross-origin, which unblocks the fixtures that gate on
   `namesSuppliedByPage` `id`+`name` fix (see
   [evaluation/2026-12-27-grammar/seeded-summary.json](../evaluation/2026-12-27-grammar/seeded-summary.json)
   and [PHASE-0-REVIEW.md §9](../evaluation/PHASE-0-REVIEW.md)).
-- `necessity-benchmark.py --mode stripped`: `chain 0, single-gadget 7, no-chain
-  0, no-flow 3` (baseline flows 0, full-set flows 8). chain_08 gains a real flow
-  via the two-carrier `document.scripts` shape; chain_09 stays `no-flow` because
-  `strip_payload` removes the `<div id="cusdis-comments">` the sink writes into
-  — recorded as an **invalid** experiment, not a negative prediction.
-- `cases/run-cases.py --suite dom-clobbering`: 3 pass, 0 fail, 1 skip; FPR 0.0
-  (denominator 2, Wilson 95% CI [0.000, 0.614]; n = 3).
+- `necessity-benchmark.py --mode stripped`: `chain 0, single-gadget 8, no-chain
+  0, no-flow 2` (baseline flows 0, full-set flows 9). chain_08 gains a real flow
+  via the two-carrier `document.scripts` shape. chain_09 was `no-flow` (an
+  **invalid** experiment) under the old `strip_payload`, which removed the
+  `<div id="cusdis-comments">` the sink writes into; the rewritten `strip_payload`
+  keeps benign container divs, so the re-run records chain_09 as a valid
+  `single-gadget` experiment (`commentTemplate` necessary).
+- `cases/run-cases.py --suite dom-clobbering`: 16 pass, 0 fail, 1 skip; FPR 0.0
+  (denominator 8, Wilson 95% CI [0.000, 0.324]; n = 16).

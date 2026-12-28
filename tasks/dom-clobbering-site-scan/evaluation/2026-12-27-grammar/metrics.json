@@ -1,0 +1,176 @@
+{
+  "implementation_cases": {
+    "counts": {
+      "inconclusive": 0,
+      "invalid": 0,
+      "scored": 16,
+      "unscored": 0
+    },
+    "duplicates": [],
+    "false_negatives": [],
+    "false_positive_rate": 0.0,
+    "false_positive_rate_ci95": [
+      0.0,
+      0.3244156195108769
+    ],
+    "false_positive_rate_denominator": 8,
+    "false_positives": [],
+    "matrix": {
+      "fn": 0,
+      "fp": 0,
+      "tn": 8,
+      "tp": 8
+    },
+    "precision": 1.0,
+    "precision_ci95": [
+      0.6755843804891231,
+      1.0
+    ],
+    "precision_denominator": 8,
+    "recall": 1.0,
+    "recall_ci95": [
+      0.6755843804891231,
+      1.0
+    ],
+    "recall_denominator": 8,
+    "scored_total": 16
+  },
+  "seeded": {
+    "counts": {
+      "inconclusive": 0,
+      "invalid": 0,
+      "scored": 10,
+      "unscored": 0
+    },
+    "duplicates": [],
+    "false_negatives": [
+      [
+        "seeded",
+        "chain_01_amp_config_loader.html"
+      ],
+      [
+        "seeded",
+        "chain_02_webpack_hmr.html"
+      ],
+      [
+        "seeded",
+        "chain_03_polyfills_loader.html"
+      ],
+      [
+        "seeded",
+        "chain_04_settings_eval.html"
+      ],
+      [
+        "seeded",
+        "chain_05_debug_config_innerhtml.html"
+      ],
+      [
+        "seeded",
+        "chain_06_mathjax_root_extensions.html"
+      ],
+      [
+        "seeded",
+        "chain_07_umeditor_document_write.html"
+      ],
+      [
+        "seeded",
+        "chain_08_seajs_function_ctor.html"
+      ],
+      [
+        "seeded",
+        "chain_09_cusdis_insertadjacenthtml.html"
+      ],
+      [
+        "seeded",
+        "chain_10_analytics_inline_script.html"
+      ]
+    ],
+    "false_positive_rate": null,
+    "false_positive_rate_ci95": null,
+    "false_positive_rate_denominator": 0,
+    "false_positives": [],
+    "matrix": {
+      "fn": 10,
+      "fp": 0,
+      "tn": 0,
+      "tp": 0
+    },
+    "precision": null,
+    "precision_ci95": null,
+    "precision_denominator": 0,
+    "recall": 0.0,
+    "recall_ci95": [
+      0.0,
+      0.2775401687666166
+    ],
+    "recall_denominator": 10,
+    "scored_total": 10
+  },
+  "stripped": {
+    "counts": {
+      "inconclusive": 1,
+      "invalid": 0,
+      "scored": 9,
+      "unscored": 0
+    },
+    "duplicates": [],
+    "false_negatives": [
+      [
+        "stripped",
+        "chain_01_amp_config_loader.html"
+      ],
+      [
+        "stripped",
+        "chain_02_webpack_hmr.html"
+      ],
+      [
+        "stripped",
+        "chain_03_polyfills_loader.html"
+      ],
+      [
+        "stripped",
+        "chain_05_debug_config_innerhtml.html"
+      ],
+      [
+        "stripped",
+        "chain_06_mathjax_root_extensions.html"
+      ],
+      [
+        "stripped",
+        "chain_07_umeditor_document_write.html"
+      ],
+      [
+        "stripped",
+        "chain_08_seajs_function_ctor.html"
+      ],
+      [
+        "stripped",
+        "chain_09_cusdis_insertadjacenthtml.html"
+      ],
+      [
+        "stripped",
+        "chain_10_analytics_inline_script.html"
+      ]
+    ],
+    "false_positive_rate": null,
+    "false_positive_rate_ci95": null,
+    "false_positive_rate_denominator": 0,
+    "false_positives": [],
+    "matrix": {
+      "fn": 9,
+      "fp": 0,
+      "tn": 0,
+      "tp": 0
+    },
+    "precision": null,
+    "precision_ci95": null,
+    "precision_denominator": 0,
+    "recall": 0.0,
+    "recall_ci95": [
+      0.0,
+      0.2991527535509594
+    ],
+    "recall_denominator": 9,
+    "scored_total": 9
+  }
+}

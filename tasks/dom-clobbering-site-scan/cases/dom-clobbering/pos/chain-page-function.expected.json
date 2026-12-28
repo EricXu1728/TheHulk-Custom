@@ -1,0 +1,19 @@
+{
+  "verdict": "chain",
+  "chain": [
+    "stageA",
+    "stageB",
+    "stageC"
+  ],
+  "necessary": [
+    "stageA",
+    "stageB",
+    "stageC"
+  ],
+  "shapes": {
+    "stageA": "form",
+    "stageB": "form",
+    "stageC": "form"
+  },
+  "why": "The `new Function` member of the per-sink-category positive set (TASKS 0.3). Each stage's value is concatenated into the function body, so every stage is necessary. The shape-selecting grammar answers the non-reflected N.prop reads with a single <form id=N> per stage."
+}

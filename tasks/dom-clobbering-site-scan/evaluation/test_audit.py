@@ -73,17 +73,17 @@ class ArchivedEvidence(unittest.TestCase):
             self.assertEqual(len(keyed), expected)
             return keyed
 
-        # labels.csv carries the two benchmark modes plus the two `cases` rows;
+        # labels.csv carries the two benchmark modes plus the 16 `cases` rows;
         # quality.csv carries the benchmark modes only. The seeded summary is
         # the post-fix run (seeded-summary.fixed.json); the superseded 14->10
         # run is preserved as seeded-summary.prev.json.
-        labels = index(ROOT / 'labels.csv', 22)
+        labels = index(ROOT / 'labels.csv', 36)
         quality = index(RUN / 'quality.csv', 20)
         summary_name = {'seeded': 'seeded-summary.fixed.json',
                         'stripped': 'stripped-summary.json'}
         for mode, gaps, affected, inconclusive, invalid, flows in [
                 ('seeded', 25, 7, 0, 0, (14, 14)),
-                ('stripped', 15, 4, 1, 1, (0, 8))]:
+                ('stripped', 15, 4, 1, 0, (0, 9))]:
             data = json.loads((RUN / summary_name[mode]).read_text())
             rows = []
             for r in data['fixtures']:
@@ -112,8 +112,8 @@ class ArchivedEvidence(unittest.TestCase):
         rows = data['rows']
         result = score(rows)
         self.assertIsNotNone(result['false_positive_rate'])
-        self.assertEqual(result['matrix'], dict(tp=1, fp=0, fn=0, tn=2))
+        self.assertEqual(result['matrix'], dict(tp=8, fp=0, fn=0, tn=8))
         self.assertEqual(result['false_positive_rate'], 0.0)
-        self.assertEqual(result['counts']['scored'], 3)
+        self.assertEqual(result['counts']['scored'], 16)
         # Every case row is labelled independently of the scanner verdict.
         self.assertEqual({r['expected'] for r in rows}, {'positive', 'negative'})

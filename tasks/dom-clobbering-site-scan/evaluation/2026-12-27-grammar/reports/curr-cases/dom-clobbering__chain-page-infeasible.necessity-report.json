@@ -1,0 +1,31 @@
+{
+  "fixture": "http://127.0.0.1:44185/dom-clobbering__chain-page-infeasible.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "stageA"
+      ],
+      "flows": []
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "stageA"
+      ],
+      "observed": [
+        "stageA"
+      ],
+      "flows": []
+    }
+  ],
+  "ablations": [],
+  "coverageGaps": [],
+  "skippedSupplied": [],
+  "errors": [],
+  "verdict": "no-flow",
+  "verdictReason": "No sink flow was recorded with the full candidate set injected.",
+  "shapes": {}
+}

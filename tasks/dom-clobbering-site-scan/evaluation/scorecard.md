@@ -3,9 +3,12 @@
 **The ten benchmark fixtures have positive design labels only.** Neither
 mode recorded a `chain` verdict, so the benchmark false-positive rate
 `FP/(FP+TN)` has a zero denominator and is unavailable *there*. The case suite
-now supplies the negatives: `cases/dom-clobbering/neg/` holds two payload-free
-controls, and `cases/run-cases.py --summary` scores them — **FPR 0.0**
-(`tp 1, fp 0, fn 0, tn 2`). The separate retrospective review below still
+now supplies the negatives: `cases/dom-clobbering/` holds eight payload-free
+positives (one per clobbering sink plus the branch-gated chain) and eight
+negatives (sanitized source, infeasible branch, unsinked sink, dead code, wrong
+element type, ordering regression, and the two payload-free controls), and
+`cases/run-cases.py --summary` scores them — **FPR 0.0**
+(`tp 8, fp 0, fn 0, tn 8`). The separate retrospective review below still
 identifies one false positive against the control-flow definition.
 
 The full Phase 0 completion report — classification definitions, ground-truth
@@ -56,24 +59,19 @@ per-fixture reports are archived under
 
 | Mode | Baseline → full-set flows | Raw verdicts | Gap entries | Fixtures with gaps | Inconclusive | Invalid | Scored |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| Seeded | 14 → 14 | 10 no-chain, 0 no-flow | 20 | 7 | 2 | 0 | 8 |
-| Stripped | 0 → 8 | 7 single-gadget, 3 no-flow | 15 | 4 | 1 | 1 | 8 |
+| Seeded | 14 → 14 | 10 no-chain, 0 no-flow | 25 | 7 | 0 | 0 | 10 |
+| Stripped | 0 → 9 | 8 single-gadget, 2 no-flow | 15 | 4 | 1 | 1 | 8 |
 
-The original scoring rule excludes only `no-flow` with gaps. Seeded chain_09 and
-chain_10 meet that rule (each carries a single `dataset.*` gap); stripped
-chain_04 meets it (six gaps). Stripped chain_01 and chain_09 are `no-flow` with
-**zero** gaps, so they are conclusive negatives, not inconclusive ones — closing
-the coverage gaps did not by itself produce a flow. Cases 03 and 06 have gaps
-but receive `single-gadget`. Both modes report truncation on case 06 despite
-successful process exits. Historical scores retain this case and flag the
-limitation. A gapless negative prediction does not establish safety.
+Stripped 09 is invalid because the *archived* preprocessing removed a required
+component; the `strip_payload` fix (which now keeps benign container divs such
+as `<div id="cusdis-comments">`) turns it into a valid `single-gadget`
+experiment in the re-run, recorded in `stripped-summary.json` and
+`quality.csv`. Stripped 04 is inconclusive because its no-flow verdict carries
+gaps. Only these two records are excluded. Both modes retain truncation warnings
+for 06. The seeded control has no inconclusive records.
 
-**Stripped chain_09 is an invalid experiment, not a negative prediction.**
-`strip_payload` removes the `<div id="cusdis-comments">` the sink writes into,
-so `container` is `null` and `insertAdjacentHTML` records no flow even though
-the grammar satisfies every read (0 coverage gaps). It is recorded in
-`quality.csv`'s `validity` column and excluded from accuracy by
-`reporting.classify`. See [PHASE-0-REVIEW.md §8](PHASE-0-REVIEW.md).
+Verify [the computed metrics](2026-12-27-grammar/metrics.json) from the
+site-scan directory with `python3 evaluation/2026-12-27-grammar/regenerate.py --check`.
 
 **Seeded mode is restored to 14/14 flows.** The cross-origin run had dropped
 chain_02/09/10 to `no-flow` (10/14 flows) because those fixtures supply
@@ -85,8 +83,8 @@ The fix collects both attributes; the re-run restores 10/10 `no-chain` and
 
 | Mode | Invalid | Unscored | TP | FP | TN | FN | Recall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Seeded | 0 | 0 | 0 | 0 | 0 | 8 | 0/8 |
-| Stripped | 1 | 0 | 0 | 0 | 0 | 8 | 0/8 |
+| Seeded | 0 | 0 | 0 | 0 | 0 | 10 | 0/10 |
+| Stripped | 0 | 0 | 0 | 0 | 0 | 9 | 0/9 |
 
 These counts use the [fixture design labels](labels.csv). Seeded results
 describe a control with pre-existing flows. Only stripped results address
@@ -96,7 +94,7 @@ the case suite test this calculation separately. Every percentage elsewhere
 carries its denominator and a Wilson 95% interval.
 
 Run `python3 -m unittest discover -s evaluation -p 'test_*.py'` from the
-site-scan directory (33 tests). [The audit](test_audit.py) checks the three
+site-scan directory (36 tests). [The audit](test_audit.py) checks the three
 archived summaries against [quality.csv](2026-12-27-grammar/quality.csv), the
 labels, and the [archived checksums](2026-12-27-grammar/provenance.md), and
 asserts the case-suite false-positive rate is non-`None`.
@@ -105,28 +103,45 @@ asserts the case-suite false-positive rate is non-`None`.
 
 `cases/run-cases.py --suite dom-clobbering --summary …`, proxy on 8899,
 cross-origin carrier. Archived as
-[cases-summary.json](2026-12-27-grammar/cases-summary.json).
+[cases-summary.json](2026-12-27-grammar/cases-summary.json). All 16 cases pass
+against their `.expected.json` (1 skipped: the `necessary-chain-markup.html`
+scan artifact, which carries no expectation).
 
 | Case | Expected | Verdict | Outcome |
 | --- | --- | --- | --- |
 | `pos/chain-page-concat.html` | positive (`chain`) | `chain` | TP |
+| `pos/chain-page-eval.html` | positive (`chain`) | `chain` | TP |
+| `pos/chain-page-function.html` | positive (`chain`) | `chain` | TP |
+| `pos/chain-page-innerhtml.html` | positive (`chain`) | `chain` | TP |
+| `pos/chain-page-document-write.html` | positive (`chain`) | `chain` | TP |
+| `pos/chain-page-insertadjacenthtml.html` | positive (`chain`) | `chain` | TP |
+| `pos/chain-page-script-text.html` | positive (`chain`) | `chain` | TP |
+| `pos/chain-page-gated.html` | positive (`chain`) | `chain` | TP |
 | `neg/chain-page-nopayload.html` | negative | `no-chain` | TN |
 | `neg/chain-page-nopayload-reflected.html` | negative | `single-gadget` | TN |
+| `neg/chain-page-sanitized.html` | negative | `no-flow` | TN |
+| `neg/chain-page-infeasible.html` | negative | `no-flow` | TN |
+| `neg/chain-page-unsinked.html` | negative | `no-flow` | TN |
+| `neg/chain-page-deadcode.html` | negative | `no-flow` | TN |
+| `neg/chain-page-wrongtype.html` | negative | `no-flow` | TN |
+| `neg/chain-page-ordering.html` | negative | `single-gadget` | TN |
 
-Matrix `tp 1, fp 0, fn 0, tn 2`; **false-positive rate 0.0** (denominator 2,
-Wilson 95% CI [0.000, 0.614]), precision 1.0 (denominator 1), recall 1.0
-(denominator 1). A fourth file (`chain-page-concat.necessary-chain-markup.html`) is
-skipped: it is a scan artifact with no `.expected.json`. The `expected` label
-comes from each case's design (the `.expected.json` verdict), never from the
-scanner's verdict, so the rate is independent of the prediction being measured.
-The sample is **n = 3** (1 positive, 2 negatives): the interval is wide and the
-rate does not estimate a population.
+Matrix `tp 8, fp 0, fn 0, tn 8`; **false-positive rate 0.0** (denominator 8,
+Wilson 95% CI [0.000, 0.324]), precision 1.0 (denominator 8), recall 1.0
+(denominator 8). The `expected` label comes from the implementation regression
+expectation. The same sixteen records cannot independently validate research
+accuracy. The sample is **n = 16** (8 positives, 8 negatives): the interval is
+narrower than at n = 3 but still does not estimate a population. `chain-page-gated`
+is the first fixture intended to satisfy the *control-flow-dependent* definition
+(its reads are branch-gated), so it is a positive for the research question as
+well as the implementation one; the retrospective review below still counts
+`chain-page-concat.html` as the one false positive for gated reachability.
 
 ## Coverage across the roadmap
 
 | Vulnerability class | Reviewed positives | Reviewed negatives | Unknowns | Available reports | Status |
 | --- | ---: | ---: | ---: | --- | --- |
-| DOM clobbering chains | 10 | 2 | 0 | seeded + stripped + cases (2026-12-27) | partial (benchmark negatives still absent) |
+| DOM clobbering chains | 18 | 8 | 0 | seeded + stripped + cases (2026-12-27) | partial (benchmark negatives still absent) |
 | Prototype pollution | 0 | 0 | 0 | — | unevaluated |
 | Script gadgets | 0 | 0 | 0 | — | unevaluated (SINK-TO-EVAL / SINK-TO-FUNCTION instrumented, no cases) |
 | HTML attribute injection | 0 | 0 | 0 | — | unevaluated |
@@ -168,7 +183,11 @@ the document's named access collapsed to an `HTMLCollection`, and the full-set
 round lost the baseline flow (14 → 10 flows). The fix collects both attributes;
 the re-run restores 14/14 flows and 10/10 `no-chain`. See
 [PHASE-0-REVIEW.md §9](PHASE-0-REVIEW.md). In stripped mode the cross-origin
-carrier lifts the tally to seven single-gadget verdicts (chain_08 gains a real
-flow via the two-carrier `document.scripts` shape); chain_09 stays `no-flow`
-because `strip_payload` removes the `<div id="cusdis-comments">` its sink writes
-into — recorded as an **invalid** experiment, not a negative prediction.
+carrier lifts the tally to eight single-gadget verdicts (chain_08 gains a real
+flow via the two-carrier `document.scripts` shape); chain_09 was `no-flow` in
+the archived run because the old `strip_payload` removed the
+`<div id="cusdis-comments">` its sink writes into — recorded as an **invalid**
+experiment, not a negative prediction. The rewritten `strip_payload` keeps
+benign container divs (dropping only the `<img|form|a>` gadgets that carry
+`name=`/`id=`), so the re-run records chain_09 as a valid `single-gadget`
+experiment (`commentTemplate` necessary) in `stripped-summary.json`.

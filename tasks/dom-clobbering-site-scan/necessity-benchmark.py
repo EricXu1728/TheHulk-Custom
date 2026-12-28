@@ -60,7 +60,29 @@ class NoopScriptHandler(SimpleHTTPRequestHandler):
 
 
 def strip_payload(html, name):
-    """Remove the documented clobbering payload, keeping application code."""
+    """Remove the documented clobbering payload, keeping application code.
+
+    The payload region is everything between the body start and the first
+    executable <script>. It holds two kinds of markup:
+
+      - clobbering gadgets — the attacker's shapes (<img name=...>,
+        <form id=...>, <a id/name ... data-*>) that the scanner must
+        re-synthesize in `stripped` mode;
+      - benign application scaffolding — container elements the app code
+        writes into (e.g. chain_09's <div id="cusdis-comments">, the
+        insertAdjacentHTML sink's base).
+
+    Stripping the whole region removed the scaffolding too, which made
+    chain_09's sink base null and recorded an *invalid* experiment (a strip
+    artifact, not a grammar gap). The rule here keeps the scaffolding: an
+    element is a gadget if it is an <img>/<form>/<a> carrying a clobbering
+    attribute (`name=`, or `id=` together with a payload attribute such as
+    `data-*`/`href`/`src`); a plain container (a <div>, or any element
+    without those attributes) is kept. This is the recorded resolution of
+    the `strip_payload` question — chain_09's invalid verdict was about the
+    preprocessing removing a required component, not the grammar, so the
+    container is preserved and chain_09 becomes a valid experiment.
+    """
     uncommented = re.sub(r"<!--[\s\S]*?-->", lambda m: " " * len(m.group()), html)
     first_script = re.search(r"<script\b", uncommented, re.IGNORECASE)
     if not first_script:
@@ -72,7 +94,51 @@ def strip_payload(html, name):
     end = first_script.start()
     if end <= start:
         raise RuntimeError(f"{name}: script precedes body start")
-    return html[:start] + "\n" + html[end:]
+
+    region = html[start:end]
+    lower = region.lower()
+
+    # Walk the region element by element. Drop a clobbering gadget (and its
+    # closing tag when paired); keep comments and benign scaffolding.
+    #
+    # A gadget is an <img>/<form>/<a> that carries a clobbering attribute:
+    # `name=`, or `id=` (these three tags appear in the payload region only
+    # as carriers — a bare <form id> is the second half of a two-form
+    # collection shape and must go too). Any other element (a <div>, a
+    # <span>, ...) is application scaffolding and is kept, which is what
+    # preserves chain_09's <div id="cusdis-comments">.
+    gadget_open = re.compile(r"<(img|form|a)\b[^>]*>", re.IGNORECASE)
+    clobber_attr = re.compile(r"\bname\s*=|\bid\s*=", re.IGNORECASE)
+
+    kept = []
+    pos = 0
+    while pos < len(region):
+        comment = region.find("<!--", pos)
+        elem = gadget_open.search(region, pos)
+        # The next structural token is whichever comes first.
+        if comment != -1 and (elem is None or comment < elem.start()):
+            kept.append(region[pos:comment])
+            close = region.find("-->", comment)
+            end_comment = close + 3 if close != -1 else len(region)
+            kept.append(region[comment:end_comment])  # keep the comment
+            pos = end_comment
+            continue
+        if elem is None:
+            kept.append(region[pos:])
+            break
+        kept.append(region[pos:elem.start()])
+        tag_open = elem.group(0)
+        tag_name = elem.group(1).lower()
+        if clobber_attr.search(tag_open):
+            # A clobbering gadget: drop it and its paired closing tag.
+            closing = f"</{tag_name}>"
+            close_idx = lower.find(closing, elem.end())
+            pos = close_idx + len(closing) if close_idx != -1 else elem.end()
+        else:
+            kept.append(tag_open)
+            pos = elem.end()
+
+    return html[:start] + "\n" + "".join(kept) + "\n" + html[end:]
 
 
 def prepare(dataset, mode, sink_port, dest):

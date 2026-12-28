@@ -21,3 +21,17 @@ stripped,chain_09_cusdis_insertadjacenthtml.html,positive,same fixture with the 
 stripped,chain_10_analytics_inline_script.html,positive,same fixture with the payload region removed,cline
 cases,chain-page-nopayload.html,negative,payload-free three-stage gated chain; stages gate on truthiness only and the sink value is satisfied by the fixture default, so no property is necessary (no-chain),cline
 cases,chain-page-nopayload-reflected.html,negative,reflected-attribute variant; stageC.href is satisfied by the anchor so stageC is necessary but stageA/stageB are not (single-gadget),cline
+cases,chain-page-concat.html,positive,payload-free three-stage concatenation chain; each stage value feeds the sink so all three are necessary (chain),cline
+cases,chain-page-eval.html,positive,eval sink; each stage value concatenated into the eval'd code so all three are necessary (chain),cline
+cases,chain-page-function.html,positive,new Function sink; each stage value concatenated into the function body so all three are necessary (chain),cline
+cases,chain-page-innerhtml.html,positive,innerHTML sink; container declared before the script; each stage value concatenated into the written markup so all three are necessary (chain),cline
+cases,chain-page-document-write.html,positive,document.write sink; each stage value concatenated into the written markup so all three are necessary (chain),cline
+cases,chain-page-insertadjacenthtml.html,positive,insertAdjacentHTML sink; container declared before the script; each stage value concatenated into the inserted markup so all three are necessary (chain),cline
+cases,chain-page-script-text.html,positive,script.textContent sink; each stage value concatenated into the script text so all three are necessary (chain),cline
+cases,chain-page-gated.html,positive,branch-gated three-stage chain (the research claim); each stage gates the next and feeds the sink, all three necessary (chain),cline
+cases,chain-page-sanitized.html,negative,sanitized source; the sanitizer discards the clobbered value before the sink, so no taint reaches it (no-flow),cline
+cases,chain-page-infeasible.html,negative,infeasible branch; the gate condition can never be satisfied by any synthesized candidate (no-flow),cline
+cases,chain-page-unsinked.html,negative,sink not instrumented; the flow reaches String.replace, which is not a taint sink (no-flow),cline
+cases,chain-page-deadcode.html,negative,dead code; the gadget function is never called so the sink never runs (no-flow),cline
+cases,chain-page-wrongtype.html,negative,wrong element type; the page supplies a span for the name so the read resolves to undefined (no-flow),cline
+cases,chain-page-ordering.html,negative,ordering regression; the page payload lands after the script and collides with the injected shape (single-gadget with a coverage gap),cline

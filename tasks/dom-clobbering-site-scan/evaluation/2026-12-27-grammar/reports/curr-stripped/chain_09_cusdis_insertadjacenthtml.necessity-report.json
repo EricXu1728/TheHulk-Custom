@@ -1,5 +1,5 @@
 {
-  "fixture": "http://127.0.0.1:34809/chain_09_cusdis_insertadjacenthtml.html",
+  "fixture": "http://127.0.0.1:33857/chain_09_cusdis_insertadjacenthtml.html",
   "candidateGrammar": "anchor(id,name,href)",
   "rounds": [
     {
@@ -29,14 +29,406 @@
         "commentTemplate",
         "currentScript"
       ],
-      "flows": []
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
     }
   ],
-  "ablations": [],
+  "ablations": [
+    {
+      "removed": "currentScript",
+      "injected": [
+        "widgetConfig",
+        "commentTemplate",
+        "mode",
+        "clobbered",
+        "present",
+        "verbatim",
+        "dataset",
+        "placeholder",
+        "parsing"
+      ],
+      "flowCount": 0,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+      ],
+      "necessary": true,
+      "observed": [
+        "currentScript"
+      ],
+      "flows": []
+    },
+    {
+      "removed": "widgetConfig",
+      "injected": [
+        "currentScript",
+        "commentTemplate",
+        "mode",
+        "clobbered",
+        "present",
+        "verbatim",
+        "dataset",
+        "placeholder",
+        "parsing"
+      ],
+      "flowCount": 0,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+      ],
+      "necessary": true,
+      "observed": [
+        "widgetConfig",
+        "currentScript"
+      ],
+      "flows": []
+    },
+    {
+      "removed": "commentTemplate",
+      "injected": [
+        "currentScript",
+        "widgetConfig",
+        "mode",
+        "clobbered",
+        "present",
+        "verbatim",
+        "dataset",
+        "placeholder",
+        "parsing"
+      ],
+      "flowCount": 0,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+      ],
+      "necessary": true,
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": []
+    },
+    {
+      "removed": "mode",
+      "injected": [
+        "currentScript",
+        "widgetConfig",
+        "commentTemplate",
+        "clobbered",
+        "present",
+        "verbatim",
+        "dataset",
+        "placeholder",
+        "parsing"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
+    },
+    {
+      "removed": "clobbered",
+      "injected": [
+        "currentScript",
+        "widgetConfig",
+        "commentTemplate",
+        "mode",
+        "present",
+        "verbatim",
+        "dataset",
+        "placeholder",
+        "parsing"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
+    },
+    {
+      "removed": "present",
+      "injected": [
+        "currentScript",
+        "widgetConfig",
+        "commentTemplate",
+        "mode",
+        "clobbered",
+        "verbatim",
+        "dataset",
+        "placeholder",
+        "parsing"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
+    },
+    {
+      "removed": "verbatim",
+      "injected": [
+        "currentScript",
+        "widgetConfig",
+        "commentTemplate",
+        "mode",
+        "clobbered",
+        "present",
+        "dataset",
+        "placeholder",
+        "parsing"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
+    },
+    {
+      "removed": "dataset",
+      "injected": [
+        "currentScript",
+        "widgetConfig",
+        "commentTemplate",
+        "mode",
+        "clobbered",
+        "present",
+        "verbatim",
+        "placeholder",
+        "parsing"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
+    },
+    {
+      "removed": "placeholder",
+      "injected": [
+        "currentScript",
+        "widgetConfig",
+        "commentTemplate",
+        "mode",
+        "clobbered",
+        "present",
+        "verbatim",
+        "dataset",
+        "parsing"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
+    },
+    {
+      "removed": "parsing",
+      "injected": [
+        "currentScript",
+        "widgetConfig",
+        "commentTemplate",
+        "mode",
+        "clobbered",
+        "present",
+        "verbatim",
+        "dataset",
+        "placeholder"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
+    }
+  ],
   "coverageGaps": [],
   "skippedSupplied": [],
   "errors": [],
-  "verdict": "no-flow",
-  "verdictReason": "No sink flow was recorded with the full candidate set injected.",
-  "shapes": {}
+  "necessary": [
+    "currentScript",
+    "widgetConfig",
+    "commentTemplate"
+  ],
+  "notNecessary": [
+    "mode",
+    "clobbered",
+    "present",
+    "verbatim",
+    "dataset",
+    "placeholder",
+    "parsing"
+  ],
+  "chain": [
+    {
+      "name": "commentTemplate",
+      "location": 369
+    }
+  ],
+  "chainLength": 1,
+  "sinks": [
+    "SINK-TO-INSERTADJACENTHTML"
+  ],
+  "verdict": "single-gadget",
+  "verdictReason": "Only one necessary property (commentTemplate); the remaining properties reach unrelated operations or the sink independently.",
+  "shapes": {
+    "currentScript": "img",
+    "widgetConfig": "form",
+    "commentTemplate": "i"
+  }
 }

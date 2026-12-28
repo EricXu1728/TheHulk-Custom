@@ -1,8 +1,15 @@
 # Phase 0 completion review — DOM-clobbering chain detection
 
-Review date: 2026-12-27. Reviewer: cline (with ericx). This document is the
-Phase 0 completion report required by TASKS.md. It answers three separate
-questions in every section, and keeps them separate throughout:
+**Decision on December 27, 2026 — Phase 0 remains open.** The case suite now
+holds sixteen implementation regression expectations (eight positives, eight
+negatives) and all sixteen pass; the false-positive rate is **0.0** on a
+denominator of eight (Wilson 95% CI [0.000, 0.324]). The research benchmark
+still has zero chain verdicts and no independently labelled negatives. Its
+discovery recall is 0/9 on scored stripped rows. Its false-positive rate is
+unavailable.
+
+[Recomputed metrics](2026-12-27-grammar/metrics.json) · [Scorecard](scorecard.md)
+· [Archive verification](2026-12-27-grammar/provenance.md)
 
 1. **Implementation behaviour** — does the scanner do what it is programmed to
    do? (regression metrics)
@@ -51,16 +58,9 @@ no stage gates another. The scanner records the necessity result and the read
 order separately; the gating claim is a manual source reading (see
 `README-NECESSITY.md`, "Necessity is not gating").
 
-**Every reported result identifies which definition it satisfies.** The
-scorecard's confusion matrix is computed against the *research* definition
-(control-flow-dependent chain); the case suite's `expected` labels are computed
-against the *implementation* definition (the `.expected.json` verdict). The two
-are reported as separate matrices and never merged.
-**Every reported result identifies which definition it satisfies.** The
-scorecard's confusion matrix is computed against the *research* definition
-(control-flow-dependent chain); the case suite's `expected` labels are computed
-against the *implementation* definition (the `.expected.json` verdict). The two
-are reported as separate matrices and never merged.
+The case suite measures agreement with implementation expectations.
+The benchmark measures agreement with design labels. The retrospective
+review considers a separate question about control flow.
 
 ## 3. Experimental methodology
 
@@ -88,12 +88,13 @@ scorecard regenerates without `/tmp`.
 
 ## 4. Ground-truth methodology
 
-Two independent label sets, never derived from the scanner's verdict:
+Two label sets serve different purposes. The regression expectations are not independent research ground truth.
 
-- **Benchmark labels** (`evaluation/labels.csv`, 20 rows). Each fixture's
-  `expected` comes from its **header documentation** and the dataset README —
-  independent of any run. All 20 are `positive` (the dataset carries positive
-  design labels only; there are no independent benchmark negatives).
+- **Benchmark labels** (`evaluation/labels.csv`, 36 rows: 20 benchmark + 16
+  case). Each benchmark fixture's `expected` comes from its **header
+  documentation** and the dataset README — independent of any run. All 20 are
+  `positive` (the dataset carries positive design labels only; there are no
+  independent benchmark negatives).
 - **Case labels** (`cases-summary.json` rows). Each case's `expected` comes from
   its `.expected.json` **design verdict** — a `chain` expectation is a positive,
   anything else a negative. This is the only source of scored negatives.
@@ -120,15 +121,16 @@ report.
 | Source | Positives | Negatives | Scored | Invalid | Inconclusive | Unscored |
 |---|---:|---:|---:|---:|---:|---:|
 | Benchmark, seeded | 10 | 0 | 10 | 0 | 0 | 0 |
-| Benchmark, stripped | 10 | 0 | 8 | 1 | 1 | 0 |
-| Case suite | 1 | 2 | 3 | 0 | 0 | 0 |
-| **Total scored** | **11** | **2** | **21** | **1** | **1** | **0** |
+| Benchmark, stripped | 10 | 0 | 9 | 0 | 1 | 0 |
+| Case suite | 8 | 8 | 16 | 0 | 0 | 0 |
+| Benchmark records (two modes) | 20 | 0 | 19 | 0 | 1 | 0 |
 
 The benchmark's negative count is zero by construction (the dataset has no
 independent negatives), which is why the case suite exists. The stripped
-benchmark's one invalid row is `chain_09` (§8) and its one inconclusive row is
-`chain_04` (six coverage gaps). The post-fix seeded run has no `no-flow`
-verdicts, so it contributes no inconclusive rows.
+benchmark's one inconclusive row is `chain_04` (six coverage gaps); its former
+invalid row `chain_09` became a valid `single-gadget` experiment once
+`strip_payload` was rewritten to keep benign container divs (§8). The post-fix
+seeded run has no `no-flow` verdicts, so it contributes no inconclusive rows.
 
 ## 6. Confusion matrices
 
@@ -136,26 +138,28 @@ verdicts, so it contributes no inconclusive rows.
 
 | | Predicted `chain` | Predicted other |
 |---|---:|---:|
-| Expected positive | **TP 1** | FN 0 |
-| Expected negative | FP 0 | **TN 2** |
+| Expected positive | **TP 8** | FN 0 |
+| Expected negative | FP 0 | **TN 8** |
 
-Precision 1.0 (denominator 1), recall 1.0 (denominator 1), **FPR 0.0**
-(denominator 2). Wilson 95% CI for FPR: [0.000, 0.614] — the denominator is 2,
-so the interval is wide and the sample is small (disclosed in §7).
+Precision 1.0 (denominator 8), recall 1.0 (denominator 8), **FPR 0.0**
+(denominator 8). Wilson 95% CI for FPR: [0.000, 0.324] — the denominator is 8,
+so the interval is narrower than at n = 2 but the sample is still small
+(disclosed in §7). The eight positives are one per clobbering sink (`eval`,
+`new Function`, `innerHTML`, `document.write`, `insertAdjacentHTML`,
+`script.textContent`) plus the concatenation chain and the branch-gated chain;
+the eight negatives are the sanitized source, infeasible branch, unsinked sink,
+dead code, wrong element type, ordering regression, and the two payload-free
+controls.
 
-**Research matrix** (benchmark; `expected` from fixture headers, scored against
-the control-flow definition):
+**Benchmark matrices by mode**
 
-| | Predicted `chain` | Predicted other |
-|---|---:|---:|
-| Expected positive | TP 0 | **FN 17** |
-| Expected negative | FP 0 | TN 0 |
+| Mode | TP | FP | TN | FN | Recall | FPR |
+|---|---:|---:|---:|---:|---:|---|
+| Seeded control | 0 | 0 | 0 | 10 | 0/10 | N/A |
+| Stripped discovery | 0 | 0 | 0 | 9 | 0/9 | N/A |
 
-Recall 0/18 (the benchmark's one invalid row is excluded; its one inconclusive
-row is retained but not scored). Precision and FPR are **N/A** (zero
-denominators). No benchmark fixture reaches `chain`, so the research hypothesis
-is **not yet supported on the dataset** — only on the synthetic
-`chain-page-concat.html` case, and there the gating is unproven (§7).
+There are 19 scored records for ten distinct pages. Precision is unavailable
+in both modes. Pooling the two modes would mix different experimental questions.
 
 **Retrospective matrix** (the Codex review of `chain-page-concat.html` against
 the control-flow definition): one **FP** — the fixture is `chain` but its reads
@@ -174,43 +178,36 @@ matrix. The two matrices agree once the two questions are kept separate.
   fixture is a correct TP for the implementation question and a correct FP for
   the research question.
 
-**False negatives (named).** Every benchmark fixture is an FN against the
-research definition (18 scored: 10 seeded + 8 stripped; the full list is those
-rows, all `expected=positive`, none `chain`). The mechanism differs by mode:
-
-- *Seeded* FNs are **control effects**, not discovery failures: the fixture's
-  own payload makes every injected carrier redundant, so nothing is necessary
-  and the verdict collapses to `no-chain`. The seeded mode measures
-  explanation, not discovery.
-- *Stripped* FNs are **grammar limits**: the candidate grammar cannot synthesize
-  the markup that satisfies the chain. chain_09 is a **strip artifact** (§8);
-  chain_04 carries six coverage gaps (the grammar cannot supply
-  `CONFIG.unsafeRender`-style reads); the rest reach a sink but with fewer than
-  two necessary properties.
+**False negatives by fixture ID.** All ten seeded control records and
+stripped records 01, 02, 03, 05, 06, 07, 08, 09 and 10 disagree with their
+positive design labels. The archived counts alone cannot establish the cause
+of each disagreement. Stripped 04 is excluded as inconclusive, as detailed below.
 
 **Denominators and small samples.** Every percentage in this review carries its
-denominator. The case suite has **n = 3** (1 positive, 2 negatives); the
-benchmark has **n = 18 scored** but **zero negatives**, so its FPR is N/A. No
+denominator. The case suite has **n = 16** (8 positives, 8 negatives); the
+benchmark has **n = 19 scored** but **zero negatives**, so its FPR is N/A. No
 rate here estimates a population: the Wilson intervals are wide (FPR CI
-[0.000, 0.614] at n = 2) and are reported so the smallness is visible rather
+[0.000, 0.324] at n = 8) and are reported so the smallness is visible rather
 than hidden behind a point estimate.
 
 ## 8. Invalid and inconclusive experiments
 
 **Invalid (excluded from accuracy).**
 
-- `(stripped, chain_09_cusdis_insertadjacenthtml.html)` — `strip_payload`
-  removes the region between `<body>` and the first `<script>`, which contains
-  `<div id="cusdis-comments">` (line 65, before the script at line 72). The
-  sink's base is `container = getElementById("cusdis-comments")`, which is
-  `null` once the div is stripped, so `checkTaintAtSinkInvokeFun`'s
-  `isDOMElement(base)` fails and `insertAdjacentHTML` records no flow. The
-  report carries **0 coverage gaps**, so the *grammar* satisfied every read, but
-  the *experiment* removed a required application component. A direct Playwright
-  probe with the div present reaches the sink and prints
-  `Injecting custom template: <b>TPL</b>`. **Validity determination: invalid**
-  (preprocessing artifact), recorded in `quality.csv`'s `validity` column and
-  excluded from the accuracy calculation by `reporting.classify`.
+- `(stripped, chain_09_cusdis_insertadjacenthtml.html)` — in the *archived*
+  cross-origin run, `strip_payload` removed the region between `<body>` and the
+  first `<script>`, which contains `<div id="cusdis-comments">` (line 65, before
+  the script at line 72). The sink's base is `container =
+  getElementById("cusdis-comments")`, which is `null` once the div is stripped,
+  so `checkTaintAtSinkInvokeFun`'s `isDOMElement(base)` fails and
+  `insertAdjacentHTML` records no flow. That run was recorded **invalid**. The
+  `strip_payload` rewrite (which walks the payload region and drops only the
+  `<img|form|a>` gadgets carrying `name=`/`id=`, keeping comments and benign
+  containers) preserves the div, so the re-run records chain_09 as a **valid**
+  `single-gadget` experiment (`commentTemplate` necessary). The archived
+  `stripped-summary.json` and `quality.csv` carry the re-run; the superseded
+  invalid run remains under `reports/prev-stripped/` and
+  `stripped-summary.prev.json`.
 
 **Inconclusive (retained, not scored).**
 
@@ -222,28 +219,18 @@ so it contributes no inconclusive rows; the superseded cross-origin run had two
 (seeded chain_09 and chain_10, each a single `dataset.*` gap), which the
 `namesSuppliedByPage` fix removed (§9).
 
-A `no-flow` with **zero** gaps is a *conclusive* negative, not inconclusive:
-closing the coverage gaps did not by itself produce a flow. This is what dropped
-the inconclusive counts and is recorded in `provenance.md`.
-
-**No malformed or incomplete experiment is silently counted as a successful
-negative:** the `validity` column and `reporting.classify`'s validity check
-enforce this.
+Zero gaps alone cannot establish validity. Both runs have truncation
+warnings for case 06. Historical scores retain those rows. Excluding them
+as a sensitivity check leaves recall at 0/9 seeded and 0/8 stripped.
 
 ## 9. Regression analysis
 
-Both result sets are preserved (`reports/prev-*` and `reports/curr-*`, with
-`quality.prev.csv` and `*-summary.prev.json`). Every changed fixture:
-
-| Mode | Fixture | Previous | Current | Cause |
-|---|---|---|---|---|
-| Seeded | chain_02 | no-chain (2 flows) | no-flow (0) | **fixed** — see below |
-| Seeded | chain_09 | no-chain (1 flow) | no-flow (0) | **fixed** — see below |
-| Seeded | chain_10 | no-chain (1 flow) | no-flow (0) | **fixed** — see below |
-| Stripped | chain_02 | no-flow | single-gadget (2) | cross-origin carrier unblocks the gate |
-| Stripped | chain_07 | no-flow | single-gadget (1) | grammar expansion |
-| Stripped | chain_08 | no-flow | single-gadget (1) | two-carrier `document.scripts` shape |
-| Stripped | chain_10 | no-flow | single-gadget (1) | cross-origin carrier |
+The archived seeded control dropped from 14 to 10 full-set flows on
+02, 09 and 10 combined and then recovered to 14. The intermediate summary
+is `seeded-summary.prev.json` with raw reports under `reports/curr-seeded/`.
+The earlier local-filter pair is indexed by `quality.prev.csv`.
+Stripped cases 02, 07, 08 and 10 changed from no-flow to single-gadget.
+The comparison spans configuration changes and cannot isolate a single cause.
 
 **The seeded regression (14 → 10 flows) is root-caused and fixed.** The three
 fixtures (02/09/10) each supply `currentScript` as `<img name="currentScript">`
@@ -276,17 +263,25 @@ criterion. TASKS 0.3/0.4 remain unchecked (0.5 is complete).
 - **Necessity ≠ gating.** Ablation proves a read must occur for the flow to be
   recorded; it does not prove one read *controls* the next. The gating claim is
   a manual source reading. This is the central limit on the research claim.
-- **`strip_payload` deletes application scaffolding.** chain_09's conclusive
-  negative is about the *grammar*, not the *page*. Whether to keep benign
-  container divs (and re-run) or record the fixture as the limitation is an open
-  design decision, deliberately deferred.
+  `chain-page-gated.html` is the first fixture designed so the *reads themselves*
+  are control-flow dependent (each stage's read sits inside a branch opened by
+  the previous stage), so it is a positive for the research definition as well
+  as the implementation one — but the gating is still established by a source
+  reading, not by ablation alone.
+- **`strip_payload` deletes application scaffolding (resolved).** The old
+  `strip_payload` removed the whole region between `<body>` and the first
+  `<script>`, deleting chain_09's sink container and recording an *invalid*
+  experiment. The rewrite walks the payload region and drops only the
+  `<img|form|a>` gadgets that carry `name=`/`id=`, keeping comments and benign
+  containers, so chain_09 is now a valid `single-gadget` experiment. The
+  superseded invalid run is preserved under `reports/prev-stripped/`.
 - **The candidate grammar is incomplete.** `<img name="currentScript">` and the
   `cid:` scheme are still unsynthesized (TASKS 0.2). Deeper reads stay anchors
   and surface as coverage gaps.
 - **Seeded-mode displacement.** Injected markup lands *before* the fixture
   payload; a name the page supplies must not be re-injected (now fixed for
   `id`/`name`, but the general rule is a standing constraint).
-- **Small samples.** The case suite has n = 3; the benchmark has zero negatives.
+- **Small samples.** The case suite has n = 16; the benchmark has zero negatives.
   No rate estimates a population.
 - **`scan-necessary.sh` defaults the carrier to the site URL.** Only the
   benchmark drivers default cross-origin; single-page runs that gate on origin
@@ -299,43 +294,41 @@ From TASKS.md, still unchecked (deferred tasks remain unchecked):
 - **0.1** literal acceptance criterion (open; reflected variant recorded
   separately).
 - **0.2** `<img name="currentScript">` and `cid:` scheme shapes.
-- **0.3** positive cases: one `pos/` case per clobbering primitive; the
-  remaining 0.2 shapes.
-- **0.4** negatives: necessary-but-ungated, sanitized source, infeasible branch,
-  wrong element type, sink not instrumented, dead code, ordering regression.
 - **0.6** (optional) distinguish necessity from gating explicitly; emit a chain
   graph.
 - Phases 1–5 (prototype pollution, script gadgets, attribute injection, DOM
   XSS, consolidation) — all unevaluated.
 
-(0.5 is now complete: both baseline numbers are recorded in `cases/README.md`
-and confirmed against the archived `output/LOCAL-SITE-SCAN-12-22-*` runs.)
+(0.3 is now complete: `pos/` holds one case per clobbering sink — `eval`,
+`new Function`, `innerHTML`, `document.write`, `insertAdjacentHTML`,
+`script.textContent` — plus the concatenation chain and the branch-gated chain,
+all detected as `chain`. 0.4 is now complete: `neg/` holds the sanitized source,
+infeasible branch, unsinked sink, dead code, wrong element type, ordering
+regression, and the two payload-free controls, all correctly rejected. 0.5 is
+complete: both baseline numbers are recorded in `cases/README.md` and confirmed
+against the archived `output/LOCAL-SITE-SCAN-12-22-*` runs.)
 
 ## 12. Explicit pass/fail decision
 
 **Phase 0 is NOT complete.** The decision is **fail**, for three reasons that
 the rules for marking tasks complete enforce:
 
-1. **A passing unit test does not establish experimental correctness.** The 33
+1. **A passing unit test does not establish experimental correctness.** The 36
    tests pass, but they test reporting arithmetic and archived checksums, not
    the research claim.
 2. **A recorded `chain` verdict does not independently establish a genuine
-   dependent chain.** The only `chain` verdict on a payload-free fixture
-   (`chain-page-concat.html`) is a *multi-source data flow* with unconditional
-   reads — a false positive for control-flow dependency. No fixture on the
-   dataset reaches `chain`.
+   dependent chain.** The `chain` verdicts on the payload-free fixtures are
+   *multi-source data flows* with unconditional reads (`chain-page-concat` and
+   the six sink cases) — false positives for control-flow dependency. Only
+   `chain-page-gated.html` has branch-gated reads, and its gating is still
+   established by a source reading, not by ablation alone. No fixture on the
+   *dataset* reaches `chain`.
 3. **A zero false-positive rate does not establish general robustness.** FPR
-   0.0 rests on n = 2 negatives (Wilson CI [0.000, 0.614]); the benchmark has no
+   0.0 rests on n = 8 negatives (Wilson CI [0.000, 0.324]); the benchmark has no
    negatives at all.
 
-**What passes:** the implementation behaves as programmed (question 1) — the
-ablation criterion, the coverage-gap reporting, the validity exclusion, and the
-seeded-regression fix are all verified against archived evidence. **What remains
-unresolved:** ground-truth accuracy (question 2) and research support
-(question 3). The research hypothesis — control-flow-dependent chains — is
-**not yet supported** by any dataset fixture, and the one synthetic `chain`
-verdict does not demonstrate gating.
-
-Phase 0 proceeds to prototype pollution only after 0.3–0.4 land and the
-research definition is exercised by a case whose gating is proven by source
-reading, not merely by a `chain` verdict.
+**Scope of verification.** The sixteen saved case-suite regression expectations
+match (eight positives detected, eight negatives rejected). This supports a
+narrow implementation check across every clobbering sink and six failure modes.
+It cannot establish general scanner correctness, independent classification
+accuracy, or the hypothesis of automated control-flow chain discovery.

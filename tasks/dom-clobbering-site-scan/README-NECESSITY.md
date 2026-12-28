@@ -356,16 +356,21 @@ moved the stripped tally to `chain 0, single-gadget 7, no-chain 0, no-flow 3`:
   list). chain_08 moved `no-flow` → `single-gadget` with a real flow
   (`SOURCE-FROM-WINDOW → SINK-TO-FUNCTION`, `seaInline` necessary).
 
-chain_09 stays `no-flow` in both modes, and this is a **strip artifact, not a
-grammar gap**: `strip_payload` removes the region between `<body>` and the first
+chain_09 was `no-flow` in that run, and this was a **strip artifact, not a
+grammar gap**: `strip_payload` removed the region between `<body>` and the first
 `<script>`, which contains `<div id="cusdis-comments">` — the element the sink
-writes into. `container = getElementById("cusdis-comments")` is then `null`, so
-`checkTaintAtSinkInvokeFun`'s `isDOMElement(base)` fails and `insertAdjacentHTML`
-records no flow. The report carries 0 coverage gaps, so the negative is
-*conclusive*: the grammar satisfies every read (`commentTemplate.dataset.html`
-resolves), the sink simply has no DOM element to write into. A direct Playwright
-probe with the div present reaches the sink and prints
-`Injecting custom template: <b>TPL</b>`.
+writes into. `container = getElementById("cusdis-comments")` was then `null`, so
+`checkTaintAtSinkInvokeFun`'s `isDOMElement(base)` failed and `insertAdjacentHTML`
+recorded no flow. The report carried 0 coverage gaps, so the negative was
+*conclusive*: the grammar satisfied every read (`commentTemplate.dataset.html`
+resolves), the sink simply had no DOM element to write into. A direct Playwright
+probe with the div present reached the sink and printed
+`Injecting custom template: <b>TPL</b>`. The rewritten `strip_payload` walks the
+payload region and drops only the `<img|form|a>` gadgets carrying `name=`/`id=`,
+keeping comments and benign containers, so the re-run records chain_09 as a
+**valid** `single-gadget` experiment (`commentTemplate` necessary); the stripped
+tally is now `chain 0, single-gadget 8, no-chain 0, no-flow 2`. The superseded
+invalid run is preserved under `reports/prev-stripped/`.
 
 Seeded tally under the cross-origin carrier: `chain 0, single-gadget 0, no-chain
 7, no-flow 3` (baseline flows 14, full-set flows 10). The three `no-flow`
@@ -394,12 +399,12 @@ no-chain 10, no-flow 0` with **14/14 baseline-to-full-set flows**
   (a `.length` chain) become **two** `<img name=N>` carriers so the last member's
   `.src` is the carrier's. Still not synthesized: `<img name="currentScript">`
   and the `cid:` scheme.
-- `strip_payload` removes everything between `<body>` and the first `<script>`,
-  which can delete application scaffolding the sink needs. chain_09's
-  `<div id="cusdis-comments">` is removed, so its `insertAdjacentHTML` sink has a
-  `null` base and records no flow even though the grammar satisfies every read.
-  A stripped `no-flow` with zero coverage gaps is therefore conclusive about the
-  *grammar* but not always about the *page*.
+- `strip_payload` removes the clobbering gadgets between `<body>` and the first
+  `<script>` but keeps comments and benign containers, so application scaffolding
+  the sink needs (chain_09's `<div id="cusdis-comments">`) survives. The earlier
+  version removed the whole region, deleting that container and recording an
+  *invalid* experiment; the rewrite drops only the `<img|form|a>` elements that
+  carry `name=`/`id=`, so chain_09 is now a valid `single-gadget` experiment.
 - A `chain` verdict requires each stage's **value to contribute to the sink**
   (e.g. via `+`), not merely to gate on truthiness. A page whose defaults are
   always-truthy objects (`window.stageA = window.stageA || { enabled: false }`)
@@ -417,13 +422,14 @@ The [scorecard](evaluation/scorecard.md) separates raw verdicts, coverage gaps,
 inconclusive rows and retrospective controls. Neither ten-page benchmark
 recorded a chain, and the benchmark dataset carries positive labels only, so
 `FP/(FP+TN)` has a zero denominator there. The **case suite** now supplies the
-negatives: `cases/dom-clobbering/neg/` holds two payload-free controls
-(`no-chain` and `single-gadget`), and `cases/run-cases.py --summary` emits
+negatives: `cases/dom-clobbering/` holds eight payload-free positives (one per
+clobbering sink plus the branch-gated chain) and eight negatives, and
+`cases/run-cases.py --summary` emits
 `evaluation/2026-12-27-grammar/cases-summary.json` with the confusion matrix
-(`tp 1, fp 0, fn 0, tn 2`) and a **false-positive rate of 0.0** (denominator 2,
-Wilson 95% CI [0.000, 0.614]; n = 3, so the rate does not estimate a
+(`tp 8, fp 0, fn 0, tn 8`) and a **false-positive rate of 0.0** (denominator 8,
+Wilson 95% CI [0.000, 0.324]; n = 16, so the rate does not estimate a
 population). The offline tests
-(`python3 -m unittest discover -s evaluation -p 'test_*.py'`, 33 tests)
+(`python3 -m unittest discover -s evaluation -p 'test_*.py'`, 36 tests)
 cover reporting, archived evidence, the Wilson intervals, and the assertion
 that the case-suite FPR is computable.
 

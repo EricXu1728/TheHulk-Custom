@@ -1,0 +1,19 @@
+{
+  "verdict": "chain",
+  "chain": [
+    "stageA",
+    "stageB",
+    "stageC"
+  ],
+  "necessary": [
+    "stageA",
+    "stageB",
+    "stageC"
+  ],
+  "shapes": {
+    "stageA": "form",
+    "stageB": "form",
+    "stageC": "form"
+  },
+  "why": "The `insertAdjacentHTML` member of the per-sink-category positive set (TASKS 0.3). The container div is declared before the script so getElementById resolves at run time; each stage's value is concatenated into the inserted markup, so every stage is necessary. The shape-selecting grammar answers the non-reflected N.prop reads with a single <form id=N> per stage."
+}

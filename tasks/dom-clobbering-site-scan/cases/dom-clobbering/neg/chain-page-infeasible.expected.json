@@ -1,0 +1,7 @@
+{
+  "verdict": "no-flow",
+  "chain": [],
+  "necessary": [],
+  "shapes": {},
+  "why": "Negative case (TASKS 0.4, infeasible branch): the gate's condition (stageA.depth > 3) can never be satisfied by any candidate the grammar synthesizes \u2014 a carrier coerces to a string, and '...' > 3 is false. The read is satisfied (no coverage gap), but the sink never runs. A conclusive negative about the branch, not the grammar."
+}

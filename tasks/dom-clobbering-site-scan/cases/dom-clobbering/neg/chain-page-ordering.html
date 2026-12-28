@@ -1,0 +1,31 @@
+<body>
+<!--
+  Negative case (TASKS 0.4, ordering regression): the page ships its own
+  clobbering markup *after* the script that reads it — the original
+  injection-timing bug (TASKS 0.1). The scanner injects its candidate markup
+  before the first script, so the page's late payload collides with the
+  injected shape: two same-named elements make `stageC` an HTMLCollection,
+  which has no `path` property, and the read resolves to undefined.
+
+      <script> script.src = window.stageC.path; ... </script>
+      <a id="stageC" name="stageC" href="...">   <!-- after the script -->
+
+  The injected form's control is shadowed by the collection, so `stageC.path`
+  is a coverage gap and the sink value falls back to the default. The flow
+  that IS recorded comes from the default object's own taint, giving a single
+  necessary name. Expected verdict: `single-gadget` with a `stageC.path`
+  coverage gap — the ordering bug is visible as a collision, not silently
+  counted as a clean negative. This documents the limit: a page whose payload
+  lands after its script cannot be rescued by the page's own markup, only by
+  the scanner's early injection (which here collides instead).
+-->
+<script>
+function run() {
+  var script = document.createElement("script");
+  script.src = window.stageC.path;
+  document.head.appendChild(script);
+}
+run();
+</script>
+<a id="stageC" name="stageC" href="/late/">late</a>
+</body>

@@ -215,12 +215,28 @@
       "baseline_observed": [
         "currentScript"
       ],
-      "fullset_flows": 0,
-      "verdict": "no-flow",
-      "chain": [],
-      "necessary": [],
-      "not_necessary": [],
-      "sinks": [],
+      "fullset_flows": 1,
+      "verdict": "single-gadget",
+      "chain": [
+        "commentTemplate@369"
+      ],
+      "necessary": [
+        "currentScript",
+        "widgetConfig",
+        "commentTemplate"
+      ],
+      "not_necessary": [
+        "mode",
+        "clobbered",
+        "present",
+        "verbatim",
+        "dataset",
+        "placeholder",
+        "parsing"
+      ],
+      "sinks": [
+        "SINK-TO-INSERTADJACENTHTML"
+      ],
       "returncode": 0
     },
     {
@@ -254,8 +270,8 @@
   "counts": {
     "total": 10,
     "chain": 0,
-    "single_gadget": 7,
+    "single_gadget": 8,
     "no_chain": 0,
-    "no_flow": 3
+    "no_flow": 2
   }
 }

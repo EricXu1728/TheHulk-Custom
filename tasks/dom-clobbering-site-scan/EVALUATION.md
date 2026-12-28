@@ -57,7 +57,7 @@ Verdicts count fixtures. A successful process exit says nothing about accuracy.
 | No scored positives | Recall unavailable, never silently zero |
 
 - [x] Run `python3 -m unittest discover -s evaluation -p 'test_*.py'`.
-  Saved in `evaluation/test-results.txt`: 33 tests, all pass. The ten
+  Saved in `evaluation/test-results.txt`: 36 tests, all pass. The ten
   scenario rows are covered by `TestClassification`, the four scored
   examples yield 50% precision and 50% recall
   (`TestScorecardArithmetic.test_four_scored_examples_yield_fifty_percent`),
@@ -117,15 +117,17 @@ preserved in `evaluation/2026-12-27-grammar/`.
   [Archived tests](evaluation/test_audit.py) verify totals and checksums.
 - [x] **Independent negative benchmark coverage.** The benchmark dataset carries
   positive labels only, so `FP/(FP+TN)` has a zero denominator there. The case
-  suite now supplies the negatives: `cases/dom-clobbering/neg/` holds
-  `chain-page-nopayload.html` (expect `no-chain`) and
-  `chain-page-nopayload-reflected.html` (expect `single-gadget`), each with a
-  `<stem>.expected.json` and a `mode=cases` row in `evaluation/labels.csv`.
-  `cases/run-cases.py --summary` emits `cases-summary.json` (per-case rows plus
-  the `reporting.score()` aggregates); `test_audit.py` asserts
-  `false_positive_rate` is non-`None`. Current matrix `tp 1, fp 0, fn 0, tn 2`,
-  **FPR 0.0**. Keep these separate from the benchmark rates: the benchmark has
-  no negatives, the cases have no dataset fixtures.
+  suite now supplies the negatives: `cases/dom-clobbering/` holds eight
+  payload-free positives (one per clobbering sink plus the branch-gated chain)
+  and eight negatives (sanitized source, infeasible branch, unsinked sink, dead
+  code, wrong element type, ordering regression, and the two payload-free
+  controls), each with a `<stem>.expected.json` and a `mode=cases` row in
+  `evaluation/labels.csv`. `cases/run-cases.py --summary` emits
+  `cases-summary.json` (per-case rows plus the `reporting.score()` aggregates);
+  `test_audit.py` asserts `false_positive_rate` is non-`None`. Current matrix
+  `tp 8, fp 0, fn 0, tn 8`, **FPR 0.0** (denominator 8, Wilson 95% CI
+  [0.000, 0.324]; n = 16). Keep these separate from the benchmark rates: the
+  benchmark has no negatives, the cases have no dataset fixtures.
 - [x] **Stripped benchmark regression check.** Re-running
   `necessity-benchmark.py --mode stripped` moves chain_03 and chain_05 off
   `no-flow` into `single-gadget` (three necessary names each) with no
@@ -141,10 +143,13 @@ preserved in `evaluation/2026-12-27-grammar/`.
   distinct host. Stripped tally moves to `chain 0, single-gadget 7, no-chain 0,
   no-flow 3`: chain_08 gains a real flow (`SOURCE-FROM-WINDOW →
   SINK-TO-FUNCTION`, `seaInline` necessary) via the two-carrier `document.scripts`
-  shape. chain_09 stays `no-flow` in both modes because `strip_payload` removes
+  shape. chain_09 stays `no-flow` in that run because `strip_payload` removes
   the `<div id="cusdis-comments">` the sink writes into, so `container` is null
   and `isDOMElement(base)` fails — a strip artifact, not a grammar gap (0
-  coverage gaps, so the negative is conclusive). Seeded tally
+  coverage gaps, so the negative is conclusive). The rewritten `strip_payload`
+  keeps benign container divs, so the re-run records chain_09 as a valid
+  `single-gadget` experiment; the stripped tally is now `chain 0,
+  single-gadget 8, no-chain 0, no-flow 2`. Seeded tally
   `chain 0, single-gadget 0, no-chain 7, no-flow 3`. Evidence:
   `evaluation/2026-12-27-grammar/{seeded,stripped}-summary.json`,
   `quality.csv`, `provenance.md`.
@@ -195,8 +200,10 @@ preserved in `evaluation/2026-12-27-grammar/`.
 - [x] **Audit experimental validity.** `quality.csv` carries a `validity`
   column; `reporting.classify` treats a non-`valid` row as invalid, so a
   malformed experiment is never counted as a successful negative. Stripped
-  chain_09 is recorded **invalid** (strip_payload removed the sink's container
-  div). Invalid experiments are excluded from accuracy.
+  chain_09 was recorded **invalid** in the archived cross-origin run
+  (strip_payload removed the sink's container div); the rewritten `strip_payload`
+  keeps benign containers, so the re-run records it **valid** (`single-gadget`).
+  Invalid experiments are excluded from accuracy.
 - [x] **Resolve regression-reporting inconsistencies.** Both result sets are
   preserved (`reports/prev-*` and `reports/curr-*`, `quality.prev.csv`,
   `*-summary.prev.json`). Every changed fixture is documented in

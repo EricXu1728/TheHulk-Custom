@@ -1,3 +1,6 @@
+test_metrics_and_published_totals (test_archive.SnapshotTests.test_metrics_and_published_totals) ... ok
+test_rebuild (test_archive.SnapshotTests.test_rebuild) ... ok
+test_tamper_and_missing_file (test_archive.SnapshotTests.test_tamper_and_missing_file) ... ok
 test_benchmark_totals (test_audit.ArchivedEvidence.test_benchmark_totals) ... ok
 test_cases_false_positive_rate (test_audit.ArchivedEvidence.test_cases_false_positive_rate) ... ok
 test_hashes (test_audit.ArchivedEvidence.test_hashes) ... ok
@@ -31,5 +34,8 @@ test_invalid_outranks_inconclusive_and_unscored (test_reporting.TestScorecardAri
 test_invalid_validity_is_excluded_from_accuracy (test_reporting.TestScorecardArithmetic.test_invalid_validity_is_excluded_from_accuracy) ... ok
 test_no_flow_without_gap_is_scored_not_inconclusive (test_reporting.TestScorecardArithmetic.test_no_flow_without_gap_is_scored_not_inconclusive) ... ok
 test_validity_defaults_to_valid (test_reporting.TestScorecardArithmetic.test_validity_defaults_to_valid) ... ok
-Ran 33 tests in 0.003s
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.030s
+
 OK
