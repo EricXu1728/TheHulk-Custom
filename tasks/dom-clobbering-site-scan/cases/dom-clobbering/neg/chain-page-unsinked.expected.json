@@ -1,0 +1,7 @@
+{
+  "verdict": "no-flow",
+  "chain": [],
+  "necessary": [],
+  "shapes": {},
+  "why": "Negative case (TASKS 0.4, sink not instrumented): the flow reaches String.prototype.replace, which is not a taint sink, so the tainted value is computed but never recorded. The read is satisfied (no coverage gap). The page is vulnerable; the detector just does not model this sink yet \u2014 a coverage boundary, not a miss."
+}

@@ -1,0 +1,38 @@
+<body>
+<!--
+  Positive case (TASKS 0.2, the `<img name="currentScript">` primitive): a
+  payload-free chain whose FIRST stage is a *document-rooted* read, so the
+  scanner must synthesize the webpack/mavo/mathjax carrier
+  `<img name="currentScript" data-mode data-path>` rather than a window-global
+  anchor. The page reads `document.currentScript` and uses its `dataset.mode`
+  as a gate and its `dataset.path` as the sink value; stageB/stageC are window
+  globals whose values concatenate into the same sink expression:
+
+      if (!cs.dataset.mode) return;                 // currentScript gates the rest
+      script.src = cs.dataset.path + stageB.base + stageC.path;
+
+  The defaults are falsy strings, so at baseline `cs.dataset.mode` is undefined
+  and the branch fails (no flow). An injected `<img name="currentScript">`
+  joins the document's named collection, so `document.currentScript` resolves
+  to it and `dataset.mode` / `dataset.path` answer the reads; the form/data
+  carriers for stageB/stageC supply the remaining operands. Every stage is
+  load-bearing: removing the currentScript carrier closes the gate (no flow),
+  and removing stageB or stageC loses that operand's taint from the signature.
+  Expected verdict: `chain`, necessary stageB/stageC plus the document-rooted
+  currentScript carrier. This is the first case that exercises the img shape as
+  a *necessary* link rather than only as a branch gate.
+-->
+<script>
+window.stageB = window.stageB || "";
+window.stageC = window.stageC || "";
+
+function run() {
+  var cs = document.currentScript || document.querySelector("#no-such");
+  if (!cs || !cs.dataset || !cs.dataset.mode) { console.log("mode off"); return; }
+  var script = document.createElement("script");
+  script.src = cs.dataset.path + window.stageB.base + window.stageC.path;
+  document.head.appendChild(script);
+}
+run();
+</script>
+</body>

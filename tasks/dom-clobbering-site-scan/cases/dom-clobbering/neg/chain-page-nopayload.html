@@ -1,0 +1,29 @@
+<body>
+<!--
+  Payload-free control for the necessity criterion. The application code below
+  reads three named properties and gates each stage on the previous one, but it
+  ships no clobbering markup. The scanner must supply anchors through the URL
+  fragment, and each anchor must be necessary for the sink to be reached:
+
+    stageA truthy  ->  stageB truthy  ->  stageC.path reaches the sink
+
+  Anchors coerce to their href string and are elements (hence truthy), so a
+  plain anchor satisfies all three gates. Removing any one anchor must make the
+  recorded flow disappear, which is what distinguishes a chain from a set of
+  independent observations.
+-->
+<script>
+window.stageA = window.stageA || { enabled: false };
+window.stageB = window.stageB || { active: false };
+window.stageC = window.stageC || { path: "/local/" };
+
+function run() {
+  if (!window.stageA) { console.log("stage A off"); return; }
+  if (!window.stageB) { console.log("stage B off"); return; }
+  var script = document.createElement("script");
+  script.src = window.stageC.path + "module.js";
+  document.head.appendChild(script);
+}
+run();
+</script>
+</body>

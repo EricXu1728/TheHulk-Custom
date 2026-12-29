@@ -1,0 +1,33 @@
+<body>
+<!--
+  Acceptance fixture for the necessity criterion: a payload-free page whose
+  three clobbered globals must ALL be necessary for the recorded sink flow.
+
+  Unlike chain-page-nopayload.html, the stages here do not merely *gate* on
+  truthiness — each stage's **value is concatenated into the sink value**:
+
+      script.src = stageA.prefix + stageB.base + stageC.path;
+
+  The `+` operator merges the taint sources of both operands
+  (defaultBinaryModel collects arg0 and arg1), so the sink's taint depends on
+  every stage's value. Removing any one anchor makes that operand resolve to
+  the default object (or undefined), which changes the recorded flow: the
+  stage is necessary, and three necessary reads in order yield a `chain`.
+
+  The defaults are falsy-ish strings so an injected anchor (which coerces to
+  its href) is what makes each operand a meaningful string. The scanner must
+  supply the three anchors through the URL fragment.
+-->
+<script>
+window.stageA = window.stageA || "";
+window.stageB = window.stageB || "";
+window.stageC = window.stageC || "";
+
+function run() {
+  var script = document.createElement("script");
+  script.src = window.stageA.prefix + window.stageB.base + window.stageC.path;
+  document.head.appendChild(script);
+}
+run();
+</script>
+</body>

@@ -1,0 +1,26 @@
+<body>
+<!--
+  Negative case (TASKS 0.4, wrong element type): the read needs a nested
+  property an anchor cannot supply, and the fixture's own markup supplies a
+  *wrong-typed* shape for the name, so the scanner skips it (the name is
+  already supplied) and the read resolves to undefined:
+
+      <span id="stageC">text</span>     // a span has no `path` property
+      script.src = window.stageC.path;  // undefined -> no taint -> no flow
+
+  Because the page supplies `stageC` itself, `namesSuppliedByPage` excludes it
+  from the candidate set, so no shape is injected and the read stays
+  undefined. Expected verdict: `no-flow`. The coverage gap is recorded on the
+  supplied name, so the negative is conclusive about the *page's* shape, not
+  the grammar's.
+-->
+<span id="stageC">text</span>
+<script>
+function run() {
+  var script = document.createElement("script");
+  script.src = window.stageC.path;
+  document.head.appendChild(script);
+}
+run();
+</script>
+</body>

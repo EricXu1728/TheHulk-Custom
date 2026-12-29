@@ -1,0 +1,269 @@
+{
+  "fixture": "http://127.0.0.1:34809/chain_02_webpack_hmr.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "currentScript"
+      ],
+      "flows": []
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "currentScript",
+        "WEBPACK_CONFIG",
+        "hotUpdatePath",
+        "__webpack_require__",
+        "update"
+      ],
+      "observed": [
+        "WEBPACK_CONFIG",
+        "hotUpdatePath",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "hotUpdatePath",
+              "location": 977
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "hotUpdatePath",
+              "location": 977
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305"
+        }
+      ]
+    }
+  ],
+  "ablations": [
+    {
+      "removed": "currentScript",
+      "injected": [
+        "WEBPACK_CONFIG",
+        "hotUpdatePath",
+        "__webpack_require__",
+        "update"
+      ],
+      "flowCount": 0,
+      "baselineFlowCount": 2,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305",
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305"
+      ],
+      "necessary": true,
+      "observed": [
+        "currentScript"
+      ],
+      "flows": []
+    },
+    {
+      "removed": "WEBPACK_CONFIG",
+      "injected": [
+        "currentScript",
+        "hotUpdatePath",
+        "__webpack_require__",
+        "update"
+      ],
+      "flowCount": 0,
+      "baselineFlowCount": 2,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305",
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305"
+      ],
+      "necessary": true,
+      "observed": [
+        "WEBPACK_CONFIG",
+        "currentScript"
+      ],
+      "flows": []
+    },
+    {
+      "removed": "hotUpdatePath",
+      "injected": [
+        "currentScript",
+        "WEBPACK_CONFIG",
+        "__webpack_require__",
+        "update"
+      ],
+      "flowCount": 2,
+      "baselineFlowCount": 2,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305",
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305"
+      ],
+      "necessary": true,
+      "observed": [
+        "WEBPACK_CONFIG",
+        "hotUpdatePath",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-DOCUMENT",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "currentScript",
+              "location": 57
+            }
+          ],
+          "signature": "SOURCE-FROM-DOCUMENT|SINK-TO-SCRIPT-SRC|currentScript@57|1305"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-DOCUMENT",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "currentScript",
+              "location": 57
+            }
+          ],
+          "signature": "SOURCE-FROM-DOCUMENT|SINK-TO-SCRIPT-SRC|currentScript@57|1305"
+        }
+      ]
+    },
+    {
+      "removed": "__webpack_require__",
+      "injected": [
+        "currentScript",
+        "WEBPACK_CONFIG",
+        "hotUpdatePath",
+        "update"
+      ],
+      "flowCount": 2,
+      "baselineFlowCount": 2,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305",
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "WEBPACK_CONFIG",
+        "hotUpdatePath",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "hotUpdatePath",
+              "location": 977
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "hotUpdatePath",
+              "location": 977
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305"
+        }
+      ]
+    },
+    {
+      "removed": "update",
+      "injected": [
+        "currentScript",
+        "WEBPACK_CONFIG",
+        "hotUpdatePath",
+        "__webpack_require__"
+      ],
+      "flowCount": 2,
+      "baselineFlowCount": 2,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305",
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "WEBPACK_CONFIG",
+        "hotUpdatePath",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "hotUpdatePath",
+              "location": 977
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "hotUpdatePath",
+              "location": 977
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|hotUpdatePath@977|1305"
+        }
+      ]
+    }
+  ],
+  "coverageGaps": [],
+  "skippedSupplied": [],
+  "errors": [],
+  "necessary": [
+    "currentScript",
+    "WEBPACK_CONFIG",
+    "hotUpdatePath"
+  ],
+  "notNecessary": [
+    "__webpack_require__",
+    "update"
+  ],
+  "chain": [
+    {
+      "name": "hotUpdatePath",
+      "location": 977
+    }
+  ],
+  "chainLength": 1,
+  "sinks": [
+    "SINK-TO-SCRIPT-SRC"
+  ],
+  "verdict": "single-gadget",
+  "verdictReason": "Only one necessary property (hotUpdatePath); the remaining properties reach unrelated operations or the sink independently.",
+  "shapes": {
+    "currentScript": "img",
+    "WEBPACK_CONFIG": "form",
+    "hotUpdatePath": "a"
+  }
+}

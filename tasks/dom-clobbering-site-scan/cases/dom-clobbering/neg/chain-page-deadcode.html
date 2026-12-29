@@ -1,0 +1,27 @@
+<body>
+<!--
+  Negative case (TASKS 0.4, dead code): the gadget exists but its function is
+  never called, so the sink never runs:
+
+      function build() {
+        var script = document.createElement("script");
+        script.src = window.stageC.path;      // sink, inside dead code
+        document.head.appendChild(script);
+      }
+      // build() is never invoked
+
+  The read `stageC.path` is satisfied (no coverage gap), but the function is
+  never called, so no flow is recorded. Expected verdict: `no-flow` with zero
+  coverage gaps — a conclusive negative about *reachability*, not the grammar.
+-->
+<script>
+window.stageC = window.stageC || { path: "/local/" };
+
+function build() {
+  var script = document.createElement("script");
+  script.src = window.stageC.path;
+  document.head.appendChild(script);
+}
+// build() is deliberately never called.
+</script>
+</body>

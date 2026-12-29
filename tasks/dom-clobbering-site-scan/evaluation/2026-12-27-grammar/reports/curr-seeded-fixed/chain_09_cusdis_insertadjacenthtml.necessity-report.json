@@ -1,0 +1,386 @@
+{
+  "fixture": "http://127.0.0.1:52609/chain_09_cusdis_insertadjacenthtml.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "mode",
+        "clobbered",
+        "present",
+        "verbatim",
+        "dataset",
+        "placeholder",
+        "parsing"
+      ],
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
+    }
+  ],
+  "ablations": [
+    {
+      "removed": "mode",
+      "injected": [
+        "clobbered",
+        "present",
+        "verbatim",
+        "dataset",
+        "placeholder",
+        "parsing"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
+    },
+    {
+      "removed": "clobbered",
+      "injected": [
+        "mode",
+        "present",
+        "verbatim",
+        "dataset",
+        "placeholder",
+        "parsing"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
+    },
+    {
+      "removed": "present",
+      "injected": [
+        "mode",
+        "clobbered",
+        "verbatim",
+        "dataset",
+        "placeholder",
+        "parsing"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
+    },
+    {
+      "removed": "verbatim",
+      "injected": [
+        "mode",
+        "clobbered",
+        "present",
+        "dataset",
+        "placeholder",
+        "parsing"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
+    },
+    {
+      "removed": "dataset",
+      "injected": [
+        "mode",
+        "clobbered",
+        "present",
+        "verbatim",
+        "placeholder",
+        "parsing"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
+    },
+    {
+      "removed": "placeholder",
+      "injected": [
+        "mode",
+        "clobbered",
+        "present",
+        "verbatim",
+        "dataset",
+        "parsing"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
+    },
+    {
+      "removed": "parsing",
+      "injected": [
+        "mode",
+        "clobbered",
+        "present",
+        "verbatim",
+        "dataset",
+        "placeholder"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
+    }
+  ],
+  "coverageGaps": [
+    {
+      "name": "dataset",
+      "property": "embed",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "dataset resolved to [object HTMLCollection], which has no embed property."
+    },
+    {
+      "name": "dataset",
+      "property": "host",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "dataset resolved to [object HTMLCollection], which has no host property."
+    },
+    {
+      "name": "dataset",
+      "property": "html",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "dataset resolved to [object HTMLCollection], which has no html property."
+    },
+    {
+      "name": "dataset",
+      "property": "dataset.embed",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "The read chain dataset.embed resolves to undefined on [object HTMLCollection], so the injected shape does not satisfy it."
+    },
+    {
+      "name": "dataset",
+      "property": "dataset.host",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "The read chain dataset.host resolves to undefined on [object HTMLCollection], so the injected shape does not satisfy it."
+    },
+    {
+      "name": "dataset",
+      "property": "dataset.html",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "The read chain dataset.html resolves to undefined on [object HTMLCollection], so the injected shape does not satisfy it."
+    }
+  ],
+  "skippedSupplied": [
+    "widgetConfig",
+    "commentTemplate",
+    "currentScript"
+  ],
+  "errors": [],
+  "necessary": [],
+  "notNecessary": [
+    "mode",
+    "clobbered",
+    "present",
+    "verbatim",
+    "dataset",
+    "placeholder",
+    "parsing"
+  ],
+  "chain": [],
+  "chainLength": 0,
+  "sinks": [
+    "SINK-TO-INSERTADJACENTHTML"
+  ],
+  "verdict": "no-chain",
+  "verdictReason": "No property in the candidate set was necessary for the recorded sink flow.",
+  "shapes": {}
+}

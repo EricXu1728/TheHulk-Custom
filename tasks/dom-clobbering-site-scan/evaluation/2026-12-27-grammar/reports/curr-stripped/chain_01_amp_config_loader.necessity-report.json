@@ -1,0 +1,43 @@
+{
+  "fixture": "http://127.0.0.1:34809/chain_01_amp_config_loader.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "APP_CONFIG"
+      ],
+      "flows": []
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "APP_CONFIG",
+        "debugEndpoint",
+        "moduleRegistry",
+        "assigned",
+        "truthy",
+        "accessing",
+        "s",
+        "analytics",
+        "logger",
+        "inspector",
+        "its",
+        "value"
+      ],
+      "observed": [
+        "APP_CONFIG",
+        "debugEndpoint"
+      ],
+      "flows": []
+    }
+  ],
+  "ablations": [],
+  "coverageGaps": [],
+  "skippedSupplied": [],
+  "errors": [],
+  "verdict": "no-flow",
+  "verdictReason": "No sink flow was recorded with the full candidate set injected.",
+  "shapes": {}
+}

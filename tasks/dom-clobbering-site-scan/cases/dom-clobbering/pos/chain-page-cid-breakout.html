@@ -1,0 +1,37 @@
+<body>
+<!--
+  Positive case (TASKS 0.2, the `cid:` opaque-scheme primitive): a payload-free
+  chain whose sink value must survive an *attribute-value* context. The sink is
+  `innerHTML`, and the value is concatenated into a `src="..."` attribute of the
+  written markup:
+
+      box.innerHTML = '<img class="avatar" src="' + stageC.payload + '">';
+
+  stageC.payload is read through a *reflected* attribute (`stageC.payload` is
+  not an IDL property, so the shape-selecting grammar answers it with a data
+  carrier whose value is the candidate href). The point of the case is the
+  quote-breakout shape from chain 05: the candidate href carries a double quote
+  (`cid:"onerror=alert(1)//` style), and an http(s) href would be percent-encoded
+  to %22 by the URL parser, neutralizing the breakout. The carrier value is the
+  scanner's `candidateHref`, so what this case verifies is that the payload
+  reaches `innerHTML` through the reflected/data path at all — the quote
+  semantics are the fixture's own payload's concern, recorded here as the
+  design note. stageA/stageB gate on truthiness and supply the remaining
+  operands; every stage is necessary. Expected verdict: `chain`, necessary
+  stageA/stageB/stageC.
+-->
+<div id="target"></div>
+<script>
+window.stageA = window.stageA || "";
+window.stageB = window.stageB || "";
+window.stageC = window.stageC || "";
+
+function run() {
+  if (!window.stageA) { console.log("stage A off"); return; }
+  if (!window.stageB) { console.log("stage B off"); return; }
+  var box = document.getElementById("target");
+  box.innerHTML = '<img class="avatar" src="' + stageA.prefix + stageB.base + stageC.payload + '">';
+}
+run();
+</script>
+</body>

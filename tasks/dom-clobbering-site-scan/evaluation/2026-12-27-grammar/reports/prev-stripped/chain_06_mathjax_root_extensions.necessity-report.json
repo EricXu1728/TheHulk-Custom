@@ -1,0 +1,606 @@
+{
+  "fixture": "http://127.0.0.1:45459/chain_06_mathjax_root_extensions.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "MathLib",
+        "extensionList",
+        "childNodes"
+      ],
+      "flows": []
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "initialized",
+        "AuthorConfig",
+        "HTMLAnchorElement",
+        "href",
+        "Ajax",
+        "config",
+        "Startup",
+        "path",
+        "this"
+      ],
+      "observed": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "extensionList",
+              "location": 1497
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+        }
+      ]
+    }
+  ],
+  "ablations": [
+    {
+      "removed": "MathLib",
+      "injected": [
+        "extensionList",
+        "childNodes",
+        "initialized",
+        "AuthorConfig",
+        "HTMLAnchorElement",
+        "href",
+        "Ajax",
+        "config",
+        "Startup",
+        "path",
+        "this"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "extensionList",
+              "location": 1497
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+        }
+      ]
+    },
+    {
+      "removed": "extensionList",
+      "injected": [
+        "MathLib",
+        "childNodes",
+        "initialized",
+        "AuthorConfig",
+        "HTMLAnchorElement",
+        "href",
+        "Ajax",
+        "config",
+        "Startup",
+        "path",
+        "this"
+      ],
+      "flowCount": 0,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+      ],
+      "necessary": true,
+      "observed": [
+        "MathLib",
+        "extensionList",
+        "childNodes"
+      ],
+      "flows": []
+    },
+    {
+      "removed": "childNodes",
+      "injected": [
+        "MathLib",
+        "extensionList",
+        "initialized",
+        "AuthorConfig",
+        "HTMLAnchorElement",
+        "href",
+        "Ajax",
+        "config",
+        "Startup",
+        "path",
+        "this"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "extensionList",
+              "location": 1497
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+        }
+      ]
+    },
+    {
+      "removed": "initialized",
+      "injected": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "AuthorConfig",
+        "HTMLAnchorElement",
+        "href",
+        "Ajax",
+        "config",
+        "Startup",
+        "path",
+        "this"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "extensionList",
+              "location": 1497
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+        }
+      ]
+    },
+    {
+      "removed": "AuthorConfig",
+      "injected": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "initialized",
+        "HTMLAnchorElement",
+        "href",
+        "Ajax",
+        "config",
+        "Startup",
+        "path",
+        "this"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "extensionList",
+              "location": 1497
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+        }
+      ]
+    },
+    {
+      "removed": "HTMLAnchorElement",
+      "injected": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "initialized",
+        "AuthorConfig",
+        "href",
+        "Ajax",
+        "config",
+        "Startup",
+        "path",
+        "this"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "extensionList",
+              "location": 1497
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+        }
+      ]
+    },
+    {
+      "removed": "href",
+      "injected": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "initialized",
+        "AuthorConfig",
+        "HTMLAnchorElement",
+        "Ajax",
+        "config",
+        "Startup",
+        "path",
+        "this"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "extensionList",
+              "location": 1497
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+        }
+      ]
+    },
+    {
+      "removed": "Ajax",
+      "injected": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "initialized",
+        "AuthorConfig",
+        "HTMLAnchorElement",
+        "href",
+        "config",
+        "Startup",
+        "path",
+        "this"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "extensionList",
+              "location": 1497
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+        }
+      ]
+    },
+    {
+      "removed": "config",
+      "injected": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "initialized",
+        "AuthorConfig",
+        "HTMLAnchorElement",
+        "href",
+        "Ajax",
+        "Startup",
+        "path",
+        "this"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "extensionList",
+              "location": 1497
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+        }
+      ]
+    },
+    {
+      "removed": "Startup",
+      "injected": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "initialized",
+        "AuthorConfig",
+        "HTMLAnchorElement",
+        "href",
+        "Ajax",
+        "config",
+        "path",
+        "this"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "extensionList",
+              "location": 1497
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+        }
+      ]
+    },
+    {
+      "removed": "path",
+      "injected": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "initialized",
+        "AuthorConfig",
+        "HTMLAnchorElement",
+        "href",
+        "Ajax",
+        "config",
+        "Startup",
+        "this"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "extensionList",
+              "location": 1497
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+        }
+      ]
+    },
+    {
+      "removed": "this",
+      "injected": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "initialized",
+        "AuthorConfig",
+        "HTMLAnchorElement",
+        "href",
+        "Ajax",
+        "config",
+        "Startup",
+        "path"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "MathLib",
+        "extensionList",
+        "childNodes",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "extensionList",
+              "location": 1497
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|extensionList@1497|1257"
+        }
+      ]
+    }
+  ],
+  "coverageGaps": [
+    {
+      "name": "AuthorConfig",
+      "property": "root",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "AuthorConfig resolved to [object HTMLCollection], which has no root property."
+    },
+    {
+      "name": "HTMLAnchorElement",
+      "property": "Its",
+      "resolvedAs": "function HTMLAnchorElement() { [native code] }",
+      "isElement": false,
+      "tagName": null,
+      "reason": "HTMLAnchorElement resolved to function HTMLAnchorElement() { [native code] }, which has no Its property."
+    },
+    {
+      "name": "href",
+      "property": "MathLib",
+      "resolvedAs": "http://127.0.0.1:45459/chain_06_mathjax_root_extensions.html",
+      "isElement": true,
+      "tagName": "A",
+      "reason": "MathLib is not a reflected IDL attribute of A, so the candidate grammar cannot supply it."
+    }
+  ],
+  "skippedSupplied": [],
+  "errors": [
+    "Candidate set truncated from 15 to 12."
+  ],
+  "necessary": [
+    "extensionList"
+  ],
+  "notNecessary": [
+    "MathLib",
+    "childNodes",
+    "initialized",
+    "AuthorConfig",
+    "HTMLAnchorElement",
+    "href",
+    "Ajax",
+    "config",
+    "Startup",
+    "path",
+    "this"
+  ],
+  "chain": [
+    {
+      "name": "extensionList",
+      "location": 1497
+    }
+  ],
+  "chainLength": 1,
+  "sinks": [
+    "SINK-TO-SCRIPT-SRC"
+  ],
+  "verdict": "single-gadget",
+  "verdictReason": "Only one necessary property (extensionList); the remaining properties reach unrelated operations or the sink independently.",
+  "shapes": {
+    "extensionList": "a"
+  }
+}

@@ -1,0 +1,45 @@
+<body>
+<!--
+  Positive case (TASKS 0.3, the original research claim): a payload-free
+  three-stage chain that is reachable ONLY through branches, and where every
+  stage is both a gate and a value contributor:
+
+      if (!stageA.enabled) return;          // stageA gates stageB's read
+      if (!stageB.active)  return;          // stageB gates stageC's read
+      script.src = stageA.prefix + stageB.base + stageC.path;
+
+  The defaults are falsy strings (`""`), so at baseline neither branch passes
+  (`.enabled` / `.active` are undefined on a string) and no flow is recorded.
+  An injected carrier makes `window.stageA` / `window.stageB` form elements,
+  whose named controls answer `.enabled` / `.active` (truthy), opening both
+  branches; the same controls answer `.path` / `.base` / `.prefix`, whose
+  values are the tainted candidate href. Every stage is load-bearing:
+
+    - stageA: `stageA.enabled` is undefined -> branch 1 fails -> no read of B/C.
+    - stageB: `stageB.active` is undefined  -> branch 2 fails -> no read of C.
+    - stageC: removing the carrier leaves `window.stageC` the string "" (not a
+      clobberable source), so the sink value loses that taint and the recorded
+      flow signature changes.
+
+  All three reads are therefore necessary, and the reads are genuinely
+  control-flow dependent: stageB's read happens only if stageA's gate passed,
+  and stageC's only if stageB's did. Expected verdict: `chain`, necessary
+  stageA/stageB/stageC in read order. Unlike chain-page-concat.html (whose
+  reads are unconditional), this fixture's chain is gated, so it is a positive
+  for the research definition as well as the implementation one.
+-->
+<script>
+window.stageA = window.stageA || "";
+window.stageB = window.stageB || "";
+window.stageC = window.stageC || "";
+
+function run() {
+  if (!window.stageA.enabled) { console.log("stage A off"); return; }
+  if (!window.stageB.active) { console.log("stage B off"); return; }
+  var script = document.createElement("script");
+  script.src = window.stageC.path + window.stageB.base + window.stageA.prefix;
+  document.head.appendChild(script);
+}
+run();
+</script>
+</body>

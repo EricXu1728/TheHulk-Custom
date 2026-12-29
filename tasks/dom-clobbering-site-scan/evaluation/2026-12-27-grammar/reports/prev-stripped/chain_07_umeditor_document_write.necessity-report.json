@@ -1,0 +1,73 @@
+{
+  "fixture": "http://127.0.0.1:45459/chain_07_umeditor_document_write.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "UMEDITOR_HOME_URL"
+      ],
+      "flows": []
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar",
+        "below",
+        "clobbered",
+        "write",
+        "toolbar",
+        "origin",
+        "assets"
+      ],
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG"
+      ],
+      "flows": []
+    }
+  ],
+  "ablations": [],
+  "coverageGaps": [
+    {
+      "name": "toolbar",
+      "property": "js",
+      "resolvedAs": "[object BarProp]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "toolbar resolved to [object BarProp], which has no js property."
+    },
+    {
+      "name": "toolbar",
+      "property": "toolbar.js",
+      "resolvedAs": "[object BarProp]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "The read chain toolbar.js resolves to undefined on [object BarProp], so the injected shape does not satisfy it."
+    },
+    {
+      "name": "origin",
+      "property": "var",
+      "resolvedAs": "http://127.0.0.1:45459",
+      "isElement": false,
+      "tagName": null,
+      "reason": "origin resolved to http://127.0.0.1:45459, which has no var property."
+    },
+    {
+      "name": "origin",
+      "property": "origin.var",
+      "resolvedAs": "http://127.0.0.1:45459",
+      "isElement": false,
+      "tagName": null,
+      "reason": "The read chain origin.var resolves to undefined on http://127.0.0.1:45459, so the injected shape does not satisfy it."
+    }
+  ],
+  "skippedSupplied": [],
+  "errors": [],
+  "verdict": "no-flow",
+  "verdictReason": "No sink flow was recorded, and 4 read(s) the candidate grammar cannot satisfy: toolbar.js, toolbar.toolbar.js, origin.var, origin.origin.var.",
+  "shapes": {}
+}

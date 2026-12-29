@@ -1,0 +1,13 @@
+{
+  "verdict": "single-gadget",
+  "chain": [
+    "stageC"
+  ],
+  "necessary": [
+    "stageC"
+  ],
+  "shapes": {
+    "stageC": "form"
+  },
+  "why": "Negative case (TASKS 0.4, ordering regression): the page ships its clobbering markup after the script that reads it (the original injection-timing bug). The scanner injects its candidate markup before the first script, so the page's late payload collides with the injected shape: two same-named elements make stageC an HTMLCollection with no `path` property, so stageC.path is a coverage gap and the recorded flow comes from the default object's own taint, giving a single necessary name. The ordering bug is visible as a collision, not silently counted as a clean negative."
+}

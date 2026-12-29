@@ -1,0 +1,7 @@
+{
+  "verdict": "single-gadget",
+  "chain": ["stageC"],
+  "necessary": ["stageC"],
+  "shapes": {"stageC": "a"},
+  "why": "Negative control (TASKS 0.4 / Phase 0.1 acceptance). Same three-stage gated chain as chain-page-nopayload.html, but the sink value is read through a *reflected* IDL attribute (stageC.href) instead of a non-reflected one (stageC.path). The anchor shape satisfies the .href read, so stageC is necessary and the sink is reached — but stageA and stageB only gate on truthiness and are not necessary for the recorded flow, so the verdict is single-gadget, not chain. This is the reflected-attribute variant that satisfies the original Phase 0.1 acceptance criterion ('script.src carrying the anchor's href'), recorded as a separate entry rather than as satisfaction of the non-reflected fixture's criterion. The anchor shape answers the .href read, so shapes.stageC is 'a'."
+}

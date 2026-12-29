@@ -1,0 +1,7 @@
+{
+  "verdict": "no-flow",
+  "chain": [],
+  "necessary": [],
+  "shapes": {},
+  "why": "Negative case (TASKS 0.4, wrong element type): the page supplies a wrong-typed shape (<span id=stageC>) for the name, so namesSuppliedByPage excludes it and no shape is injected; the read stageC.path resolves to undefined and no flow is recorded. A conclusive negative about the page's shape, not the grammar's."
+}

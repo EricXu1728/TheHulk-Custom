@@ -1,0 +1,229 @@
+{
+  "fixture": "http://127.0.0.1:34119/dom-clobbering__chain-page-currentscript.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "stageB",
+        "stageC",
+        "currentScript"
+      ],
+      "flows": []
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "stageB",
+        "stageC",
+        "currentScript",
+        "head"
+      ],
+      "observed": [
+        "stageB",
+        "stageC",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-DOCUMENT, SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "currentScript",
+              "location": 113
+            },
+            {
+              "name": "stageB",
+              "location": 337
+            },
+            {
+              "name": "stageC",
+              "location": 361
+            }
+          ],
+          "signature": "SOURCE-FROM-DOCUMENT, SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|currentScript@113,stageB@337,stageC@361|377"
+        }
+      ]
+    }
+  ],
+  "ablations": [
+    {
+      "removed": "stageB",
+      "injected": [
+        "stageC",
+        "currentScript",
+        "head"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-DOCUMENT, SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|currentScript@113,stageB@337,stageC@361|377"
+      ],
+      "necessary": true,
+      "observed": [
+        "stageB",
+        "stageC",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-DOCUMENT, SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "currentScript",
+              "location": 113
+            },
+            {
+              "name": "stageC",
+              "location": 361
+            }
+          ],
+          "signature": "SOURCE-FROM-DOCUMENT, SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|currentScript@113,stageC@361|377"
+        }
+      ]
+    },
+    {
+      "removed": "stageC",
+      "injected": [
+        "stageB",
+        "currentScript",
+        "head"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-DOCUMENT, SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|currentScript@113,stageB@337,stageC@361|377"
+      ],
+      "necessary": true,
+      "observed": [
+        "stageB",
+        "stageC",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-DOCUMENT, SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "currentScript",
+              "location": 113
+            },
+            {
+              "name": "stageB",
+              "location": 337
+            }
+          ],
+          "signature": "SOURCE-FROM-DOCUMENT, SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|currentScript@113,stageB@337|377"
+        }
+      ]
+    },
+    {
+      "removed": "currentScript",
+      "injected": [
+        "stageB",
+        "stageC",
+        "head"
+      ],
+      "flowCount": 0,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-DOCUMENT, SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|currentScript@113,stageB@337,stageC@361|377"
+      ],
+      "necessary": true,
+      "observed": [
+        "stageB",
+        "stageC",
+        "currentScript"
+      ],
+      "flows": []
+    },
+    {
+      "removed": "head",
+      "injected": [
+        "stageB",
+        "stageC",
+        "currentScript"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-DOCUMENT, SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|currentScript@113,stageB@337,stageC@361|377"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "stageB",
+        "stageC",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-DOCUMENT, SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "currentScript",
+              "location": 113
+            },
+            {
+              "name": "stageB",
+              "location": 337
+            },
+            {
+              "name": "stageC",
+              "location": 361
+            }
+          ],
+          "signature": "SOURCE-FROM-DOCUMENT, SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|currentScript@113,stageB@337,stageC@361|377"
+        }
+      ]
+    }
+  ],
+  "coverageGaps": [],
+  "skippedSupplied": [],
+  "errors": [],
+  "necessary": [
+    "stageB",
+    "stageC",
+    "currentScript"
+  ],
+  "notNecessary": [
+    "head"
+  ],
+  "chain": [
+    {
+      "name": "currentScript",
+      "location": 113
+    },
+    {
+      "name": "stageB",
+      "location": 337
+    },
+    {
+      "name": "stageC",
+      "location": 361
+    }
+  ],
+  "chainLength": 3,
+  "sinks": [
+    "SINK-TO-SCRIPT-SRC"
+  ],
+  "verdict": "chain",
+  "verdictReason": "3 necessary properties read in order currentScript@113 -> stageB@337 -> stageC@361.",
+  "shapes": {
+    "stageB": "form",
+    "stageC": "form",
+    "currentScript": "img"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "verdict": "chain",
+  "chain": [
+    "stageC",
+    "stageB",
+    "stageA"
+  ],
+  "necessary": [
+    "stageA",
+    "stageB",
+    "stageC"
+  ],
+  "shapes": {
+    "stageA": "form",
+    "stageB": "form",
+    "stageC": "form"
+  },
+  "why": "Positive case (TASKS 0.3, the original research claim): a payload-free three-stage chain reachable only through branches, where every stage is both a gate and a value contributor. stageA.enabled gates stageB's read; stageB.active gates stageC's read; all three values feed the sink. The defaults are falsy strings, so an injected carrier is what opens both branches and supplies the sink value. Removing any one carrier kills the flow, and the reads are genuinely control-flow dependent. The necessary set is stageA/stageB/stageC; the recorded chain order (stageC, stageB, stageA) reflects the instrumented source locations of the sink-value taint reads, not the gate order \u2014 the gates (stageA.enabled, stageB.active) are read first but the value-read taint sources are recorded stageC-first by the + operator's taint propagation. Unlike chain-page-concat.html (unconditional reads), this fixture's chain is gated, so it is a positive for the research definition as well as the implementation one."
+}

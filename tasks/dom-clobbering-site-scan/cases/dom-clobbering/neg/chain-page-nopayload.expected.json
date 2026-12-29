@@ -1,0 +1,7 @@
+{
+  "verdict": "no-chain",
+  "chain": [],
+  "necessary": [],
+  "shapes": {},
+  "why": "Negative control (TASKS 0.4). The three stages gate on truthiness only — stageA/stageB are never read for a value, and the sink value (stageC.path) is satisfied by the fixture's own default {path:'/local/'} as well as by an injected anchor, which coerce to the identical flow signature. Removing any one anchor leaves the flow intact, so no property is necessary and the verdict is no-chain. This is the exact structure the old name-to-sink association criterion could not distinguish from a chain: the reads are independent observations, not a gated chain. The form shape now satisfies the stageC.path read (closing the coverage gap), so the negative is conclusive (0 gaps) rather than inconclusive."
+}

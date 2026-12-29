@@ -1,0 +1,7 @@
+{
+  "verdict": "chain",
+  "chain": ["stageA", "stageB", "stageC"],
+  "necessary": ["stageA", "stageB", "stageC"],
+  "shapes": {"stageA": "form", "stageB": "form", "stageC": "form"},
+  "why": "Payload-free three-stage chain: each stage's value is concatenated into the sink (script.src = stageA.prefix + stageB.base + stageC.path), so the `+` operator merges every stage's taint and each stage is necessary. The shape-selecting grammar answers the non-reflected N.prop reads with a single <form id=N> per stage. This is the first genuine `chain` verdict on a payload-free fixture (TASKS 0.2 acceptance)."
+}

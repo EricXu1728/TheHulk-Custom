@@ -1,0 +1,354 @@
+{
+  "fixture": "http://127.0.0.1:53147/chain_10_analytics_inline_script.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "analyticsConfig",
+        "trackerHook",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-TEXT",
+          "reads": [
+            {
+              "name": "trackerHook",
+              "location": 393
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-TEXT|trackerHook@393|529"
+        }
+      ]
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "currentScript",
+        "head",
+        "analytics",
+        "mode",
+        "clobbered",
+        "present",
+        "dataset"
+      ],
+      "observed": [
+        "analyticsConfig",
+        "trackerHook",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-TEXT",
+          "reads": [
+            {
+              "name": "trackerHook",
+              "location": 393
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-TEXT|trackerHook@393|529"
+        }
+      ]
+    }
+  ],
+  "ablations": [
+    {
+      "removed": "currentScript",
+      "injected": [
+        "head",
+        "analytics",
+        "mode",
+        "clobbered",
+        "present",
+        "dataset"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-TEXT|trackerHook@393|529"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "analyticsConfig",
+        "trackerHook",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-TEXT",
+          "reads": [
+            {
+              "name": "trackerHook",
+              "location": 393
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-TEXT|trackerHook@393|529"
+        }
+      ]
+    },
+    {
+      "removed": "head",
+      "injected": [
+        "currentScript",
+        "analytics",
+        "mode",
+        "clobbered",
+        "present",
+        "dataset"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-TEXT|trackerHook@393|529"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "analyticsConfig",
+        "trackerHook",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-TEXT",
+          "reads": [
+            {
+              "name": "trackerHook",
+              "location": 393
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-TEXT|trackerHook@393|529"
+        }
+      ]
+    },
+    {
+      "removed": "analytics",
+      "injected": [
+        "currentScript",
+        "head",
+        "mode",
+        "clobbered",
+        "present",
+        "dataset"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-TEXT|trackerHook@393|529"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "analyticsConfig",
+        "trackerHook",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-TEXT",
+          "reads": [
+            {
+              "name": "trackerHook",
+              "location": 393
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-TEXT|trackerHook@393|529"
+        }
+      ]
+    },
+    {
+      "removed": "mode",
+      "injected": [
+        "currentScript",
+        "head",
+        "analytics",
+        "clobbered",
+        "present",
+        "dataset"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-TEXT|trackerHook@393|529"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "analyticsConfig",
+        "trackerHook",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-TEXT",
+          "reads": [
+            {
+              "name": "trackerHook",
+              "location": 393
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-TEXT|trackerHook@393|529"
+        }
+      ]
+    },
+    {
+      "removed": "clobbered",
+      "injected": [
+        "currentScript",
+        "head",
+        "analytics",
+        "mode",
+        "present",
+        "dataset"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-TEXT|trackerHook@393|529"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "analyticsConfig",
+        "trackerHook",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-TEXT",
+          "reads": [
+            {
+              "name": "trackerHook",
+              "location": 393
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-TEXT|trackerHook@393|529"
+        }
+      ]
+    },
+    {
+      "removed": "present",
+      "injected": [
+        "currentScript",
+        "head",
+        "analytics",
+        "mode",
+        "clobbered",
+        "dataset"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-TEXT|trackerHook@393|529"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "analyticsConfig",
+        "trackerHook",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-TEXT",
+          "reads": [
+            {
+              "name": "trackerHook",
+              "location": 393
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-TEXT|trackerHook@393|529"
+        }
+      ]
+    },
+    {
+      "removed": "dataset",
+      "injected": [
+        "currentScript",
+        "head",
+        "analytics",
+        "mode",
+        "clobbered",
+        "present"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-TEXT|trackerHook@393|529"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "analyticsConfig",
+        "trackerHook",
+        "currentScript",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-TEXT",
+          "reads": [
+            {
+              "name": "trackerHook",
+              "location": 393
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-TEXT|trackerHook@393|529"
+        }
+      ]
+    }
+  ],
+  "coverageGaps": [
+    {
+      "name": "dataset",
+      "property": "code",
+      "resolvedAs": "[object HTMLElement]",
+      "isElement": true,
+      "tagName": "I",
+      "reason": "code is not a reflected IDL attribute of I, so the candidate grammar cannot supply it."
+    }
+  ],
+  "skippedSupplied": [
+    "analyticsConfig",
+    "trackerHook"
+  ],
+  "errors": [],
+  "necessary": [],
+  "notNecessary": [
+    "currentScript",
+    "head",
+    "analytics",
+    "mode",
+    "clobbered",
+    "present",
+    "dataset"
+  ],
+  "chain": [],
+  "chainLength": 0,
+  "sinks": [
+    "SINK-TO-SCRIPT-TEXT"
+  ],
+  "verdict": "no-chain",
+  "verdictReason": "No property in the candidate set was necessary for the recorded sink flow.",
+  "shapes": {}
+}

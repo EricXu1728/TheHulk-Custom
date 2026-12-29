@@ -1,0 +1,635 @@
+{
+  "fixture": "http://127.0.0.1:52609/chain_01_amp_config_loader.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "APP_CONFIG",
+        "debugEndpoint",
+        "moduleRegistry",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        }
+      ]
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "head",
+        "assigned",
+        "truthy",
+        "accessing",
+        "s",
+        "analytics",
+        "logger",
+        "inspector",
+        "its",
+        "value"
+      ],
+      "observed": [
+        "APP_CONFIG",
+        "debugEndpoint",
+        "moduleRegistry",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        }
+      ]
+    }
+  ],
+  "ablations": [
+    {
+      "removed": "head",
+      "injected": [
+        "assigned",
+        "truthy",
+        "accessing",
+        "s",
+        "analytics",
+        "logger",
+        "inspector",
+        "its",
+        "value"
+      ],
+      "flowCount": 2,
+      "baselineFlowCount": 2,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801",
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "APP_CONFIG",
+        "debugEndpoint",
+        "moduleRegistry",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        }
+      ]
+    },
+    {
+      "removed": "assigned",
+      "injected": [
+        "head",
+        "truthy",
+        "accessing",
+        "s",
+        "analytics",
+        "logger",
+        "inspector",
+        "its",
+        "value"
+      ],
+      "flowCount": 2,
+      "baselineFlowCount": 2,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801",
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "APP_CONFIG",
+        "debugEndpoint",
+        "moduleRegistry",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        }
+      ]
+    },
+    {
+      "removed": "truthy",
+      "injected": [
+        "head",
+        "assigned",
+        "accessing",
+        "s",
+        "analytics",
+        "logger",
+        "inspector",
+        "its",
+        "value"
+      ],
+      "flowCount": 2,
+      "baselineFlowCount": 2,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801",
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "APP_CONFIG",
+        "debugEndpoint",
+        "moduleRegistry",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        }
+      ]
+    },
+    {
+      "removed": "accessing",
+      "injected": [
+        "head",
+        "assigned",
+        "truthy",
+        "s",
+        "analytics",
+        "logger",
+        "inspector",
+        "its",
+        "value"
+      ],
+      "flowCount": 2,
+      "baselineFlowCount": 2,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801",
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "APP_CONFIG",
+        "debugEndpoint",
+        "moduleRegistry",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        }
+      ]
+    },
+    {
+      "removed": "s",
+      "injected": [
+        "head",
+        "assigned",
+        "truthy",
+        "accessing",
+        "analytics",
+        "logger",
+        "inspector",
+        "its",
+        "value"
+      ],
+      "flowCount": 2,
+      "baselineFlowCount": 2,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801",
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "APP_CONFIG",
+        "debugEndpoint",
+        "moduleRegistry",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        }
+      ]
+    },
+    {
+      "removed": "analytics",
+      "injected": [
+        "head",
+        "assigned",
+        "truthy",
+        "accessing",
+        "s",
+        "logger",
+        "inspector",
+        "its",
+        "value"
+      ],
+      "flowCount": 2,
+      "baselineFlowCount": 2,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801",
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "APP_CONFIG",
+        "debugEndpoint",
+        "moduleRegistry",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        }
+      ]
+    },
+    {
+      "removed": "logger",
+      "injected": [
+        "head",
+        "assigned",
+        "truthy",
+        "accessing",
+        "s",
+        "analytics",
+        "inspector",
+        "its",
+        "value"
+      ],
+      "flowCount": 2,
+      "baselineFlowCount": 2,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801",
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "APP_CONFIG",
+        "debugEndpoint",
+        "moduleRegistry",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        }
+      ]
+    },
+    {
+      "removed": "inspector",
+      "injected": [
+        "head",
+        "assigned",
+        "truthy",
+        "accessing",
+        "s",
+        "analytics",
+        "logger",
+        "its",
+        "value"
+      ],
+      "flowCount": 2,
+      "baselineFlowCount": 2,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801",
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "APP_CONFIG",
+        "debugEndpoint",
+        "moduleRegistry",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        }
+      ]
+    },
+    {
+      "removed": "its",
+      "injected": [
+        "head",
+        "assigned",
+        "truthy",
+        "accessing",
+        "s",
+        "analytics",
+        "logger",
+        "inspector",
+        "value"
+      ],
+      "flowCount": 2,
+      "baselineFlowCount": 2,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801",
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "APP_CONFIG",
+        "debugEndpoint",
+        "moduleRegistry",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        }
+      ]
+    },
+    {
+      "removed": "value",
+      "injected": [
+        "head",
+        "assigned",
+        "truthy",
+        "accessing",
+        "s",
+        "analytics",
+        "logger",
+        "inspector",
+        "its"
+      ],
+      "flowCount": 2,
+      "baselineFlowCount": 2,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801",
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "APP_CONFIG",
+        "debugEndpoint",
+        "moduleRegistry",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        },
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "moduleRegistry",
+              "location": 529
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|moduleRegistry@529|801"
+        }
+      ]
+    }
+  ],
+  "coverageGaps": [],
+  "skippedSupplied": [
+    "APP_CONFIG",
+    "debugEndpoint",
+    "moduleRegistry"
+  ],
+  "errors": [],
+  "necessary": [],
+  "notNecessary": [
+    "head",
+    "assigned",
+    "truthy",
+    "accessing",
+    "s",
+    "analytics",
+    "logger",
+    "inspector",
+    "its",
+    "value"
+  ],
+  "chain": [],
+  "chainLength": 0,
+  "sinks": [
+    "SINK-TO-SCRIPT-SRC"
+  ],
+  "verdict": "no-chain",
+  "verdictReason": "No property in the candidate set was necessary for the recorded sink flow.",
+  "shapes": {}
+}

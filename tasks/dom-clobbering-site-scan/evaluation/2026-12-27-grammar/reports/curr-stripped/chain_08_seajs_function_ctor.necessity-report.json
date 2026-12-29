@@ -1,0 +1,336 @@
+{
+  "fixture": "http://127.0.0.1:34809/chain_08_seajs_function_ctor.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "scripts"
+      ],
+      "flows": []
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "scripts",
+        "seaModules",
+        "seaInline",
+        "mode",
+        "clobbered",
+        "present",
+        "dataset",
+        "resolution"
+      ],
+      "observed": [
+        "seaModules",
+        "seaInline",
+        "scripts"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-FUNCTION",
+          "reads": [
+            {
+              "name": "seaInline",
+              "location": 553
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+        }
+      ]
+    }
+  ],
+  "ablations": [
+    {
+      "removed": "scripts",
+      "injected": [
+        "seaModules",
+        "seaInline",
+        "mode",
+        "clobbered",
+        "present",
+        "dataset",
+        "resolution"
+      ],
+      "flowCount": 0,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+      ],
+      "necessary": true,
+      "observed": [
+        "scripts"
+      ],
+      "flows": []
+    },
+    {
+      "removed": "seaModules",
+      "injected": [
+        "scripts",
+        "seaInline",
+        "mode",
+        "clobbered",
+        "present",
+        "dataset",
+        "resolution"
+      ],
+      "flowCount": 0,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+      ],
+      "necessary": true,
+      "observed": [
+        "seaModules",
+        "scripts"
+      ],
+      "flows": []
+    },
+    {
+      "removed": "seaInline",
+      "injected": [
+        "scripts",
+        "seaModules",
+        "mode",
+        "clobbered",
+        "present",
+        "dataset",
+        "resolution"
+      ],
+      "flowCount": 0,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+      ],
+      "necessary": true,
+      "observed": [
+        "seaModules",
+        "seaInline",
+        "scripts"
+      ],
+      "flows": []
+    },
+    {
+      "removed": "mode",
+      "injected": [
+        "scripts",
+        "seaModules",
+        "seaInline",
+        "clobbered",
+        "present",
+        "dataset",
+        "resolution"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "seaModules",
+        "seaInline",
+        "scripts"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-FUNCTION",
+          "reads": [
+            {
+              "name": "seaInline",
+              "location": 553
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+        }
+      ]
+    },
+    {
+      "removed": "clobbered",
+      "injected": [
+        "scripts",
+        "seaModules",
+        "seaInline",
+        "mode",
+        "present",
+        "dataset",
+        "resolution"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "seaModules",
+        "seaInline",
+        "scripts"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-FUNCTION",
+          "reads": [
+            {
+              "name": "seaInline",
+              "location": 553
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+        }
+      ]
+    },
+    {
+      "removed": "present",
+      "injected": [
+        "scripts",
+        "seaModules",
+        "seaInline",
+        "mode",
+        "clobbered",
+        "dataset",
+        "resolution"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "seaModules",
+        "seaInline",
+        "scripts"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-FUNCTION",
+          "reads": [
+            {
+              "name": "seaInline",
+              "location": 553
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+        }
+      ]
+    },
+    {
+      "removed": "dataset",
+      "injected": [
+        "scripts",
+        "seaModules",
+        "seaInline",
+        "mode",
+        "clobbered",
+        "present",
+        "resolution"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "seaModules",
+        "seaInline",
+        "scripts"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-FUNCTION",
+          "reads": [
+            {
+              "name": "seaInline",
+              "location": 553
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+        }
+      ]
+    },
+    {
+      "removed": "resolution",
+      "injected": [
+        "scripts",
+        "seaModules",
+        "seaInline",
+        "mode",
+        "clobbered",
+        "present",
+        "dataset"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "seaModules",
+        "seaInline",
+        "scripts"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-FUNCTION",
+          "reads": [
+            {
+              "name": "seaInline",
+              "location": 553
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-FUNCTION|seaInline@553|649"
+        }
+      ]
+    }
+  ],
+  "coverageGaps": [],
+  "skippedSupplied": [],
+  "errors": [],
+  "necessary": [
+    "scripts",
+    "seaModules",
+    "seaInline"
+  ],
+  "notNecessary": [
+    "mode",
+    "clobbered",
+    "present",
+    "dataset",
+    "resolution"
+  ],
+  "chain": [
+    {
+      "name": "seaInline",
+      "location": 553
+    }
+  ],
+  "chainLength": 1,
+  "sinks": [
+    "SINK-TO-FUNCTION"
+  ],
+  "verdict": "single-gadget",
+  "verdictReason": "Only one necessary property (seaInline); the remaining properties reach unrelated operations or the sink independently.",
+  "shapes": {
+    "scripts": "img",
+    "seaModules": "form",
+    "seaInline": "i"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "fixture": "http://127.0.0.1:45459/chain_04_settings_eval.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "SETTINGS",
+        "debugPanel",
+        "showInfos"
+      ],
+      "flows": []
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "SETTINGS",
+        "debugPanel",
+        "showInfos",
+        "obj",
+        "dataset",
+        "present",
+        "requirements"
+      ],
+      "observed": [
+        "SETTINGS",
+        "debugPanel",
+        "showInfos"
+      ],
+      "flows": []
+    }
+  ],
+  "ablations": [],
+  "coverageGaps": [
+    {
+      "name": "obj",
+      "property": "length",
+      "resolvedAs": "http://127.0.0.1:45459/chain_04_settings_eval.html",
+      "isElement": true,
+      "tagName": "A",
+      "reason": "length is not a reflected IDL attribute of A, so the candidate grammar cannot supply it."
+    },
+    {
+      "name": "obj",
+      "property": "obj.length",
+      "resolvedAs": "http://127.0.0.1:45459/chain_04_settings_eval.html",
+      "isElement": true,
+      "tagName": "A",
+      "reason": "The read chain obj.length resolves to undefined on http://127.0.0.1:45459/chain_04_settings_eval.html, so the injected shape does not satisfy it."
+    },
+    {
+      "name": "dataset",
+      "property": "timezone",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "dataset resolved to [object HTMLCollection], which has no timezone property."
+    },
+    {
+      "name": "dataset",
+      "property": "location",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "dataset resolved to [object HTMLCollection], which has no location property."
+    },
+    {
+      "name": "dataset",
+      "property": "dataset.timezone",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "The read chain dataset.timezone resolves to undefined on [object HTMLCollection], so the injected shape does not satisfy it."
+    },
+    {
+      "name": "dataset",
+      "property": "dataset.location",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "The read chain dataset.location resolves to undefined on [object HTMLCollection], so the injected shape does not satisfy it."
+    }
+  ],
+  "skippedSupplied": [],
+  "errors": [],
+  "verdict": "no-flow",
+  "verdictReason": "No sink flow was recorded, and 6 read(s) the candidate grammar cannot satisfy: obj.length, obj.obj.length, dataset.timezone, dataset.location, dataset.dataset.timezone, dataset.dataset.location.",
+  "shapes": {}
+}

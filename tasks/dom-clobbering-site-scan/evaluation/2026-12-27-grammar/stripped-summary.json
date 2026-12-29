@@ -1,0 +1,277 @@
+{
+  "mode": "stripped",
+  "dataset": "/home/ericx/hulkwork/data/multi-gadget-chains",
+  "fixtures": [
+    {
+      "fixture": "chain_01_amp_config_loader.html",
+      "baseline_flows": 0,
+      "baseline_observed": [
+        "APP_CONFIG"
+      ],
+      "fullset_flows": 0,
+      "verdict": "no-flow",
+      "chain": [],
+      "necessary": [],
+      "not_necessary": [],
+      "sinks": [],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_02_webpack_hmr.html",
+      "baseline_flows": 0,
+      "baseline_observed": [
+        "currentScript"
+      ],
+      "fullset_flows": 2,
+      "verdict": "single-gadget",
+      "chain": [
+        "hotUpdatePath@977"
+      ],
+      "necessary": [
+        "currentScript",
+        "WEBPACK_CONFIG",
+        "hotUpdatePath"
+      ],
+      "not_necessary": [
+        "__webpack_require__",
+        "update"
+      ],
+      "sinks": [
+        "SINK-TO-SCRIPT-SRC"
+      ],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_03_polyfills_loader.html",
+      "baseline_flows": 0,
+      "baseline_observed": [
+        "ShadyDOM",
+        "customElements"
+      ],
+      "fullset_flows": 1,
+      "verdict": "single-gadget",
+      "chain": [
+        "WebComponents@385"
+      ],
+      "necessary": [
+        "ShadyDOM",
+        "WebComponents",
+        "polyfillConfig"
+      ],
+      "not_necessary": [
+        "customElements",
+        "loader",
+        "a",
+        "Element",
+        "URL",
+        "base",
+        "root",
+        "script",
+        "bundle"
+      ],
+      "sinks": [
+        "SINK-TO-SCRIPT-SRC"
+      ],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_04_settings_eval.html",
+      "baseline_flows": 0,
+      "baseline_observed": [
+        "SETTINGS",
+        "debugPanel",
+        "showInfos"
+      ],
+      "fullset_flows": 0,
+      "verdict": "no-flow",
+      "chain": [],
+      "necessary": [],
+      "not_necessary": [],
+      "sinks": [],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_05_debug_config_innerhtml.html",
+      "baseline_flows": 0,
+      "baseline_observed": [
+        "CONFIG",
+        "DEBUG_MODE"
+      ],
+      "fullset_flows": 1,
+      "verdict": "single-gadget",
+      "chain": [
+        "defaultAvatar@1633"
+      ],
+      "necessary": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar"
+      ],
+      "not_necessary": [
+        "data",
+        "c",
+        "avatarDefault",
+        "payload"
+      ],
+      "sinks": [
+        "SINK-TO-DOM-ELEMENT-INNERHTML"
+      ],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_06_mathjax_root_extensions.html",
+      "baseline_flows": 0,
+      "baseline_observed": [
+        "MathLib",
+        "extensionList",
+        "childNodes"
+      ],
+      "fullset_flows": 1,
+      "verdict": "single-gadget",
+      "chain": [
+        "extensionList@1497"
+      ],
+      "necessary": [
+        "extensionList"
+      ],
+      "not_necessary": [
+        "MathLib",
+        "childNodes",
+        "initialized",
+        "AuthorConfig",
+        "HTMLAnchorElement",
+        "href",
+        "Ajax",
+        "config",
+        "Startup",
+        "path",
+        "this"
+      ],
+      "sinks": [
+        "SINK-TO-SCRIPT-SRC"
+      ],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_07_umeditor_document_write.html",
+      "baseline_flows": 0,
+      "baseline_observed": [
+        "UMEDITOR_HOME_URL"
+      ],
+      "fullset_flows": 1,
+      "verdict": "single-gadget",
+      "chain": [
+        "UMEDITOR_HOME_URL@57"
+      ],
+      "necessary": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar"
+      ],
+      "not_necessary": [
+        "below",
+        "clobbered",
+        "write",
+        "toolbar",
+        "origin",
+        "assets"
+      ],
+      "sinks": [
+        "SINK-TO-DOCUMENT-WRITE"
+      ],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_08_seajs_function_ctor.html",
+      "baseline_flows": 0,
+      "baseline_observed": [
+        "scripts"
+      ],
+      "fullset_flows": 1,
+      "verdict": "single-gadget",
+      "chain": [
+        "seaInline@553"
+      ],
+      "necessary": [
+        "scripts",
+        "seaModules",
+        "seaInline"
+      ],
+      "not_necessary": [
+        "mode",
+        "clobbered",
+        "present",
+        "dataset",
+        "resolution"
+      ],
+      "sinks": [
+        "SINK-TO-FUNCTION"
+      ],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_09_cusdis_insertadjacenthtml.html",
+      "baseline_flows": 0,
+      "baseline_observed": [
+        "currentScript"
+      ],
+      "fullset_flows": 1,
+      "verdict": "single-gadget",
+      "chain": [
+        "commentTemplate@369"
+      ],
+      "necessary": [
+        "currentScript",
+        "widgetConfig",
+        "commentTemplate"
+      ],
+      "not_necessary": [
+        "mode",
+        "clobbered",
+        "present",
+        "verbatim",
+        "dataset",
+        "placeholder",
+        "parsing"
+      ],
+      "sinks": [
+        "SINK-TO-INSERTADJACENTHTML"
+      ],
+      "returncode": 0
+    },
+    {
+      "fixture": "chain_10_analytics_inline_script.html",
+      "baseline_flows": 0,
+      "baseline_observed": [
+        "currentScript"
+      ],
+      "fullset_flows": 1,
+      "verdict": "single-gadget",
+      "chain": [
+        "trackerHook@393"
+      ],
+      "necessary": [
+        "currentScript",
+        "analyticsConfig",
+        "trackerHook"
+      ],
+      "not_necessary": [
+        "mode",
+        "clobbered",
+        "present",
+        "dataset"
+      ],
+      "sinks": [
+        "SINK-TO-SCRIPT-TEXT"
+      ],
+      "returncode": 0
+    }
+  ],
+  "counts": {
+    "total": 10,
+    "chain": 0,
+    "single_gadget": 8,
+    "no_chain": 0,
+    "no_flow": 2
+  }
+}

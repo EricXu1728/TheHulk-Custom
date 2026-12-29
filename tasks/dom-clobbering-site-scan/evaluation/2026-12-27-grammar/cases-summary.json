@@ -1,0 +1,247 @@
+{
+  "mode": "cases",
+  "output_root": "/tmp/cases-run3",
+  "candidate_href": null,
+  "case_counts": {
+    "pass": 18,
+    "FAIL": 0,
+    "skip": 1,
+    "error": 0
+  },
+  "rows": [
+    {
+      "mode": "cases",
+      "fixture": "chain-page-deadcode.html",
+      "verdict": "no-flow",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "negative",
+      "evidence": "cases/dom-clobbering/chain-page-deadcode.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-infeasible.html",
+      "verdict": "no-flow",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "negative",
+      "evidence": "cases/dom-clobbering/chain-page-infeasible.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-nopayload-reflected.html",
+      "verdict": "single-gadget",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "negative",
+      "evidence": "cases/dom-clobbering/chain-page-nopayload-reflected.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-nopayload.html",
+      "verdict": "no-chain",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "negative",
+      "evidence": "cases/dom-clobbering/chain-page-nopayload.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-ordering.html",
+      "verdict": "single-gadget",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "stageC.path|name.Expected|name.name.Expected",
+      "expected": "negative",
+      "evidence": "cases/dom-clobbering/chain-page-ordering.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-sanitized.html",
+      "verdict": "no-flow",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "negative",
+      "evidence": "cases/dom-clobbering/chain-page-sanitized.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-unsinked.html",
+      "verdict": "no-flow",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "negative",
+      "evidence": "cases/dom-clobbering/chain-page-unsinked.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-wrongtype.html",
+      "verdict": "no-flow",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "negative",
+      "evidence": "cases/dom-clobbering/chain-page-wrongtype.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-cid-breakout.html",
+      "verdict": "chain",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "positive",
+      "evidence": "cases/dom-clobbering/chain-page-cid-breakout.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-concat.html",
+      "verdict": "chain",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "positive",
+      "evidence": "cases/dom-clobbering/chain-page-concat.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-currentscript.html",
+      "verdict": "chain",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "positive",
+      "evidence": "cases/dom-clobbering/chain-page-currentscript.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-document-write.html",
+      "verdict": "chain",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "positive",
+      "evidence": "cases/dom-clobbering/chain-page-document-write.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-eval.html",
+      "verdict": "chain",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "positive",
+      "evidence": "cases/dom-clobbering/chain-page-eval.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-function.html",
+      "verdict": "chain",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "positive",
+      "evidence": "cases/dom-clobbering/chain-page-function.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-gated.html",
+      "verdict": "chain",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "positive",
+      "evidence": "cases/dom-clobbering/chain-page-gated.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-innerhtml.html",
+      "verdict": "chain",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "positive",
+      "evidence": "cases/dom-clobbering/chain-page-innerhtml.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-insertadjacenthtml.html",
+      "verdict": "chain",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "positive",
+      "evidence": "cases/dom-clobbering/chain-page-insertadjacenthtml.html design + .expected.json",
+      "reviewer": "cline"
+    },
+    {
+      "mode": "cases",
+      "fixture": "chain-page-script-text.html",
+      "verdict": "chain",
+      "returncode": "0",
+      "rounds": "baseline|full-set",
+      "coverage_gaps": "",
+      "expected": "positive",
+      "evidence": "cases/dom-clobbering/chain-page-script-text.html design + .expected.json",
+      "reviewer": "cline"
+    }
+  ],
+  "aggregates": {
+    "false_positive_rate": 0.0,
+    "false_positive_rate_denominator": 8,
+    "false_positive_rate_ci95": [
+      0.0,
+      0.3244156195108769
+    ],
+    "false_positives": [],
+    "false_negatives": [],
+    "precision": 1.0,
+    "precision_denominator": 10,
+    "precision_ci95": [
+      0.7224598312333834,
+      1.0
+    ],
+    "recall": 1.0,
+    "recall_denominator": 10,
+    "recall_ci95": [
+      0.7224598312333834,
+      1.0
+    ],
+    "counts": {
+      "invalid": 0,
+      "inconclusive": 0,
+      "unscored": 0,
+      "scored": 18
+    },
+    "matrix": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 8
+    },
+    "scored_total": 18,
+    "duplicates": []
+  }
+}

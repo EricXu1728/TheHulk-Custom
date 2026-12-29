@@ -1,0 +1,292 @@
+{
+  "fixture": "http://127.0.0.1:34809/chain_05_debug_config_innerhtml.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "CONFIG",
+        "DEBUG_MODE"
+      ],
+      "flows": []
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar",
+        "data",
+        "c",
+        "avatarDefault",
+        "payload"
+      ],
+      "observed": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        }
+      ]
+    }
+  ],
+  "ablations": [
+    {
+      "removed": "CONFIG",
+      "injected": [
+        "DEBUG_MODE",
+        "defaultAvatar",
+        "data",
+        "c",
+        "avatarDefault",
+        "payload"
+      ],
+      "flowCount": 0,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+      ],
+      "necessary": true,
+      "observed": [
+        "CONFIG",
+        "DEBUG_MODE"
+      ],
+      "flows": []
+    },
+    {
+      "removed": "DEBUG_MODE",
+      "injected": [
+        "CONFIG",
+        "defaultAvatar",
+        "data",
+        "c",
+        "avatarDefault",
+        "payload"
+      ],
+      "flowCount": 0,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+      ],
+      "necessary": true,
+      "observed": [
+        "CONFIG",
+        "DEBUG_MODE"
+      ],
+      "flows": []
+    },
+    {
+      "removed": "defaultAvatar",
+      "injected": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "data",
+        "c",
+        "avatarDefault",
+        "payload"
+      ],
+      "flowCount": 0,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+      ],
+      "necessary": true,
+      "observed": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar"
+      ],
+      "flows": []
+    },
+    {
+      "removed": "data",
+      "injected": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar",
+        "c",
+        "avatarDefault",
+        "payload"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        }
+      ]
+    },
+    {
+      "removed": "c",
+      "injected": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar",
+        "data",
+        "avatarDefault",
+        "payload"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        }
+      ]
+    },
+    {
+      "removed": "avatarDefault",
+      "injected": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar",
+        "data",
+        "c",
+        "payload"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        }
+      ]
+    },
+    {
+      "removed": "payload",
+      "injected": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar",
+        "data",
+        "c",
+        "avatarDefault"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "CONFIG",
+        "DEBUG_MODE",
+        "defaultAvatar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOM-ELEMENT-INNERHTML",
+          "reads": [
+            {
+              "name": "defaultAvatar",
+              "location": 1633
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOM-ELEMENT-INNERHTML|defaultAvatar@1633|1865"
+        }
+      ]
+    }
+  ],
+  "coverageGaps": [],
+  "skippedSupplied": [],
+  "errors": [],
+  "necessary": [
+    "CONFIG",
+    "DEBUG_MODE",
+    "defaultAvatar"
+  ],
+  "notNecessary": [
+    "data",
+    "c",
+    "avatarDefault",
+    "payload"
+  ],
+  "chain": [
+    {
+      "name": "defaultAvatar",
+      "location": 1633
+    }
+  ],
+  "chainLength": 1,
+  "sinks": [
+    "SINK-TO-DOM-ELEMENT-INNERHTML"
+  ],
+  "verdict": "single-gadget",
+  "verdictReason": "Only one necessary property (defaultAvatar); the remaining properties reach unrelated operations or the sink independently.",
+  "shapes": {
+    "CONFIG": "form",
+    "DEBUG_MODE": "a",
+    "defaultAvatar": "form"
+  }
+}

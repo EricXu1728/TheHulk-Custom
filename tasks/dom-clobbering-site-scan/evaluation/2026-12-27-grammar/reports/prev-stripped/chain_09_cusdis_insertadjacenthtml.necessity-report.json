@@ -1,0 +1,73 @@
+{
+  "fixture": "http://127.0.0.1:45459/chain_09_cusdis_insertadjacenthtml.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "currentScript"
+      ],
+      "flows": []
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "currentScript",
+        "widgetConfig",
+        "commentTemplate",
+        "mode",
+        "clobbered",
+        "present",
+        "verbatim",
+        "dataset",
+        "placeholder",
+        "parsing"
+      ],
+      "observed": [
+        "currentScript"
+      ],
+      "flows": []
+    }
+  ],
+  "ablations": [],
+  "coverageGaps": [
+    {
+      "name": "dataset",
+      "property": "embed",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "dataset resolved to [object HTMLCollection], which has no embed property."
+    },
+    {
+      "name": "dataset",
+      "property": "host",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "dataset resolved to [object HTMLCollection], which has no host property."
+    },
+    {
+      "name": "dataset",
+      "property": "dataset.embed",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "The read chain dataset.embed resolves to undefined on [object HTMLCollection], so the injected shape does not satisfy it."
+    },
+    {
+      "name": "dataset",
+      "property": "dataset.host",
+      "resolvedAs": "[object HTMLCollection]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "The read chain dataset.host resolves to undefined on [object HTMLCollection], so the injected shape does not satisfy it."
+    }
+  ],
+  "skippedSupplied": [],
+  "errors": [],
+  "verdict": "no-flow",
+  "verdictReason": "No sink flow was recorded, and 4 read(s) the candidate grammar cannot satisfy: dataset.embed, dataset.host, dataset.dataset.embed, dataset.dataset.host.",
+  "shapes": {}
+}

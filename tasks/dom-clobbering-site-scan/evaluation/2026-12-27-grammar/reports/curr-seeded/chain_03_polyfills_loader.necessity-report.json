@@ -1,0 +1,522 @@
+{
+  "fixture": "http://127.0.0.1:43863/chain_03_polyfills_loader.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "ShadyDOM",
+        "customElements",
+        "WebComponents",
+        "polyfillConfig",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "WebComponents",
+              "location": 385
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+        }
+      ]
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "customElements",
+        "head",
+        "loader",
+        "a",
+        "Element",
+        "URL",
+        "base",
+        "root",
+        "script",
+        "bundle"
+      ],
+      "observed": [
+        "ShadyDOM",
+        "customElements",
+        "WebComponents",
+        "polyfillConfig",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "WebComponents",
+              "location": 385
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+        }
+      ]
+    }
+  ],
+  "ablations": [
+    {
+      "removed": "customElements",
+      "injected": [
+        "head",
+        "loader",
+        "a",
+        "Element",
+        "URL",
+        "base",
+        "root",
+        "script",
+        "bundle"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "ShadyDOM",
+        "customElements",
+        "WebComponents",
+        "polyfillConfig",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "WebComponents",
+              "location": 385
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+        }
+      ]
+    },
+    {
+      "removed": "head",
+      "injected": [
+        "customElements",
+        "loader",
+        "a",
+        "Element",
+        "URL",
+        "base",
+        "root",
+        "script",
+        "bundle"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "ShadyDOM",
+        "customElements",
+        "WebComponents",
+        "polyfillConfig",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "WebComponents",
+              "location": 385
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+        }
+      ]
+    },
+    {
+      "removed": "loader",
+      "injected": [
+        "customElements",
+        "head",
+        "a",
+        "Element",
+        "URL",
+        "base",
+        "root",
+        "script",
+        "bundle"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "ShadyDOM",
+        "customElements",
+        "WebComponents",
+        "polyfillConfig",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "WebComponents",
+              "location": 385
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+        }
+      ]
+    },
+    {
+      "removed": "a",
+      "injected": [
+        "customElements",
+        "head",
+        "loader",
+        "Element",
+        "URL",
+        "base",
+        "root",
+        "script",
+        "bundle"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "ShadyDOM",
+        "customElements",
+        "WebComponents",
+        "polyfillConfig",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "WebComponents",
+              "location": 385
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+        }
+      ]
+    },
+    {
+      "removed": "Element",
+      "injected": [
+        "customElements",
+        "head",
+        "loader",
+        "a",
+        "URL",
+        "base",
+        "root",
+        "script",
+        "bundle"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "ShadyDOM",
+        "customElements",
+        "WebComponents",
+        "polyfillConfig",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "WebComponents",
+              "location": 385
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+        }
+      ]
+    },
+    {
+      "removed": "URL",
+      "injected": [
+        "customElements",
+        "head",
+        "loader",
+        "a",
+        "Element",
+        "base",
+        "root",
+        "script",
+        "bundle"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "ShadyDOM",
+        "customElements",
+        "WebComponents",
+        "polyfillConfig",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "WebComponents",
+              "location": 385
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+        }
+      ]
+    },
+    {
+      "removed": "base",
+      "injected": [
+        "customElements",
+        "head",
+        "loader",
+        "a",
+        "Element",
+        "URL",
+        "root",
+        "script",
+        "bundle"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "ShadyDOM",
+        "customElements",
+        "WebComponents",
+        "polyfillConfig",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "WebComponents",
+              "location": 385
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+        }
+      ]
+    },
+    {
+      "removed": "root",
+      "injected": [
+        "customElements",
+        "head",
+        "loader",
+        "a",
+        "Element",
+        "URL",
+        "base",
+        "script",
+        "bundle"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "ShadyDOM",
+        "customElements",
+        "WebComponents",
+        "polyfillConfig",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "WebComponents",
+              "location": 385
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+        }
+      ]
+    },
+    {
+      "removed": "script",
+      "injected": [
+        "customElements",
+        "head",
+        "loader",
+        "a",
+        "Element",
+        "URL",
+        "base",
+        "root",
+        "bundle"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "ShadyDOM",
+        "customElements",
+        "WebComponents",
+        "polyfillConfig",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "WebComponents",
+              "location": 385
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+        }
+      ]
+    },
+    {
+      "removed": "bundle",
+      "injected": [
+        "customElements",
+        "head",
+        "loader",
+        "a",
+        "Element",
+        "URL",
+        "base",
+        "root",
+        "script"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "ShadyDOM",
+        "customElements",
+        "WebComponents",
+        "polyfillConfig",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "WebComponents",
+              "location": 385
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|WebComponents@385|657"
+        }
+      ]
+    }
+  ],
+  "coverageGaps": [
+    {
+      "name": "URL",
+      "property": "if",
+      "resolvedAs": "function URL() { [native code] }",
+      "isElement": false,
+      "tagName": null,
+      "reason": "URL resolved to function URL() { [native code] }, which has no if property."
+    },
+    {
+      "name": "URL",
+      "property": "URL.if",
+      "resolvedAs": "function URL() { [native code] }",
+      "isElement": false,
+      "tagName": null,
+      "reason": "The read chain URL.if resolves to undefined on function URL() { [native code] }, so the injected shape does not satisfy it."
+    }
+  ],
+  "skippedSupplied": [
+    "ShadyDOM",
+    "WebComponents",
+    "polyfillConfig"
+  ],
+  "errors": [],
+  "necessary": [],
+  "notNecessary": [
+    "customElements",
+    "head",
+    "loader",
+    "a",
+    "Element",
+    "URL",
+    "base",
+    "root",
+    "script",
+    "bundle"
+  ],
+  "chain": [],
+  "chainLength": 0,
+  "sinks": [
+    "SINK-TO-SCRIPT-SRC"
+  ],
+  "verdict": "no-chain",
+  "verdictReason": "No property in the candidate set was necessary for the recorded sink flow.",
+  "shapes": {}
+}

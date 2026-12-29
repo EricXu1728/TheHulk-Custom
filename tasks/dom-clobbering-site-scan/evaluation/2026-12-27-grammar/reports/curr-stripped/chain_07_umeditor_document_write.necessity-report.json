@@ -1,0 +1,423 @@
+{
+  "fixture": "http://127.0.0.1:34809/chain_07_umeditor_document_write.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "UMEDITOR_HOME_URL"
+      ],
+      "flows": []
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar",
+        "below",
+        "clobbered",
+        "write",
+        "toolbar",
+        "origin",
+        "assets"
+      ],
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar",
+        "write"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOCUMENT-WRITE",
+          "reads": [
+            {
+              "name": "UMEDITOR_HOME_URL",
+              "location": 57
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+        }
+      ]
+    }
+  ],
+  "ablations": [
+    {
+      "removed": "UMEDITOR_HOME_URL",
+      "injected": [
+        "UMEDITOR_CONFIG",
+        "editorToolbar",
+        "below",
+        "clobbered",
+        "write",
+        "toolbar",
+        "origin",
+        "assets"
+      ],
+      "flowCount": 0,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+      ],
+      "necessary": true,
+      "observed": [
+        "UMEDITOR_HOME_URL"
+      ],
+      "flows": []
+    },
+    {
+      "removed": "UMEDITOR_CONFIG",
+      "injected": [
+        "UMEDITOR_HOME_URL",
+        "editorToolbar",
+        "below",
+        "clobbered",
+        "write",
+        "toolbar",
+        "origin",
+        "assets"
+      ],
+      "flowCount": 0,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+      ],
+      "necessary": true,
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG"
+      ],
+      "flows": []
+    },
+    {
+      "removed": "editorToolbar",
+      "injected": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "below",
+        "clobbered",
+        "write",
+        "toolbar",
+        "origin",
+        "assets"
+      ],
+      "flowCount": 0,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [],
+      "lostSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+      ],
+      "necessary": true,
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar"
+      ],
+      "flows": []
+    },
+    {
+      "removed": "below",
+      "injected": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar",
+        "clobbered",
+        "write",
+        "toolbar",
+        "origin",
+        "assets"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar",
+        "write"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOCUMENT-WRITE",
+          "reads": [
+            {
+              "name": "UMEDITOR_HOME_URL",
+              "location": 57
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+        }
+      ]
+    },
+    {
+      "removed": "clobbered",
+      "injected": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar",
+        "below",
+        "write",
+        "toolbar",
+        "origin",
+        "assets"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar",
+        "write"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOCUMENT-WRITE",
+          "reads": [
+            {
+              "name": "UMEDITOR_HOME_URL",
+              "location": 57
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+        }
+      ]
+    },
+    {
+      "removed": "write",
+      "injected": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar",
+        "below",
+        "clobbered",
+        "toolbar",
+        "origin",
+        "assets"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOCUMENT-WRITE",
+          "reads": [
+            {
+              "name": "UMEDITOR_HOME_URL",
+              "location": 57
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+        }
+      ]
+    },
+    {
+      "removed": "toolbar",
+      "injected": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar",
+        "below",
+        "clobbered",
+        "write",
+        "origin",
+        "assets"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar",
+        "write"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOCUMENT-WRITE",
+          "reads": [
+            {
+              "name": "UMEDITOR_HOME_URL",
+              "location": 57
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+        }
+      ]
+    },
+    {
+      "removed": "origin",
+      "injected": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar",
+        "below",
+        "clobbered",
+        "write",
+        "toolbar",
+        "assets"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar",
+        "write"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOCUMENT-WRITE",
+          "reads": [
+            {
+              "name": "UMEDITOR_HOME_URL",
+              "location": 57
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+        }
+      ]
+    },
+    {
+      "removed": "assets",
+      "injected": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar",
+        "below",
+        "clobbered",
+        "write",
+        "toolbar",
+        "origin"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "UMEDITOR_HOME_URL",
+        "UMEDITOR_CONFIG",
+        "editorToolbar",
+        "write"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-DOCUMENT-WRITE",
+          "reads": [
+            {
+              "name": "UMEDITOR_HOME_URL",
+              "location": 57
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-DOCUMENT-WRITE|UMEDITOR_HOME_URL@57|369"
+        }
+      ]
+    }
+  ],
+  "coverageGaps": [
+    {
+      "name": "toolbar",
+      "property": "js",
+      "resolvedAs": "[object BarProp]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "toolbar resolved to [object BarProp], which has no js property."
+    },
+    {
+      "name": "toolbar",
+      "property": "toolbar.js",
+      "resolvedAs": "[object BarProp]",
+      "isElement": false,
+      "tagName": null,
+      "reason": "The read chain toolbar.js resolves to undefined on [object BarProp], so the injected shape does not satisfy it."
+    },
+    {
+      "name": "origin",
+      "property": "var",
+      "resolvedAs": "http://127.0.0.1:34809",
+      "isElement": false,
+      "tagName": null,
+      "reason": "origin resolved to http://127.0.0.1:34809, which has no var property."
+    },
+    {
+      "name": "origin",
+      "property": "origin.var",
+      "resolvedAs": "http://127.0.0.1:34809",
+      "isElement": false,
+      "tagName": null,
+      "reason": "The read chain origin.var resolves to undefined on http://127.0.0.1:34809, so the injected shape does not satisfy it."
+    }
+  ],
+  "skippedSupplied": [],
+  "errors": [],
+  "necessary": [
+    "UMEDITOR_HOME_URL",
+    "UMEDITOR_CONFIG",
+    "editorToolbar"
+  ],
+  "notNecessary": [
+    "below",
+    "clobbered",
+    "write",
+    "toolbar",
+    "origin",
+    "assets"
+  ],
+  "chain": [
+    {
+      "name": "UMEDITOR_HOME_URL",
+      "location": 57
+    }
+  ],
+  "chainLength": 1,
+  "sinks": [
+    "SINK-TO-DOCUMENT-WRITE"
+  ],
+  "verdict": "single-gadget",
+  "verdictReason": "Only one necessary property (UMEDITOR_HOME_URL); the remaining properties reach unrelated operations or the sink independently.",
+  "shapes": {
+    "UMEDITOR_HOME_URL": "a",
+    "UMEDITOR_CONFIG": "form",
+    "editorToolbar": "a"
+  }
+}

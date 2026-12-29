@@ -1,0 +1,7 @@
+{
+  "verdict": "no-flow",
+  "chain": [],
+  "necessary": [],
+  "shapes": {},
+  "why": "Negative case (TASKS 0.4, sanitized source): the clobbered value passes through a sanitizer that discards it before the sink, so no taint reaches the sink. The read stageC.path is satisfied (no coverage gap), but the sink value is the constant '/safe/', which is untainted. A conclusive negative, not an inconclusive one."
+}

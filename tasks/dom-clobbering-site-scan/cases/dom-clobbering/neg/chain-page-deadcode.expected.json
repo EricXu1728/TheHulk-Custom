@@ -1,0 +1,7 @@
+{
+  "verdict": "no-flow",
+  "chain": [],
+  "necessary": [],
+  "shapes": {},
+  "why": "Negative case (TASKS 0.4, dead code): the gadget exists but its function is never called, so the sink never runs. The read is satisfied (no coverage gap). A conclusive negative about reachability, not the grammar."
+}

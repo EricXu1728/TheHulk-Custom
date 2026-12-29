@@ -1,0 +1,64 @@
+{
+  "fixture": "http://127.0.0.1:43863/chain_09_cusdis_insertadjacenthtml.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "widgetConfig",
+        "commentTemplate",
+        "currentScript"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-INSERTADJACENTHTML",
+          "reads": [
+            {
+              "name": "commentTemplate",
+              "location": 369
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-INSERTADJACENTHTML|commentTemplate@369|473"
+        }
+      ]
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "currentScript",
+        "mode",
+        "clobbered",
+        "present",
+        "verbatim",
+        "dataset",
+        "placeholder",
+        "parsing"
+      ],
+      "observed": [
+        "currentScript"
+      ],
+      "flows": []
+    }
+  ],
+  "ablations": [],
+  "coverageGaps": [
+    {
+      "name": "dataset",
+      "property": "html",
+      "resolvedAs": "[object HTMLElement]",
+      "isElement": true,
+      "tagName": "I",
+      "reason": "html is not a reflected IDL attribute of I, so the candidate grammar cannot supply it."
+    }
+  ],
+  "skippedSupplied": [
+    "widgetConfig",
+    "commentTemplate"
+  ],
+  "errors": [],
+  "verdict": "no-flow",
+  "verdictReason": "No sink flow was recorded, and 1 read(s) the candidate grammar cannot satisfy: dataset.html.",
+  "shapes": {}
+}

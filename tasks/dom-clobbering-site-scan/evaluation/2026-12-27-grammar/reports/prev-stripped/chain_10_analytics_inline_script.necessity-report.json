@@ -1,0 +1,37 @@
+{
+  "fixture": "http://127.0.0.1:45459/chain_10_analytics_inline_script.html",
+  "candidateGrammar": "anchor(id,name,href)",
+  "rounds": [
+    {
+      "label": "baseline",
+      "injected": [],
+      "observed": [
+        "currentScript"
+      ],
+      "flows": []
+    },
+    {
+      "label": "full-set",
+      "injected": [
+        "currentScript",
+        "analyticsConfig",
+        "trackerHook",
+        "mode",
+        "clobbered",
+        "present",
+        "dataset"
+      ],
+      "observed": [
+        "currentScript"
+      ],
+      "flows": []
+    }
+  ],
+  "ablations": [],
+  "coverageGaps": [],
+  "skippedSupplied": [],
+  "errors": [],
+  "verdict": "no-flow",
+  "verdictReason": "No sink flow was recorded with the full candidate set injected.",
+  "shapes": {}
+}
