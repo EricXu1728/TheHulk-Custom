@@ -131,9 +131,34 @@ them. The shape choice is recorded per necessary name in `report.shapes`.
         keep reflected IDL reads (`href`, `protocol`, `dataset`, …) on the anchor
         shape; only non-reflected reads escalate to a form. Mixed reads emit both
         an anchor and a form.
-- [ ] `<img name="currentScript">` (the webpack/mavo/mathjax primitive).
-      - Not yet a distinct shape; `currentScript` reads still fall back to the
-        anchor. Deferred to 0.3 if a `pos/` case needs it.
+- [x] `<img name="currentScript">` (the webpack/mavo/mathjax primitive).
+      - Landed. `candidateFor` emits a single `<img name=N src=… data-…>` for a
+        `document`-rooted name whose read is a *value* read (`needsImgShape`),
+        and two carriers when any read chain ends in `length` (the collection
+        shape, chain_08). What was missing was **candidate seeding**: the name
+        never entered the candidate pool, so the shape was never selected. The
+        pool now has a third source, `documentRootedValueNames(pageSource)`,
+        alongside `baseline.observed` and `sourceNames`. `sourceReadNames`
+        misses document-rooted reads because the read's base is the host object
+        `document` and a local alias (`var cs = document.currentScript`) shadows
+        the name.
+      - **Method calls are excluded** (`documentRootedValueNames`): a name read
+        only through `document.X(...)` is an IDL method, and an element sharing
+        its name shadows the method — `var script =
+        document.createElement("script")` then throws `is not a function` and
+        the rest of the page never runs. Without this filter the first attempt
+        injected `<img name="createElement">` into *every* fixture that called
+        `document.createElement`, and the whole case suite collapsed to
+        `no-flow` (the window sources still recorded, but `clobberableSinks`
+        was empty). The runtime draws the same line (`isFunction(val)` in
+        `taint-sources.js`).
+      - Verified by `cases/dom-clobbering/pos/chain-page-currentscript.html`:
+        verdict `chain`, `shapes: {currentScript: img, stageB: form, stageC:
+        form}`, `currentScript` NECESSARY (0/1 flows survive its removal), and
+        the carrier is `<img name="currentScript" src=… data-dataset=…
+        data-mode=… data-path=…>`. Offline regression:
+        `test_audit.test_document_rooted_seeding_reaches_candidate_pool` and
+        `test_window_seeded_fixture_still_uses_forms`.
 - [x] `<img name="scripts">` for `document.scripts[len-1].src`.
       - Done via the two-carrier emission in `candidateFor`. `document.scripts`
         resolves through the document's *named element collection* only when
@@ -150,8 +175,18 @@ them. The shape choice is recorded per necessary name in `report.shapes`.
         script with `src=""`). chain_08 moved `no-flow` → `single-gadget` with a
         real flow (`SOURCE-FROM-WINDOW → SINK-TO-FUNCTION`, `seaInline`
         necessary).
-- [ ] `cid:` opaque scheme for the `innerHTML` quote-breakout case.
-      - Deferred; no `pos/` case exercises it yet.
+- [x] `cid:` opaque scheme for the `innerHTML` quote-breakout case.
+      - Landed as a case, not as a new emitter: `cid:` is a *carrier value*
+        concern, and the scanner's carrier value is `candidateHref`. The case
+        `cases/dom-clobbering/pos/chain-page-cid-breakout.html` exercises the
+        shape it was written for — a sink value that must survive an
+        *attribute-value* context (`innerHTML` writing a `src="…"` attribute) —
+        and records verdict `chain` with `stageA, stageB, stageC` all necessary
+        (`shapes: {stageA/B/C: form}`), chain order `stageC@121 → stageA@161 →
+        stageB@225`. The quote semantics of the `cid:` scheme itself are the
+        fixture payload's concern and are recorded as a design note in the
+        expectation, not as a scanner claim. A distinct `cid:` emitter remains
+        unimplemented; no case needs one yet.
 
 **Cross-origin candidate carrier.** The synthesized carriers point at
 `candidateHref`, which defaults to `baseUrl.href` — the site's own origin.
@@ -206,8 +241,12 @@ last segment of the chain group. The previous `rest[0]`-only logic added
       - The form shape (single-form `a.b` clobbering) is exercised by every
         `pos/` case (`shapes: {stageA/B/C: form}`); the `data-*` raw-code carrier
         is exercised by the `eval`/`Function`/`insertAdjacentHTML`/
-        `script.textContent` cases. The `<img name="currentScript">` and `cid:`
-        shapes remain deferred (0.2) — no `pos/` case needs them yet.
+        `script.textContent` cases. The `<img name="currentScript">` shape is
+        exercised by `pos/chain-page-currentscript.html` (`shapes:
+        {currentScript: img}`, the img carrier NECESSARY) and the attribute-value
+        (`cid:`) context by `pos/chain-page-cid-breakout.html`. The two-carrier
+        `<img name="scripts">` collection shape is exercised by the dataset
+        fixture chain_08 (stripped `single-gadget`), not by a `pos/` case.
 - [x] Two- and three-stage gated chains, each stage necessary.
       - Every `pos/` case is a three-stage chain with all three stages
         necessary.
@@ -311,6 +350,17 @@ Each must fail for a *stated* reason.
 
 **Exit criteria for Phase 0:** all `pos/` detected, all `neg/` correctly
 rejected, and the two baseline numbers above recorded.
+
+**Phase 0 decision (2026-12-28): FAIL.** Every mandatory 0.1–0.5 item is
+complete and the case suite is green (18 pass, 0 fail, 1 skip; `tp 10, fp 0,
+fn 0, tn 8`, FPR 0.0 on a denominator of 8). The exit criteria are met on the
+*implementation* question. Phase 0 still fails because the two questions the
+rules refuse to conflate are not both answered: the research benchmark records
+**zero** `chain` verdicts on `data/multi-gadget-chains` (recall 0/10 seeded,
+0/9 stripped) and carries **no independent negatives**, so its FPR is N/A; and
+the only fixtures that satisfy the control-flow definition are synthetic
+(`chain-page-gated.html`), with the gating established by source reading rather
+than by ablation. See [PHASE-0-REVIEW.md §12](evaluation/PHASE-0-REVIEW.md).
     pos/  neg/  mixed/
   attribute-injection/
     pos/  neg/  mixed/

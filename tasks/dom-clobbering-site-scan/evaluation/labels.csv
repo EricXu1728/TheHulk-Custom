@@ -35,3 +35,5 @@ cases,chain-page-unsinked.html,negative,sink not instrumented; the flow reaches 
 cases,chain-page-deadcode.html,negative,dead code; the gadget function is never called so the sink never runs (no-flow),cline
 cases,chain-page-wrongtype.html,negative,wrong element type; the page supplies a span for the name so the read resolves to undefined (no-flow),cline
 cases,chain-page-ordering.html,negative,ordering regression; the page payload lands after the script and collides with the injected shape (single-gadget with a coverage gap),cline
+cases,chain-page-cid-breakout.html,positive,attribute-value context (TASKS 0.2 cid: primitive); three-stage chain whose sink value is concatenated into a src attribute written through innerHTML; every stage necessary (chain),cline
+cases,chain-page-currentscript.html,positive,document-rooted read (TASKS 0.2 img name=currentScript primitive); the first stage is document.currentScript.dataset so the scanner must synthesize the img carrier; every stage necessary (chain),cline

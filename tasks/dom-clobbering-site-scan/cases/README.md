@@ -37,6 +37,8 @@ only when no case fails or errors.
 | `chain-page-insertadjacenthtml.html` | `insertAdjacentHTML` | `chain`, necessary `stageA, stageB, stageC` | **pass** |
 | `chain-page-script-text.html` | `script.textContent` | `chain`, necessary `stageA, stageB, stageC` | **pass** |
 | `chain-page-gated.html` | `script.src` (branch-gated) | `chain`, necessary `stageA, stageB, stageC` | **pass** |
+| `chain-page-cid-breakout.html` | `innerHTML` (attribute-value context) | `chain`, necessary `stageA, stageB, stageC`, shapes `{stageA/B/C: form}`, order `stageC@121 → stageA@161 → stageB@225` | **pass** |
+| `chain-page-currentscript.html` | `script.src` (document-rooted first stage) | `chain`, necessary `stageB, stageC, currentScript`, shapes `{currentScript: img, stageB/B/C: form}`, order `currentScript@113 → stageB@337 → stageC@361` | **pass** |
 
 The first seven record a multi-source regression: each stage's value is
 concatenated into one sink expression, so all three are necessary, but the reads
@@ -47,6 +49,17 @@ each stage's read sits inside a branch opened by the previous stage, so it is a
 positive for the research definition as well as the implementation one. The
 `innerHTML` and `insertAdjacentHTML` cases declare their container `<div>`
 *before* the script, so `getElementById` resolves at sink time.
+
+`chain-page-cid-breakout.html` and `chain-page-currentscript.html` are the two
+TASKS 0.2 primitives. The first exercises a sink value that must survive an
+*attribute-value* context; the second is the first fixture whose **first** stage
+is a *document-rooted* read (`document.currentScript.dataset`), so the scanner
+must seed the name from `documentRootedValueNames` and synthesize the
+`<img name="currentScript" data-mode data-path>` carrier. Its `currentScript`
+link is NECESSARY (removing it leaves 0/1 flows), which is what makes it the
+first case where the img shape is a necessary link rather than only a branch
+gate. Both are multi-source data flows for the gating question: their stageB/
+stageC reads are unconditional.
 
 ### neg/ and mixed/
 
@@ -81,8 +94,8 @@ These eight negatives are the suite's scored negative predictions, so they are
 what makes the false-positive rate computable: the benchmark dataset carries
 positive labels only (`FP/(FP+TN)` has a zero denominator there). Run
 `python3 cases/run-cases.py --suite dom-clobbering --summary <path>` to
-regenerate `cases-summary.json`; the current matrix is `tp 8, fp 0, fn 0, tn 8`,
-**FPR 0.0** (denominator 8, Wilson 95% CI [0.000, 0.324]; n = 16; see
+regenerate `cases-summary.json`; the current matrix is `tp 10, fp 0, fn 0, tn 8`,
+**FPR 0.0** (denominator 8, Wilson 95% CI [0.000, 0.324]; n = 18; see
 [evaluation/2026-12-27-grammar/cases-summary.json](../evaluation/2026-12-27-grammar/cases-summary.json)).
 
 ## Baseline numbers (TASKS 0.5)
@@ -122,5 +135,5 @@ cross-origin, which unblocks the fixtures that gate on
   `<div id="cusdis-comments">` the sink writes into; the rewritten `strip_payload`
   keeps benign container divs, so the re-run records chain_09 as a valid
   `single-gadget` experiment (`commentTemplate` necessary).
-- `cases/run-cases.py --suite dom-clobbering`: 16 pass, 0 fail, 1 skip; FPR 0.0
-  (denominator 8, Wilson 95% CI [0.000, 0.324]; n = 16).
+- `cases/run-cases.py --suite dom-clobbering`: 18 pass, 0 fail, 1 skip; FPR 0.0
+  (denominator 8, Wilson 95% CI [0.000, 0.324]; n = 18).

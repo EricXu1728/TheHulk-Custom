@@ -3,12 +3,13 @@
 **The ten benchmark fixtures have positive design labels only.** Neither
 mode recorded a `chain` verdict, so the benchmark false-positive rate
 `FP/(FP+TN)` has a zero denominator and is unavailable *there*. The case suite
-now supplies the negatives: `cases/dom-clobbering/` holds eight payload-free
-positives (one per clobbering sink plus the branch-gated chain) and eight
+now supplies the negatives: `cases/dom-clobbering/` holds ten payload-free
+positives (one per clobbering sink, the branch-gated chain, the attribute-value
+`cid:` context, and the document-rooted `currentScript` primitive) and eight
 negatives (sanitized source, infeasible branch, unsinked sink, dead code, wrong
 element type, ordering regression, and the two payload-free controls), and
 `cases/run-cases.py --summary` scores them — **FPR 0.0**
-(`tp 8, fp 0, fn 0, tn 8`). The separate retrospective review below still
+(`tp 10, fp 0, fn 0, tn 8`). The separate retrospective review below still
 identifies one false positive against the control-flow definition.
 
 The full Phase 0 completion report — classification definitions, ground-truth
@@ -94,10 +95,13 @@ the case suite test this calculation separately. Every percentage elsewhere
 carries its denominator and a Wilson 95% interval.
 
 Run `python3 -m unittest discover -s evaluation -p 'test_*.py'` from the
-site-scan directory (36 tests). [The audit](test_audit.py) checks the three
+site-scan directory (39 tests). [The audit](test_audit.py) checks the three
 archived summaries against [quality.csv](2026-12-27-grammar/quality.csv), the
 labels, and the [archived checksums](2026-12-27-grammar/provenance.md), and
-asserts the case-suite false-positive rate is non-`None`.
+asserts the case-suite false-positive rate is non-`None`. Two further tests
+exercise the scanner's candidate-seeding rules offline (no browser): the
+document-rooted seeding must reach the candidate pool and produce the img
+carrier, and a window-rooted fixture must keep the form shape.
 
 ## Case-suite results (the only scored negatives)
 
@@ -117,6 +121,8 @@ scan artifact, which carries no expectation).
 | `pos/chain-page-insertadjacenthtml.html` | positive (`chain`) | `chain` | TP |
 | `pos/chain-page-script-text.html` | positive (`chain`) | `chain` | TP |
 | `pos/chain-page-gated.html` | positive (`chain`) | `chain` | TP |
+| `pos/chain-page-cid-breakout.html` | positive (`chain`) | `chain` | TP |
+| `pos/chain-page-currentscript.html` | positive (`chain`) | `chain` | TP |
 | `neg/chain-page-nopayload.html` | negative | `no-chain` | TN |
 | `neg/chain-page-nopayload-reflected.html` | negative | `single-gadget` | TN |
 | `neg/chain-page-sanitized.html` | negative | `no-flow` | TN |
@@ -126,22 +132,26 @@ scan artifact, which carries no expectation).
 | `neg/chain-page-wrongtype.html` | negative | `no-flow` | TN |
 | `neg/chain-page-ordering.html` | negative | `single-gadget` | TN |
 
-Matrix `tp 8, fp 0, fn 0, tn 8`; **false-positive rate 0.0** (denominator 8,
-Wilson 95% CI [0.000, 0.324]), precision 1.0 (denominator 8), recall 1.0
-(denominator 8). The `expected` label comes from the implementation regression
-expectation. The same sixteen records cannot independently validate research
-accuracy. The sample is **n = 16** (8 positives, 8 negatives): the interval is
+Matrix `tp 10, fp 0, fn 0, tn 8`; **false-positive rate 0.0** (denominator 8,
+Wilson 95% CI [0.000, 0.324]), precision 1.0 (denominator 10), recall 1.0
+(denominator 10). The `expected` label comes from the implementation regression
+expectation. The same eighteen records cannot independently validate research
+accuracy. The sample is **n = 18** (10 positives, 8 negatives): the interval is
 narrower than at n = 3 but still does not estimate a population. `chain-page-gated`
 is the first fixture intended to satisfy the *control-flow-dependent* definition
 (its reads are branch-gated), so it is a positive for the research question as
-well as the implementation one; the retrospective review below still counts
-`chain-page-concat.html` as the one false positive for gated reachability.
+well as the implementation one; `chain-page-currentscript` is the first whose
+*first* stage is document-rooted, so it is a positive for the grammar question
+(the `<img name="currentScript">` carrier is synthesized and necessary) but a
+multi-source data flow for the gating question. The retrospective review below
+still counts `chain-page-concat.html` as the one false positive for gated
+reachability.
 
 ## Coverage across the roadmap
 
 | Vulnerability class | Reviewed positives | Reviewed negatives | Unknowns | Available reports | Status |
 | --- | ---: | ---: | ---: | --- | --- |
-| DOM clobbering chains | 18 | 8 | 0 | seeded + stripped + cases (2026-12-27) | partial (benchmark negatives still absent) |
+| DOM clobbering chains | 20 | 8 | 0 | seeded + stripped + cases (2026-12-27/28) | partial (benchmark negatives still absent) |
 | Prototype pollution | 0 | 0 | 0 | — | unevaluated |
 | Script gadgets | 0 | 0 | 0 | — | unevaluated (SINK-TO-EVAL / SINK-TO-FUNCTION instrumented, no cases) |
 | HTML attribute injection | 0 | 0 | 0 | — | unevaluated |

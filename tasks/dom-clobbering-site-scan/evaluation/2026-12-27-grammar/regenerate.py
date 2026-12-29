@@ -26,7 +26,7 @@ def verify(root):
         digest, name = line.split('  ', 1)
         pins[name] = digest
     actual = {p.relative_to(root).as_posix() for p in (root / 'reports').rglob('*.json')}
-    if actual != {n for n in pins if n.startswith('reports/')} or len(actual) != 67:
+    if actual != {n for n in pins if n.startswith('reports/')} or len(actual) != 70:
         raise ValueError('Archived report inventory changed')
     for name, expected in pins.items():
         if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected:

@@ -397,8 +397,13 @@ no-chain 10, no-flow 0` with **14/14 baseline-to-full-set flows**
   same-id `<form id=N>` (collection named access), `dataset.*` reads become an
   `<i id=N data-leaf>` carrier, and `document`-rooted names read as a collection
   (a `.length` chain) become **two** `<img name=N>` carriers so the last member's
-  `.src` is the carrier's. Still not synthesized: `<img name="currentScript">`
-  and the `cid:` scheme.
+  `.src` is the carrier's. A `document`-rooted name read as a *value*
+  (`document.currentScript`) becomes a **single** `<img name=N src=… data-…>`
+  carrier — the webpack/mavo/mathjax primitive — and the candidate pool is
+  seeded from `documentRootedValueNames` so the shape is actually selected.
+  Method calls are excluded: an element named `createElement` shadows the IDL
+  method and stops the page before its sink. Still not synthesized: the `cid:`
+  *emitter* (the attribute-value context is exercised through `candidateHref`).
 - `strip_payload` removes the clobbering gadgets between `<body>` and the first
   `<script>` but keeps comments and benign containers, so application scaffolding
   the sink needs (chain_09's `<div id="cusdis-comments">`) survives. The earlier
@@ -422,25 +427,28 @@ The [scorecard](evaluation/scorecard.md) separates raw verdicts, coverage gaps,
 inconclusive rows and retrospective controls. Neither ten-page benchmark
 recorded a chain, and the benchmark dataset carries positive labels only, so
 `FP/(FP+TN)` has a zero denominator there. The **case suite** now supplies the
-negatives: `cases/dom-clobbering/` holds eight payload-free positives (one per
-clobbering sink plus the branch-gated chain) and eight negatives, and
+negatives: `cases/dom-clobbering/` holds ten payload-free positives (one per
+clobbering sink, the branch-gated chain, the attribute-value `cid:` context, and
+the document-rooted `currentScript` primitive) and eight negatives, and
 `cases/run-cases.py --summary` emits
 `evaluation/2026-12-27-grammar/cases-summary.json` with the confusion matrix
-(`tp 8, fp 0, fn 0, tn 8`) and a **false-positive rate of 0.0** (denominator 8,
-Wilson 95% CI [0.000, 0.324]; n = 16, so the rate does not estimate a
+(`tp 10, fp 0, fn 0, tn 8`) and a **false-positive rate of 0.0** (denominator 8,
+Wilson 95% CI [0.000, 0.324]; n = 18, so the rate does not estimate a
 population). The offline tests
-(`python3 -m unittest discover -s evaluation -p 'test_*.py'`, 36 tests)
-cover reporting, archived evidence, the Wilson intervals, and the assertion
-that the case-suite FPR is computable.
+(`python3 -m unittest discover -s evaluation -p 'test_*.py'`, 39 tests)
+cover reporting, archived evidence, the Wilson intervals, the assertion
+that the case-suite FPR is computable, and the candidate-seeding rules
+(document-rooted names reach the pool and produce the img carrier; a
+window-rooted fixture keeps the form shape).
 
 The full Phase 0 completion report — classification definitions, ground-truth
 methodology, confusion matrices, FP/FN analysis, validity determinations,
 regression analysis, and the pass/fail decision — is in
 [PHASE-0-REVIEW.md](evaluation/PHASE-0-REVIEW.md). **Decision: fail.** The
 implementation behaves as programmed, but ground-truth accuracy and research
-support remain unresolved: no dataset fixture reaches `chain`, and the one
-synthetic `chain` verdict (`chain-page-concat.html`) is a multi-source data
-flow with unconditional reads, not a control-flow-dependent chain.
+support remain unresolved: no dataset fixture reaches `chain`, and nine of the
+ten synthetic `chain` verdicts are multi-source data flows with unconditional
+reads, not control-flow-dependent chains.
 
 **Seeded-mode regression fixed.** The cross-origin run had dropped chain_02/09/10
 to `no-flow` (10/14 flows) because those fixtures supply `currentScript` as

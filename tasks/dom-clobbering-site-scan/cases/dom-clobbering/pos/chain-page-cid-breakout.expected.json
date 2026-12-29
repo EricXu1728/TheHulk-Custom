@@ -1,0 +1,7 @@
+{
+  "verdict": "chain",
+  "chain": ["stageC", "stageA", "stageB"],
+  "necessary": ["stageA", "stageB", "stageC"],
+  "shapes": {"stageA": "form", "stageB": "form", "stageC": "form"},
+  "why": "Positive case (TASKS 0.2, the `cid:` opaque-scheme / attribute-value context): a payload-free three-stage chain whose sink value is concatenated into a `src=\"...\"` attribute of markup written through innerHTML. stageA/stageB gate on truthiness and supply operands; stageC.payload is read through a non-reflected property, so the shape-selecting grammar answers it with a single <form id=N> per stage and every stage is necessary. The quote-breakout semantics of the `cid:` carrier are the fixture's own payload's concern and are recorded here as a design note, not as a scanner claim: what this case verifies is that a value reaching an *attribute-value* context is still recorded as a flow and that all three stages are necessary. The recorded chain order (stageC, stageA, stageB) is the instrumented source order of the sink-value taint reads, not the gate order — the gates are read first but the `+` operator's taint propagation records the operand reads in source-location order. Under the separate control-flow definition this is a multi-source data flow (the reads are unconditional), so it is a false positive for gated reachability, exactly as chain-page-concat.html is."
+}

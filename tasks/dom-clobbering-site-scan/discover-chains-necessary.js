@@ -297,8 +297,29 @@ function documentRootedNames(source) {
   return names;
 }
 
-function needsImgShape(name) {
-  return documentRootedNames(pageSource).has(name);
+// The document-rooted names whose read is a *value* read rather than a method
+// call. `document.currentScript` and `document.scripts` are properties of the
+// document an element in its named collection answers; `document.createElement`
+// and `document.querySelector` are IDL *methods*, and an element sharing their
+// name shadows the method — `var script = document.createElement("script")`
+// then throws `is not a function` and the rest of the page never runs. The
+// runtime draws the same line (`isFunction(val)` in taint-sources.js), so the
+// candidate seeding must too: a name read only through `document.X(...)` is not
+// a clobberable value and gets no carrier.
+function documentRootedValueNames(source) {
+  const names = documentRootedNames(source);
+  if (!source || !names.size) return names;
+  const code = source.replace(/<!--[\s\S]*?-->/g, " ");
+  const called = new Set();
+  // Any `document.X(` / `<docAlias>.X(` occurrence marks X as a method.
+  const callPattern = /\b([A-Za-z_$][\w$]*)\s*\.\s*([A-Za-z_$][\w$]*)\s*\(/g;
+  let match;
+  while ((match = callPattern.exec(code)) !== null) called.add(match[2]);
+  return new Set([...names].filter(name => !called.has(name)));
+}
+
+function needsImgShape(name, source = pageSource) {
+  return documentRootedNames(source).has(name);
 }
 
 function formFor(name, chains) {
@@ -342,7 +363,7 @@ function formFor(name, chains) {
   return parts.join("\n");
 }
 
-function candidateFor(name, readInfo) {
+function candidateFor(name, readInfo, source = pageSource) {
   const reads = (readInfo && readInfo.reads) || {};
   const chains = (readInfo && readInfo.chains) || {};
   const props = reads[name] || [];
@@ -375,7 +396,7 @@ function candidateFor(name, readInfo) {
   // A collection read is recognised by a `.length` chain on the name (the page
   // indexes `scripts[scripts.length - 1]`); `currentScript` is never read with
   // `.length`, so it keeps the single-carrier shape.
-  if (needsImgShape(name)) {
+  if (needsImgShape(name, source)) {
     const dataAttrs = nameChains
       .filter(chain => chain.split(".").includes("dataset"))
       .map(chain => {
@@ -719,7 +740,7 @@ async function main() {
   report.rounds.push({ label: "baseline", injected: [], observed: baseline.observed, flows: baselineFlows });
   console.log(`[baseline] observed=${JSON.stringify(baseline.observed)} flows=${baselineFlows.length}`);
 
-  // Candidate set: every named property the page reads. Two sources feed it:
+  // Candidate set: every named property the page reads. Three sources feed it:
   //
   //   1. The baseline's observed window/document reads. These are the reads the
   //      runtime actually recorded with zero injected markup.
@@ -729,6 +750,19 @@ async function main() {
   //      records *no* window-property source at baseline, because the default
   //      is an object literal, not a clobberable element. Without the source
   //      pass the candidate set would be empty and nothing would be injected.
+  //   3. The names the page reads *through `document`* (`document.currentScript`,
+  //      `document.scripts`, or through a `var doc = document` alias). These are
+  //      the document-rooted clobbering primitives: the named element collection
+  //      answers them, not a window global. `sourceReadNames` misses them (the
+  //      read's base is the host object `document`, and a local alias like
+  //      `var cs = document.currentScript` shadows the name), so a payload-free
+  //      fixture that reads only `document.currentScript` would never seed the
+  //      name and the img carrier would never be synthesized. `documentRootedNames`
+  //      already computes this set for shape selection; seeding candidates from
+  //      it is what makes the `<img name="currentScript">` primitive reachable
+  //      without the fixture shipping its own payload. Method calls are
+  //      excluded (`documentRootedValueNames`): an element named
+  //      `createElement` shadows the IDL method and breaks the page.
   //
   // Names the page already supplies in its own markup are excluded: injecting a
   // shape for a name the fixture defines itself would displace that shape,
@@ -737,7 +771,8 @@ async function main() {
   const sourceNames = pageSource
     ? Object.keys(propertyReads(pageSource, sourceReadNames(pageSource)).reads)
     : [];
-  const candidatePool = [...new Set([...baseline.observed, ...sourceNames])]
+  const documentRooted = pageSource ? [...documentRootedValueNames(pageSource)] : [];
+  const candidatePool = [...new Set([...baseline.observed, ...sourceNames, ...documentRooted])]
     .filter(name => identifier.test(name));
   const candidates = candidatePool.filter(name => !supplied.has(name));
   report.skippedSupplied = candidatePool.filter(name => supplied.has(name));
@@ -855,7 +890,22 @@ async function main() {
   console.log(`Markup: ${markupPath}`);
 }
 
-main().catch(error => {
-  console.error(error.stack || error.message);
-  process.exitCode = 1;
-});
+// Exported for the offline regression tests (evaluation/test_audit.py), which
+// exercise the candidate-seeding rules without a browser. Guarded so a normal
+// scan still runs main() unconditionally.
+module.exports = {
+  namesSuppliedByPage,
+  sourceReadNames,
+  documentRootedNames,
+  documentRootedValueNames,
+  propertyReads,
+  candidateFor,
+  needsImgShape
+};
+
+if (require.main === module) {
+  main().catch(error => {
+    console.error(error.stack || error.message);
+    process.exitCode = 1;
+  });
+}

@@ -16,7 +16,8 @@ ericx). Source revision and runtime versions unverified. Checksums use SHA-256.
 | `seeded-summary.json` | `/tmp/bench-seeded-fixed/necessity-summary.json` | `89b356a4426b1d733206fb637b8e390a1b8d8dd3c250520b6cdffd306698efd9` |
 | `seeded-summary.prev.json` | `/tmp/bench-seeded-xorigin/necessity-summary.json` | `82531a8995ca2991612f41ada4da9c5ccef1636ec4a8ad4020b9f3b8eabce673` |
 | `stripped-summary.json` | `/tmp/bench-stripped-xorigin/necessity-summary.json` | `946fb5f826e8ad1ab82642c0b0f69132ee6e643733d87882782d33d7de1260fe` |
-| `cases-summary.json` | `reports/curr-cases/cases-summary.json` | `b45ff1027718428c6698f445919a4ce6830f9f96f27e530fcd876bf5e0736de4` |
+| `cases-summary.json` | `reports/curr-cases/cases-summary.json` | `584549130ed8f9291e390fbb17068fa1c58d11fc31ac2ca3a0391f8f59dc623c` |
+| `reports/prev-stripped/chain_09_cusdis_insertadjacenthtml.invalid-877d877.json` | `git blob 877d877, path reports/curr-stripped/chain_09_cusdis_insertadjacenthtml.necessity-report.json` | `aa23df023a2c897826a441feaa75a2dfa08668d7a2a90daea06091c3c517e8aa` |
 
 The listed hashes match the archived files and the source copies at review time.
 The previous table pointed at the earlier concat run. The current report
@@ -70,8 +71,40 @@ Detailed reports are in `reports/`.
   rewritten `strip_payload` walks the payload region and drops only the
   `<img|form|a>` gadgets carrying `name=`/`id=`, keeping comments and benign
   containers, so the re-run records chain_09 as a **valid** `single-gadget`
-  experiment (`commentTemplate` necessary); the superseded invalid run is
-  preserved under `reports/prev-stripped/`.
+  experiment (`commentTemplate` necessary).
+- **The three distinct stripped chain_09 runs (provenance repair).** The
+  archive previously held two of them and the `invalid` verdict pointed at a
+  report that existed only in git history:
+  - `40e068…` — `reports/prev-stripped/chain_09_cusdis_insertadjacenthtml.necessity-report.json`,
+    pinned by `quality.prev.csv`. Verdict `no-flow` with 4 coverage gaps
+    (`dataset.embed/host` and their nested forms): an *earlier* run whose
+    pre-fix `strip_payload` still removed the `dataset`-carrying region.
+    Valid experiment, inconclusive verdict.
+  - `aa23df…` — the run `quality.csv` at commit `877d877` pinned as
+    `invalid`. Verdict `no-flow`, 0 coverage gaps, `ablations: []`: a
+    *complete* experiment whose sink container `<div id="cusdis-comments">`
+    the old `strip_payload` had deleted, so `isDOMElement(base)` failed and
+    no flow could record. The `invalid` label was **not** in the report —
+    it came from a hardcoded `validity(mode, fixture)` rule in
+    `regenerate.py` at `877d877`. The report was overwritten in the working
+    tree at `e5fcd18` and recoverable only from git. **Validity decision:
+    invalid** — the experiment's conditions removed a required component
+    (the sink's base element), per the classification table in
+    PHASE-0-REVIEW.md §2. It is now archived with its original bytes as
+    `reports/prev-stripped/chain_09_cusdis_insertadjacenthtml.invalid-877d877.json`
+    (SHA-256 `aa23df02…e8aa` in the table above and in `archive.sha256`),
+    excluded from both scored matrices by the `invalid` classification.
+  - `d9cefe…` — `reports/curr-stripped/chain_09_cusdis_insertadjacenthtml.necessity-report.json`,
+    pinned by `quality.csv`. The post-fix re-run: valid `single-gadget` with
+    `commentTemplate` necessary. This is the scored stripped record.
+  `e5fcd18` replaced the hardcoded rule with `r.get('validity', 'valid')`,
+  so validity is now a property of the archived report; the recovered
+  `aa23df` report carries no `validity` field and is excluded from scoring
+  by provenance (it sits outside the scored run directories and is not
+  globbed by `quality()`), with its invalid status recorded here and in
+  PHASE-0-REVIEW.md §8. `quality.prev.csv` pins `40e068`, not `aa23df`;
+  the comparison tables in PHASE-0-REVIEW.md reference the correct run
+  identifiers throughout.
 - **Concat acceptance run** (`chain-page-concat.necessity-report.json`):
   `scan-necessary.sh http://127.0.0.1:8124/chain-page-concat.html 8899`,
   proxy on 8899, tests served on 8124 (`python3 -m http.server` from
@@ -80,17 +113,28 @@ Detailed reports are in `reports/`.
   sink `SINK-TO-SCRIPT-SRC`, `shapes: {stageA: form, stageB: form, stageC: form}`.
 - **Case suite, cross-origin** (`cases-summary.json`):
   `cases/run-cases.py --suite dom-clobbering --summary …`, proxy on 8899.
-  16 cases scored (8 positives — `chain-page-concat` plus one per clobbering
+  18 cases scored (10 positives — `chain-page-concat` plus one per clobbering
   sink (`eval`, `new Function`, `innerHTML`, `document.write`,
-  `insertAdjacentHTML`, `script.textContent`) and the branch-gated
-  `chain-page-gated`, all `chain`; 8 negatives — `chain-page-nopayload`
-  `no-chain`, `chain-page-nopayload-reflected` `single-gadget`, and
-  `chain-page-{sanitized,infeasible,unsinked,deadcode,wrongtype}` `no-flow`,
-  `chain-page-ordering` `single-gadget`), 1 skipped (the
+  `insertAdjacentHTML`, `script.textContent`), the branch-gated
+  `chain-page-gated`, the attribute-value `chain-page-cid-breakout`, and the
+  document-rooted `chain-page-currentscript`, all `chain`; 8 negatives —
+  `chain-page-nopayload` `no-chain`, `chain-page-nopayload-reflected`
+  `single-gadget`, and `chain-page-{sanitized,infeasible,unsinked,deadcode,
+  wrongtype}` `no-flow`, `chain-page-ordering` `single-gadget`), 1 skipped (the
   `necessary-chain-markup.html` artifact, no `.expected.json`). Confusion matrix
-  `tp 8, fp 0, fn 0, tn 8`; **false-positive rate 0.0** (denominator 8, Wilson
+  `tp 10, fp 0, fn 0, tn 8`; **false-positive rate 0.0** (denominator 8, Wilson
   95% CI [0.000, 0.324]). This is the only scored source of negatives — the
   benchmark dataset carries positive labels only, so its FPR denominator is zero.
+- **Document-rooted seeding run (2026-12-28).** The `reports/curr-cases/`
+  reports and `cases-summary.json` are from the run *after* the
+  `documentRootedValueNames` method filter landed. The intermediate run
+  (unfiltered `documentRootedNames`) is **not** archived: it is a superseded
+  measurement of a known-bad scanner state, recorded here and in
+  [PHASE-0-REVIEW.md §9](../PHASE-0-REVIEW.md) rather than as a report, because
+  its verdicts (`no-flow` on every `document.createElement` fixture) describe
+  markup the scanner no longer emits. Both new fixtures were scanned twice:
+  the first scan (before the filter) recorded `no-flow` with 0 gaps, the second
+  (after) recorded `chain` with the img carrier necessary.
 - **Stripped benchmark, pre-local-filter** (`stripped-summary.pre-localfilter.json`):
   `necessity-benchmark.py --mode stripped --output-dir /tmp/bench-stripped-new`,
   proxy on 8899. Tally `chain 0, single-gadget 3, no-chain 0, no-flow 7`

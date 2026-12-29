@@ -3,7 +3,7 @@
     "counts": {
       "inconclusive": 0,
       "invalid": 0,
-      "scored": 16,
+      "scored": 18,
       "unscored": 0
     },
     "duplicates": [],
@@ -19,21 +19,21 @@
       "fn": 0,
       "fp": 0,
       "tn": 8,
-      "tp": 8
+      "tp": 10
     },
     "precision": 1.0,
     "precision_ci95": [
-      0.6755843804891231,
+      0.7224598312333834,
       1.0
     ],
-    "precision_denominator": 8,
+    "precision_denominator": 10,
     "recall": 1.0,
     "recall_ci95": [
-      0.6755843804891231,
+      0.7224598312333834,
       1.0
     ],
-    "recall_denominator": 8,
-    "scored_total": 16
+    "recall_denominator": 10,
+    "scored_total": 18
   },
   "seeded": {
     "counts": {

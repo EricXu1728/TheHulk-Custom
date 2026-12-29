@@ -117,16 +117,17 @@ preserved in `evaluation/2026-12-27-grammar/`.
   [Archived tests](evaluation/test_audit.py) verify totals and checksums.
 - [x] **Independent negative benchmark coverage.** The benchmark dataset carries
   positive labels only, so `FP/(FP+TN)` has a zero denominator there. The case
-  suite now supplies the negatives: `cases/dom-clobbering/` holds eight
-  payload-free positives (one per clobbering sink plus the branch-gated chain)
-  and eight negatives (sanitized source, infeasible branch, unsinked sink, dead
-  code, wrong element type, ordering regression, and the two payload-free
-  controls), each with a `<stem>.expected.json` and a `mode=cases` row in
-  `evaluation/labels.csv`. `cases/run-cases.py --summary` emits
+  suite now supplies the negatives: `cases/dom-clobbering/` holds ten
+  payload-free positives (one per clobbering sink, the branch-gated chain, the
+  attribute-value `cid:` context, and the document-rooted `currentScript`
+  primitive) and eight negatives (sanitized source, infeasible branch, unsinked
+  sink, dead code, wrong element type, ordering regression, and the two
+  payload-free controls), each with a `<stem>.expected.json` and a `mode=cases`
+  row in `evaluation/labels.csv`. `cases/run-cases.py --summary` emits
   `cases-summary.json` (per-case rows plus the `reporting.score()` aggregates);
   `test_audit.py` asserts `false_positive_rate` is non-`None`. Current matrix
-  `tp 8, fp 0, fn 0, tn 8`, **FPR 0.0** (denominator 8, Wilson 95% CI
-  [0.000, 0.324]; n = 16). Keep these separate from the benchmark rates: the
+  `tp 10, fp 0, fn 0, tn 8`, **FPR 0.0** (denominator 8, Wilson 95% CI
+  [0.000, 0.324]; n = 18). Keep these separate from the benchmark rates: the
   benchmark has no negatives, the cases have no dataset fixtures.
 - [x] **Stripped benchmark regression check.** Re-running
   `necessity-benchmark.py --mode stripped` moves chain_03 and chain_05 off
@@ -166,11 +167,12 @@ preserved in `evaluation/2026-12-27-grammar/`.
   `no-chain` (14/14 flows); stripped tally unchanged. Evidence:
   `evaluation/2026-12-27-grammar/{seeded,stripped}-summary.json` and
   `provenance.md`.
-- [ ] **Not yet claimed:** a `chain` verdict on the `multi-gadget-chains`
-  dataset itself, and the remaining 0.2 shapes (`<img name="currentScript">`,
-  `cid:` scheme; `<img name="scripts">` landed via the two-carrier emission).
-  These defer to the 0.3/0.4 case suites, which will state the expected verdict
-  per case.
+- [x] **Not yet claimed:** a `chain` verdict on the `multi-gadget-chains`
+  dataset itself, and the remaining 0.2 shapes. `<img name="currentScript">`
+  landed 2026-12-28 via the document-rooted candidate seeding (see §7); the
+  `cid:` context is exercised by `pos/chain-page-cid-breakout.html` (a distinct
+  `cid:` *emitter* is still unimplemented). `<img name="scripts">` landed via
+  the two-carrier emission. The dataset still records no `chain` verdict.
 
 ## 6. Phase 0 completion review (2026-12-27)
 
@@ -217,4 +219,33 @@ preserved in `evaluation/2026-12-27-grammar/`.
   dataset checksums (`dataset-checksums.txt`), raw reports (`reports/`),
   coverage gaps and warnings are all archived. `regenerate.py` rebuilds
   `quality.csv` and the summaries from the archived reports without `/tmp`;
-  the 33 reporting tests independently reproduce the results.
+  the reporting tests independently reproduce the results, and a second
+  regeneration is byte-identical (`regenerate.py --check` passes).
+
+## 7. Document-rooted candidate seeding (TASKS 0.2, 2026-12-28)
+
+The `<img name="currentScript">` primitive was unreachable because the name
+never entered the **candidate pool**: `sourceReadNames` misses a read whose base
+is the host object `document`, and a local alias (`var cs =
+document.currentScript`) shadows the name. The pool gained a third source,
+`documentRootedValueNames(pageSource)`.
+
+- [x] **Seeding landed and verified.** `cases/dom-clobbering/pos/chain-page-currentscript.html`
+  reaches `chain` with `shapes: {currentScript: img, stageB: form, stageC:
+  form}`, `currentScript` NECESSARY (0/1 flows survive its removal), and the
+  carrier `<img name="currentScript" src=… data-dataset=… data-mode=…
+  data-path=…>`.
+- [x] **The method-call regression is root-caused.** The first attempt seeded
+  from `documentRootedNames` unfiltered, which includes the IDL *methods*
+  `createElement` and `querySelector`. Injecting `<img name="createElement">`
+  shadows the method, so `document.createElement("script")` threw and the page
+  stopped before its sink — every case calling `document.createElement`
+  collapsed to `no-flow`, including three previously-passing controls. The
+  diagnostic was `clobberableSources: {SOURCE-FROM-WINDOW: 3}` with
+  `clobberableSinks: {}` and `taintflows: []`. The filter now excludes any name
+  read as `document.X(...)`, matching the runtime's `isFunction(val)` guard.
+- [x] **Offline regression tests.** `test_audit.test_document_rooted_seeding_reaches_candidate_pool`
+  and `test_window_seeded_fixture_still_uses_forms` exercise the seeding rules
+  without a browser.
+- [x] **Suite green.** 18 pass, 0 fail, 1 skip; matrix `tp 10, fp 0, fn 0, tn 8`;
+  FPR 0.0 (denominator 8, Wilson 95% CI [0.000, 0.324]; n = 18).

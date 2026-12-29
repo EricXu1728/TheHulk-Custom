@@ -1,5 +1,5 @@
 {
-  "fixture": "http://127.0.0.1:44185/dom-clobbering__chain-page-gated.html",
+  "fixture": "http://127.0.0.1:34119/dom-clobbering__chain-page-gated.html",
   "candidateGrammar": "anchor(id,name,href)",
   "rounds": [
     {
@@ -17,7 +17,8 @@
       "injected": [
         "stageA",
         "stageB",
-        "stageC"
+        "stageC",
+        "head"
       ],
       "observed": [
         "stageA",
@@ -53,7 +54,8 @@
       "removed": "stageA",
       "injected": [
         "stageB",
-        "stageC"
+        "stageC",
+        "head"
       ],
       "flowCount": 0,
       "baselineFlowCount": 1,
@@ -73,7 +75,8 @@
       "removed": "stageB",
       "injected": [
         "stageA",
-        "stageC"
+        "stageC",
+        "head"
       ],
       "flowCount": 0,
       "baselineFlowCount": 1,
@@ -93,7 +96,8 @@
       "removed": "stageC",
       "injected": [
         "stageA",
-        "stageB"
+        "stageB",
+        "head"
       ],
       "flowCount": 1,
       "baselineFlowCount": 1,
@@ -125,6 +129,48 @@
           "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|stageA@401,stageB@377|417"
         }
       ]
+    },
+    {
+      "removed": "head",
+      "injected": [
+        "stageA",
+        "stageB",
+        "stageC"
+      ],
+      "flowCount": 1,
+      "baselineFlowCount": 1,
+      "survivingSignatures": [
+        "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|stageA@401,stageB@377,stageC@353|417"
+      ],
+      "lostSignatures": [],
+      "necessary": false,
+      "observed": [
+        "stageA",
+        "stageB",
+        "stageC",
+        "head"
+      ],
+      "flows": [
+        {
+          "sourceReason": "SOURCE-FROM-WINDOW",
+          "sinkReason": "SINK-TO-SCRIPT-SRC",
+          "reads": [
+            {
+              "name": "stageC",
+              "location": 353
+            },
+            {
+              "name": "stageB",
+              "location": 377
+            },
+            {
+              "name": "stageA",
+              "location": 401
+            }
+          ],
+          "signature": "SOURCE-FROM-WINDOW|SINK-TO-SCRIPT-SRC|stageA@401,stageB@377,stageC@353|417"
+        }
+      ]
     }
   ],
   "coverageGaps": [],
@@ -135,7 +181,9 @@
     "stageB",
     "stageC"
   ],
-  "notNecessary": [],
+  "notNecessary": [
+    "head"
+  ],
   "chain": [
     {
       "name": "stageC",

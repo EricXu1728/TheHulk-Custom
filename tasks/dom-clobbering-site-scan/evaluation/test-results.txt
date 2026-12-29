@@ -3,8 +3,11 @@ test_rebuild (test_archive.SnapshotTests.test_rebuild) ... ok
 test_tamper_and_missing_file (test_archive.SnapshotTests.test_tamper_and_missing_file) ... ok
 test_benchmark_totals (test_audit.ArchivedEvidence.test_benchmark_totals) ... ok
 test_cases_false_positive_rate (test_audit.ArchivedEvidence.test_cases_false_positive_rate) ... ok
+test_document_rooted_seeding_reaches_candidate_pool (test_audit.ArchivedEvidence.test_document_rooted_seeding_reaches_candidate_pool) ... ok
 test_hashes (test_audit.ArchivedEvidence.test_hashes) ... ok
+test_historical_invalid_chain09_report (test_audit.ArchivedEvidence.test_historical_invalid_chain09_report) ... ok
 test_retrospective_control (test_audit.ArchivedEvidence.test_retrospective_control) ... ok
+test_window_seeded_fixture_still_uses_forms (test_audit.ArchivedEvidence.test_window_seeded_fixture_still_uses_forms) ... ok
 test_duplicates_excluded (test_audit.NegativeControls.test_duplicates_excluded) ... ok
 test_excluded_rows_do_not_dilute_false_positive_rate (test_audit.NegativeControls.test_excluded_rows_do_not_dilute_false_positive_rate) ... ok
 test_no_negative_denominator (test_audit.NegativeControls.test_no_negative_denominator) ... ok
@@ -36,6 +39,6 @@ test_no_flow_without_gap_is_scored_not_inconclusive (test_reporting.TestScorecar
 test_validity_defaults_to_valid (test_reporting.TestScorecardArithmetic.test_validity_defaults_to_valid) ... ok
 
 ----------------------------------------------------------------------
-Ran 36 tests in 0.030s
+Ran 39 tests in 0.077s
 
 OK
